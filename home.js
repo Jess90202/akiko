@@ -40,8 +40,35 @@ document.getElementById('year').textContent = new Date().getFullYear();
   });
 })();
 
+document.querySelectorAll('h1, h2').forEach(heading => {
+  heading.setAttribute('aria-label', heading.textContent.replace(/\s+/g, ' ').trim());
+  let n = 0;
+  (function walk(node) {
+    [...node.childNodes].forEach(child => {
+      if (child.nodeType === 1) { walk(child); return; }
+      if (child.nodeType !== 3) return;
+      const frag = document.createDocumentFragment();
+      child.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(' '); return; }
+        const mask = document.createElement('span');
+        const word = document.createElement('span');
+        mask.className = 'w';
+        mask.setAttribute('aria-hidden', 'true');
+        word.className = 'wi';
+        word.style.setProperty('--w', n++);
+        word.textContent = part;
+        mask.append(word);
+        frag.append(mask);
+      });
+      child.replaceWith(frag);
+    });
+  })(heading);
+  heading.classList.add('rv', 'words');
+});
+
 (function () {
-  const items = document.querySelectorAll('.rv');
+  const items = document.querySelectorAll('.rv, .mk');
   if (!('IntersectionObserver' in window)) {
     items.forEach(el => el.classList.add('in'));
     return;
@@ -72,8 +99,13 @@ document.getElementById('year').textContent = new Date().getFullYear();
       t.tabIndex = on ? 0 : -1;
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
-    tabs[k].focus();
+    tabs[k].focus({ preventScroll: true });
   }
+  document.querySelectorAll('[data-tab]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    select(Number(a.dataset.tab));
+    document.getElementById('productos').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  }));
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(i));
     t.addEventListener('keydown', e => {
@@ -120,7 +152,7 @@ const schedule = (function () {
   const toast = document.createElement('aside');
   toast.id = 'after-hours';
   toast.setAttribute('role', 'status');
-  toast.innerHTML = '<div class="ah-media">' + media + '</div><div>' + text + '<a class="btn btn-red" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Escribir por WhatsApp</a></div><button class="ah-close" type="button" aria-label="Cerrar aviso">×</button>';
+  toast.innerHTML = '<div class="ah-media">' + media + '</div><div>' + text + '<a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Escribir por WhatsApp</a></div><button class="ah-close" type="button" aria-label="Cerrar aviso">×</button>';
   document.body.appendChild(toast);
 
   let shown = false;
@@ -244,6 +276,83 @@ const schedule = (function () {
   renderRow();
 })();
 
+(function () {
+  const pills = document.querySelectorAll('.pills button');
+  pills.forEach(btn => btn.addEventListener('click', () => {
+    pills.forEach(p => p.setAttribute('aria-pressed', String(p === btn)));
+    document.querySelectorAll('.bk-mosaic [data-cat]').forEach(el => {
+      const off = btn.dataset.cat !== '' && el.dataset.cat !== btn.dataset.cat;
+      el.classList.toggle('dim', off);
+      el.inert = off;
+    });
+  }));
+})();
+
+(function () {
+  const sections = [...document.querySelectorAll('[data-bg]')];
+  let queued = false;
+  function paint() {
+    queued = false;
+    sections.forEach(s => {
+      const r = s.getBoundingClientRect();
+      if (r.top <= innerHeight / 2 && r.bottom > innerHeight / 2) document.body.style.setProperty('--page-bg', 'var(--' + s.dataset.bg + ')');
+      s.classList.toggle('solid', Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) >= innerHeight / 2);
+    });
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
+  ['resize', 'hashchange', 'load'].forEach(t => addEventListener(t, paint));
+  paint();
+})();
+
+(function () {
+  if (reduceMotion.matches) return;
+  const format = new Intl.NumberFormat('es-MX');
+  document.querySelectorAll('.plist li span').forEach(span => {
+    span.innerHTML = span.textContent.replace(/\d[\d,]*/g, m => '<span class="cnt" data-to="' + m.replace(/,/g, '') + '">0</span>');
+  });
+  const io = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    io.unobserve(entry.target);
+    const counters = entry.target.querySelectorAll('.cnt');
+    const start = performance.now();
+    (function tick(now) {
+      const p = clamp((now - start) / 600, 0, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      counters.forEach(c => { c.textContent = format.format(Math.round(c.dataset.to * eased)); });
+      if (p < 1) requestAnimationFrame(tick);
+    })(start);
+  }), { threshold: 0.3 });
+  document.querySelectorAll('.tpanel').forEach(panel => io.observe(panel));
+})();
+
+if (matchMedia('(hover: hover)').matches) {
+  const glow = document.getElementById('glow');
+  const useGlow = !reduceMotion.matches && wide.matches;
+  let tx = 0, ty = 0, x = 0, y = 0, running = false, placed = false;
+  function follow() {
+    x += (tx - x) * 0.12;
+    y += (ty - y) * 0.12;
+    glow.style.transform = 'translate3d(' + (x - 160) + 'px, ' + (y - 160) + 'px, 0)';
+    if (Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) requestAnimationFrame(follow);
+    else running = false;
+  }
+  addEventListener('scroll', () => glow.classList.remove('on'), { passive: true });
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest('.plist li, .dcard, .rcard, .tile, .feature');
+    if (card) {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', e.clientX - r.left + 'px');
+      card.style.setProperty('--my', e.clientY - r.top + 'px');
+    }
+    if (!useGlow) return;
+    glow.classList.toggle('on', !!e.target.closest('#inicio, #demos'));
+    tx = e.clientX;
+    ty = e.clientY;
+    if (!placed) { x = tx; y = ty; placed = true; }
+    if (!running) { running = true; requestAnimationFrame(follow); }
+  });
+}
+
 if (matchMedia('(hover: hover)').matches && !reduceMotion.matches) {
   document.querySelectorAll('[data-tilt], .dcard').forEach(el => {
     el.addEventListener('pointermove', e => {
@@ -264,19 +373,19 @@ if (reduceMotion.matches) {
   const parts = [...document.querySelectorAll('[data-par]')].map(el => ({
     el,
     f: parseFloat(el.dataset.par),
-    sec: el.closest('section'),
-    bubble: el.classList.contains('bub')
+    sec: el.closest('section')
   }));
   const stage = document.getElementById('celular');
   const phone = document.getElementById('phone');
   const word = stage.querySelector('.giant-word');
+  const progress = document.getElementById('progress');
   let queued = false;
 
   function update() {
     queued = false;
     if (reduceMotion.matches) return;
-    parts.forEach(({ el, f, sec, bubble }) => {
-      if (bubble && !wide.matches) { el.style.transform = ''; return; }
+    progress.style.transform = 'scaleX(' + clamp(scrollY / (document.documentElement.scrollHeight - innerHeight), 0, 1) + ')';
+    parts.forEach(({ el, f, sec }) => {
       const r = sec.getBoundingClientRect();
       const d = clamp(r.top + r.height / 2 - innerHeight / 2, -innerHeight, innerHeight);
       el.style.transform = `translate3d(0, ${(d * f).toFixed(1)}px, 0)`;

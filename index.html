@@ -6,7 +6,7 @@
 <title>Páginas web, menús QR y tarjetas NFC en Coyoacán, CDMX | Akiko Tech</title>
 <meta name="description" content="Páginas web, menús digitales QR, tarjetas NFC para reseñas en Google Maps, citas y lealtad para negocios en Coyoacán, Taxqueña, Coapa y CTM Culhuacán. Cotiza por WhatsApp.">
 <link rel="canonical" href="https://akiko-tech.com/">
-<meta name="theme-color" content="#0B2224">
+<meta name="theme-color" content="#0A1631">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Akiko Tech">
@@ -74,6 +74,8 @@
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
@@ -96,7 +98,7 @@
       <a href="#contacto">Contacto</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Menú</button>
-    <a class="btn btn-red" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar</a>
+    <a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar</a>
   </div>
 </header>
 
@@ -110,26 +112,27 @@
 </div>
 
 <main id="contenido">
-  <section id="inicio" class="hero" aria-labelledby="hero-title">
+  <section id="inicio" class="hero" data-bg="ink" aria-labelledby="hero-title">
     <video autoplay muted loop playsinline poster="assets/home/posters/akiko-portada.webp" src="assets/home/videos/akiko-portada.mp4" width="1280" height="720" aria-hidden="true"></video>
     <div class="hero-in">
       <h1 id="hero-title" class="rv">Todo tu negocio, en un <em>solo lugar</em></h1>
       <p class="rv">Fichas de Google, tarjetas NFC, menús QR, apps de citas, lealtad y reservas, invitaciones y páginas web.</p>
       <div class="hero-btns rv">
-        <a class="btn btn-red" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-        <a class="btn btn-line" href="#productos">Ver productos</a>
+        <a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        <a class="btn-burst btn-line" href="#productos">Ver productos</a>
       </div>
     </div>
   </section>
 
-  <section class="sec sec-ink phrase" aria-label="Lo que logras con Akiko">
-    <div class="phrase-pose" data-par="-0.12"><img src="assets/akiko-senala.webp" alt="" width="640" height="640" loading="lazy"></div>
-    <p class="giant rv rv-l c-aqua">Que te encuentren.</p>
-    <p class="giant rv rv-r c-paper">Que regresen.</p>
-    <p class="giant rv rv-l c-red"><span>Que te reserven solos.</span></p>
+  <section class="sec sec-ink phrase" data-bg="ink" aria-label="Lo que logras con Akiko">
+    <p class="phrase-lead rv">Todo tu negocio en un <span class="mk">solo lugar</span>, para que:</p>
+    <p class="giant rv rv-l c-aqua"><a href="#productos" data-tab="0">Que te encuentren.</a></p>
+    <p class="giant rv rv-r c-paper"><a class="mk" href="#productos" data-tab="2">Que regresen.</a></p>
+    <p class="giant rv rv-l c-sky"><a href="#productos" data-tab="2">Que te reserven solos.</a></p>
+    <div class="phrase-pose" data-par="-0.05"><img src="assets/akiko-senala.webp" alt="" width="640" height="640" loading="lazy"></div>
   </section>
 
-  <section id="productos" class="sec sec-storm" aria-labelledby="productos-title">
+  <section id="productos" class="sec sec-storm" data-bg="storm" aria-labelledby="productos-title">
     <h2 id="productos-title" class="title rv">Lo que hacemos</h2>
     <div class="tabs rv" role="tablist" aria-label="Productos de Akiko">
       <button type="button" role="tab" id="tab-1" aria-controls="pan-1" aria-selected="true">Que te encuentren</button>
@@ -147,7 +150,7 @@
           <li data-tilt><b>Ficha + Tarjeta NFC</b><span>$700</span></li>
           <li data-tilt><b>Tarjeta de redes sociales</b><span>$800</span></li>
         </ul>
-        <a class="btn btn-line" href="tarjetas-nfc-resenas-google.html">Ver más <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn-burst btn-line" href="tarjetas-nfc-resenas-google.html">Ver más <svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
 
@@ -158,7 +161,7 @@
           <li data-tilt><b>Menú QR <small>hasta 15 platillos</small></b><span>$800</span></li>
           <li data-tilt><b>Paquete Mesa <small>menú + tarjeta de redes + ficha</small></b><span>$1,500</span></li>
         </ul>
-        <a class="btn btn-line" href="menu-digital-qr-cdmx.html">Ver más <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn-burst btn-line" href="menu-digital-qr-cdmx.html">Ver más <svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
 
@@ -172,7 +175,7 @@
           <li data-tilt><b>Paquetes con tarjeta NFC y ficha</b><span>desde $2,700</span></li>
           <li data-tilt><b>Akiko Total <small>Citas y Lealtad</small></b><span>Pide su precio</span></li>
         </ul>
-        <a class="btn btn-line" href="citas-y-fidelidad.html">Ver más <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn-burst btn-line" href="citas-y-fidelidad.html">Ver más <svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
 
@@ -183,39 +186,87 @@
           <li data-tilt><b>Página web</b><span>$5,000</span></li>
           <li data-tilt><a href="precios.html#invitaciones"><b>Invitaciones digitales</b><span>desde $450</span></a></li>
         </ul>
-        <a class="btn btn-line" href="paginas-web-coyoacan.html">Ver más <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn-burst btn-line" href="paginas-web-coyoacan.html">Ver más <svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
 
-    <p class="center"><a class="btn btn-line" href="precios.html">Ver todos los precios</a></p>
+    <p class="center"><a class="btn-burst btn-line" href="precios.html">Ver todos los precios</a></p>
   </section>
 
-  <section class="phone-sec" id="celular" aria-labelledby="celular-title">
+  <section class="phone-sec" id="celular" data-bg="ink" aria-labelledby="celular-title">
     <div class="phone-stick sec-ink">
       <h2 id="celular-title" class="giant-word" aria-label="Pruébalo">Pruébalo</h2>
       <div class="phone" id="phone">
         <video autoplay muted loop playsinline poster="assets/home/posters/akiko-menu-qr-06.webp" src="assets/home/videos/akiko-menu-qr-06.mp4" width="720" height="1280" aria-label="Akiko mostrando un menú QR en una fonda"></video>
       </div>
-      <a class="btn btn-line phone-btn" href="#demos">Ver los demos</a>
+      <a class="btn-burst btn-line phone-btn" href="#demos">Ver los demos</a>
     </div>
   </section>
 
-  <section class="sec sec-red" aria-labelledby="ayuda-title">
-    <p class="tag rv">Beneficios</p>
-    <h2 id="ayuda-title" class="title rv">Akiko te ayuda a que tu negocio crezca</h2>
-    <ul class="bubbles">
-      <li class="bub b-storm" data-par="0.1" style="--s:280px"><span>Más reseñas en Google</span></li>
-      <li class="bub b-pose" data-par="-0.08" style="--s:200px"><span><img src="assets/home/akiko/tarjeta-nfc.webp" alt="Akiko con una tarjeta NFC" width="640" height="640" loading="lazy"></span></li>
-      <li class="bub b-aqua" data-par="0.16" style="--s:240px"><span>Clientes que regresan</span></li>
-      <li class="bub b-ink" data-par="-0.12" style="--s:220px"><span>Reservas solas, 24/7</span></li>
-      <li class="bub b-aqua" data-par="-0.14" style="--s:200px"><span>Tu menú siempre al día</span></li>
-      <li class="bub b-storm" data-par="0.08" style="--s:260px"><span>Una página que vende</span></li>
-      <li class="bub b-pose" data-par="0.14" style="--s:220px"><span><img src="assets/home/akiko/mesero.webp" alt="Akiko de mesero" width="640" height="640" loading="lazy"></span></li>
-      <li class="bub b-ink" data-par="-0.06" style="--s:240px"><span>Invitaciones que se confirman</span></li>
-    </ul>
+  <section class="sec sec-royal" data-bg="royal" aria-labelledby="ayuda-title">
+    <div class="bk bk-main">
+      <div class="bk-copy">
+        <p class="tag rv">Beneficios</p>
+        <h2 id="ayuda-title" class="title rv">Akiko te ayuda a que tu negocio <span class="mk">crezca</span></h2>
+        <div class="pcard rv">
+          <p>Akiko junta en un solo lugar lo que tu negocio necesita para que te encuentren, te recomienden y te vuelvan a visitar.</p>
+          <a class="go" href="#productos" aria-label="Ver productos"><svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="scene" data-par="0.05"><img src="assets/home/escenas/resenas.webp" alt="Akiko mostrando las reseñas en Google" width="600" height="880" loading="lazy"><i></i></div>
+        <div class="scene" data-par="-0.05"><img src="assets/home/escenas/lealtad.webp" alt="Akiko con una tarjeta de sellos" width="600" height="880" loading="lazy"><i></i></div>
+        <div class="scene" data-par="0.04"><img src="assets/home/escenas/menu-qr.webp" alt="Akiko mostrando un menú QR" width="600" height="880" loading="lazy"><i></i></div>
+      </div>
+    </div>
+    <div class="bk-tab"><a class="btn-burst btn-line" href="#productos">Ver productos <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+
+    <div class="pills" role="group" aria-label="Filtrar beneficios">
+      <button type="button" aria-pressed="true" data-cat="">Todos</button>
+      <button type="button" aria-pressed="false" data-cat="Restaurantes">Restaurantes</button>
+      <button type="button" aria-pressed="false" data-cat="Citas y lealtad">Citas y lealtad</button>
+      <button type="button" aria-pressed="false" data-cat="Eventos y web">Eventos y web</button>
+    </div>
+
+    <div class="bk-grid">
+      <div class="bk bk-mosaic">
+        <a class="feature rv" data-cat="Restaurantes" href="tarjetas-nfc-resenas-google.html">
+          <span class="feature-img"><img src="assets/home/escenas/nfc.webp" alt="Akiko con su tarjeta NFC en una taquería" width="600" height="880" loading="lazy"><b class="flag">El más pedido</b></span>
+          <h3>Más reseñas en Google</h3>
+          <p>Tarjeta NFC · $500</p>
+          <span class="go" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+        </a>
+        <ul class="tiles">
+          <li class="rv" data-cat="Citas y lealtad"><a class="tile" href="citas-y-fidelidad.html"><img src="assets/home/escenas/citas.webp" alt="" width="600" height="880" loading="lazy"><h3>Clientes que regresan</h3><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span></a></li>
+          <li class="rv" data-cat="Citas y lealtad"><a class="tile" href="citas-y-fidelidad.html"><img src="assets/home/escenas/lealtad.webp" alt="" width="600" height="880" loading="lazy"><h3>Premios que se cobran</h3><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span></a></li>
+          <li class="rv" data-cat="Citas y lealtad"><a class="tile" href="demos/reservas/"><img src="assets/home/escenas/agenda.webp" alt="" width="600" height="880" loading="lazy"><h3>Reservas solas</h3><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span></a></li>
+          <li class="rv" data-cat="Restaurantes"><a class="tile" href="menu-digital-qr-cdmx.html"><img src="assets/home/escenas/menu-qr.webp" alt="" width="600" height="880" loading="lazy"><h3>Tu menú al día</h3><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span></a></li>
+        </ul>
+        <ul class="tiles tiles-wide">
+          <li class="rv" data-cat="Eventos y web"><a class="tile" href="paginas-web-coyoacan.html"><img src="assets/home/akiko/pagina-web.webp" alt="" width="640" height="640" loading="lazy"><h3>Una página que vende</h3><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span></a></li>
+          <li class="rv" data-cat="Eventos y web"><a class="tile" href="precios.html#invitaciones"><img src="assets/home/escenas/invitaciones.webp" alt="" width="600" height="880" loading="lazy"><h3>Invitaciones que se confirman</h3><span class="go"><svg class="ico"><use href="#i-arrow"/></svg></span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bk bk-final">
+      <div class="pcard pcard-cta rv">
+        <p>Te lo entregamos funcionando, con tu logo, tus fotos y tus precios. Pagas la mitad al aceptar y la mitad al entregar.</p>
+        <a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      </div>
+      <div class="pcard pcard-inc rv">
+        <h3>Lo que incluye</h3>
+        <ul>
+          <li>Entrega en 1 a 3 días <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></li>
+          <li>Garantía de 7 días <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></li>
+          <li>Sin apps que instalar <svg class="ico" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></li>
+        </ul>
+      </div>
+    </div>
+    <p class="logo-pill"><img src="assets/marca/akiko-tech-logo-horizontal-color.svg" alt="Akiko Tech" width="149" height="36" loading="lazy"></p>
   </section>
 
-  <section id="demos" class="sec sec-aqua" aria-labelledby="demos-title">
+  <section id="demos" class="sec sec-aqua" data-bg="aqua" aria-labelledby="demos-title">
     <h2 id="demos-title" class="title rv">Pruébalo tú mismo</h2>
     <p class="lead rv">Abre cada demo en tu celular y úsalo como lo usaría tu cliente.</p>
     <div class="demos rv">
@@ -224,42 +275,42 @@
         <h3>Menú QR</h3>
         <p>Brasa &amp; Maíz: carta con fotos y un modo dueño para cambiar precios.</p>
         <p class="price">$800</p>
-        <div class="dcard-btns"><a class="btn btn-red" href="demos/menu-qr/" target="_blank" rel="noopener">Abrir demo</a></div>
+        <div class="dcard-btns"><a class="btn-burst btn-sky" href="demos/menu-qr/" target="_blank" rel="noopener">Abrir demo</a></div>
       </article>
       <article class="dcard">
         <img src="demos/previews/cafeteria.webp" alt="Vista previa del demo de la página web de Café Bruma" width="480" height="720" loading="lazy">
         <h3>Página web</h3>
         <p>Café Bruma: menú con fotos y precios, reseñas, ubicación y pedidos por WhatsApp.</p>
         <p class="price">$5,000</p>
-        <div class="dcard-btns"><a class="btn btn-red" href="demos/cafeteria/" target="_blank" rel="noopener">Abrir demo</a></div>
+        <div class="dcard-btns"><a class="btn-burst btn-sky" href="demos/cafeteria/" target="_blank" rel="noopener">Abrir demo</a></div>
       </article>
       <article class="dcard">
         <img src="demos/previews/reservas.webp" alt="Vista previa del demo de Akiko Reservas" width="480" height="720" loading="lazy">
         <h3>Akiko Reservas</h3>
         <p>Tu cliente se agenda solo desde tu página y tú ves sus citas en tu panel.</p>
         <p class="price">$1,500 + $249/mes</p>
-        <div class="dcard-btns"><a class="btn btn-red" href="demos/reservas/#citas">Reservar como cliente</a><a class="btn btn-line" href="demos/reservas/panel/">Panel del dueño</a></div>
+        <div class="dcard-btns"><a class="btn-burst btn-sky" href="demos/reservas/#citas">Reservar como cliente</a><a class="btn-burst btn-line" href="demos/reservas/panel/">Panel del dueño</a></div>
       </article>
       <article class="dcard">
         <img src="demos/previews/citas.webp" alt="Vista previa del demo de Akiko Citas" width="480" height="720" loading="lazy">
         <h3>Akiko Citas</h3>
         <p>La app te dice a quién escribirle hoy y te deja el WhatsApp listo.</p>
         <p class="price">$199/mes</p>
-        <div class="dcard-btns"><a class="btn btn-red" href="demos/citas/">Probar el demo</a></div>
+        <div class="dcard-btns"><a class="btn-burst btn-sky" href="demos/citas/">Probar el demo</a></div>
       </article>
       <article class="dcard">
         <img src="demos/previews/lealtad.webp" alt="Vista previa del demo de Akiko Lealtad" width="480" height="720" loading="lazy">
         <h3>Akiko Lealtad</h3>
         <p>Tu cliente crea su tarjeta de sellos y tú sumas sus visitas.</p>
         <p class="price">$349/mes</p>
-        <div class="dcard-btns"><a class="btn btn-red" href="demos/lealtad/">Probar el demo</a></div>
+        <div class="dcard-btns"><a class="btn-burst btn-sky" href="demos/lealtad/">Probar el demo</a></div>
       </article>
       <article class="dcard">
         <img src="demos/previews/invitaciones.webp" alt="Vista previa de la invitación digital de boda" width="480" height="720" loading="lazy">
         <h3>Invitaciones</h3>
         <p>Para bodas, XV y cumpleaños. Tus invitados la abren en el celular y te confirman si van.</p>
         <p class="price">desde $450</p>
-        <div class="dcard-btns"><a class="btn btn-red" href="inv/valeria-andres/">Ver boda</a><a class="btn btn-line" href="inv/sofia-30/">Ver cumpleaños</a></div>
+        <div class="dcard-btns"><a class="btn-burst btn-sky" href="inv/valeria-andres/">Ver boda</a><a class="btn-burst btn-line" href="inv/sofia-30/">Ver cumpleaños</a></div>
       </article>
     </div>
 
@@ -294,8 +345,8 @@
                 <h4 id="feat-title">Tarjeta NFC</h4>
                 <p id="feat-desc">Un toque con el celular y tu cliente llega directo a dejarte reseña.</p>
                 <div class="feat-btns">
-                  <button class="btn btn-paper" type="button" id="feat-play"><svg class="ico ico-fill"><use href="#i-play"/></svg> Ver video</button>
-                  <a class="btn btn-line" id="feat-wa" href="https://wa.me/525515338822?text=Hola%2C%20vi%20el%20video%20de%20Tarjeta%20NFC%20y%20quiero%20informes" target="_blank" rel="noopener">Pedir informes</a>
+                  <button class="btn-burst btn-paper" type="button" id="feat-play"><svg class="ico ico-fill"><use href="#i-play"/></svg> Ver video</button>
+                  <a class="btn-burst btn-line" id="feat-wa" href="https://wa.me/525515338822?text=Hola%2C%20vi%20el%20video%20de%20Tarjeta%20NFC%20y%20quiero%20informes" target="_blank" rel="noopener">Pedir informes</a>
                   <a class="feat-demo" id="feat-demo" href="#" hidden>Ver demo</a>
                 </div>
               </div>
@@ -316,8 +367,8 @@
     </div>
   </section>
 
-  <section id="historia" class="sec sec-ink" aria-labelledby="historia-title">
-    <h2 id="historia-title" class="title rv">De un boceto a Akiko</h2>
+  <section id="historia" class="sec sec-ink" data-bg="ink" aria-labelledby="historia-title">
+    <h2 id="historia-title" class="title rv">De un boceto a <span class="mk">Akiko</span></h2>
     <div class="story">
       <div class="story-art rv">
         <div class="art-a" data-par="-0.08"><figure class="sketch"><img src="assets/akiko-boceto.webp" alt="Boceto original de Akiko dibujado a lápiz" width="900" height="700" loading="lazy"></figure></div>
@@ -331,7 +382,7 @@
     </div>
   </section>
 
-  <section id="como-trabajamos" class="sec sec-storm" aria-labelledby="como-title">
+  <section id="como-trabajamos" class="sec sec-storm" data-bg="storm" aria-labelledby="como-title">
     <h2 id="como-title" class="title rv">Cómo trabajamos</h2>
     <ol class="steps">
       <li class="rv"><h3>Nos escribes</h3><p>Por WhatsApp nos cuentas qué quieres lograr y te decimos qué te conviene.</p></li>
@@ -341,15 +392,15 @@
     <p class="small rv">Pagas 50% al aceptar y 50% al entregar, por transferencia o en efectivo. Los precios incluyen IVA.</p>
   </section>
 
-  <section id="contacto" class="sec sec-ink contact" aria-labelledby="contacto-title">
+  <section id="contacto" class="sec sec-ink contact" data-bg="ink" aria-labelledby="contacto-title">
     <div class="contact-grid">
       <div class="contact-main">
         <p class="lead">¿Hablamos? Te respondemos por WhatsApp.</p>
         <h2 id="contacto-title" class="title">Hablemos</h2>
-        <a class="phone-num" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 55 1533 8822">55 1533 8822</a>
+        <a class="phone-num mk" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 55 1533 8822">55 1533 8822</a>
         <div class="contact-btns">
-          <a class="btn btn-red" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-          <a class="btn btn-line" href="mailto:contacto@akiko-tech.com">Mandar correo</a>
+          <a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn-burst btn-line" href="mailto:contacto@akiko-tech.com">Mandar correo</a>
         </div>
       </div>
       <div class="contact-card">
@@ -374,7 +425,7 @@
   </section>
 </main>
 
-<footer class="foot">
+<footer class="foot" data-bg="ink">
   <img class="foot-logo" src="assets/marca/akiko-tech-logo-horizontal-white.svg" alt="Akiko Tech" width="149" height="36" loading="lazy">
   <nav class="foot-links" aria-label="Pie de página">
     <a href="precios.html">Precios</a>
@@ -394,11 +445,11 @@
 <div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
   <p>Usamos cookies esenciales para que el sitio funcione y, con tu permiso, cookies de analítica para mejorarlo. Conoce más en nuestra <a href="cookies.html"><strong>Política de cookies</strong></a> y en el <a href="aviso-de-privacidad.html"><strong>Aviso de privacidad</strong></a>.</p>
   <div class="row">
-    <button class="btn btn-red" id="cookie-accept" type="button">Aceptar todas</button>
-    <button class="btn btn-line" id="cookie-reject" type="button">Solo esenciales</button>
+    <button class="btn-burst btn-sky" id="cookie-accept" type="button">Aceptar todas</button>
+    <button class="btn-burst btn-line" id="cookie-reject" type="button">Solo esenciales</button>
   </div>
 </div>
 
-<script src="home.js?v=20261203"></script>
+<script src="home.js?v=20261207"></script>
 </body>
 </html>
