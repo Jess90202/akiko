@@ -69,13 +69,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=20261202">
+<link rel="stylesheet" href="home.css?v=20261203">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
@@ -262,42 +263,56 @@
       </article>
     </div>
 
-    <div class="rail-head rv">
-      <h3 class="subtitle">En 30 segundos</h3>
-      <div class="rail-btns">
-        <button class="round" type="button" data-rail="vrail" data-dir="-1" aria-label="Videos anteriores"><svg class="ico flip"><use href="#i-arrow"/></svg></button>
-        <button class="round" type="button" data-rail="vrail" data-dir="1" aria-label="Videos siguientes"><svg class="ico"><use href="#i-arrow"/></svg></button>
+    <div class="vpanel rv" id="vpanel">
+      <img class="vp-bg" id="vp-bg" src="assets/home/posters/akiko-nfc-01.webp" alt="" width="720" height="1280" loading="lazy">
+      <div class="vp-in">
+        <div class="vp-top">
+          <h3 class="vp-title">Akiko en video</h3>
+          <div class="vp-filters" role="group" aria-label="Filtrar videos">
+            <button type="button" aria-pressed="true" data-cat="">Todos</button>
+            <button type="button" aria-pressed="false" data-cat="Restaurantes">Restaurantes</button>
+            <button type="button" aria-pressed="false" data-cat="Citas y lealtad">Citas y lealtad</button>
+            <button type="button" aria-pressed="false" data-cat="Eventos">Eventos</button>
+          </div>
+          <p class="vp-count" id="vp-count">7 videos</p>
+        </div>
+        <div class="vp-grid">
+          <aside class="vp-side">
+            <section class="glass" aria-labelledby="vp-new-t">
+              <h4 id="vp-new-t">Nuevos</h4>
+              <ul id="vp-new"></ul>
+            </section>
+            <section class="glass" aria-labelledby="vp-seen-t">
+              <h4 id="vp-seen-t">Empieza por aquí</h4>
+              <ul id="vp-seen"></ul>
+            </section>
+          </aside>
+          <div class="vp-main">
+            <article class="feat" id="feat">
+              <div class="feat-text">
+                <p class="feat-tags" id="feat-tags"><span>Restaurantes</span></p>
+                <h4 id="feat-title">Tarjeta NFC</h4>
+                <p id="feat-desc">Un toque con el celular y tu cliente llega directo a dejarte reseña.</p>
+                <div class="feat-btns">
+                  <button class="btn btn-paper" type="button" id="feat-play"><svg class="ico ico-fill"><use href="#i-play"/></svg> Ver video</button>
+                  <a class="btn btn-line" id="feat-wa" href="https://wa.me/525515338822?text=Hola%2C%20vi%20el%20video%20de%20Tarjeta%20NFC%20y%20quiero%20informes" target="_blank" rel="noopener">Pedir informes</a>
+                  <a class="feat-demo" id="feat-demo" href="#" hidden>Ver demo</a>
+                </div>
+              </div>
+              <div class="feat-video"><video id="feat-video" controls playsinline preload="none" poster="assets/home/posters/akiko-nfc-01.webp" src="assets/home/videos/akiko-nfc-01.mp4" width="720" height="1280" aria-label="Video: Tarjeta NFC"></video></div>
+              <div class="feat-arrows">
+                <button class="round" type="button" id="feat-prev" aria-label="Video anterior"><svg class="ico flip"><use href="#i-arrow"/></svg></button>
+                <button class="round" type="button" id="feat-next" aria-label="Video siguiente"><svg class="ico"><use href="#i-arrow"/></svg></button>
+              </div>
+            </article>
+            <div class="row-head">
+              <h4>También te puede gustar</h4>
+              <button class="vp-all" type="button" id="vp-all">Ver todos</button>
+            </div>
+            <ul class="vp-row" id="vp-row"></ul>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="vrail" id="vrail" tabindex="0" role="region" aria-label="Videos de Akiko">
-      <figure class="vid">
-        <video controls playsinline preload="none" poster="assets/home/posters/akiko-nfc-01.webp" src="assets/home/videos/akiko-nfc-01.mp4" width="720" height="1280" aria-label="Video: tarjeta NFC en una taquería"></video>
-        <figcaption>Tarjeta NFC</figcaption>
-      </figure>
-      <figure class="vid">
-        <video controls playsinline preload="none" poster="assets/home/posters/akiko-citas-02.webp" src="assets/home/videos/akiko-citas-02.mp4" width="720" height="1280" aria-label="Video: Akiko Citas en un salón de belleza"></video>
-        <figcaption>Akiko Citas</figcaption>
-      </figure>
-      <figure class="vid">
-        <video controls playsinline preload="none" poster="assets/home/posters/akiko-resenas-03.webp" src="assets/home/videos/akiko-resenas-03.mp4" width="720" height="1280" aria-label="Video: reseñas en Google en un café"></video>
-        <figcaption>Reseñas en Google</figcaption>
-      </figure>
-      <figure class="vid">
-        <video controls playsinline preload="none" poster="assets/home/posters/akiko-lealtad-04.webp" src="assets/home/videos/akiko-lealtad-04.mp4" width="720" height="1280" aria-label="Video: Akiko Lealtad en una barbería"></video>
-        <figcaption>Akiko Lealtad</figcaption>
-      </figure>
-      <figure class="vid">
-        <video controls playsinline preload="none" poster="assets/home/posters/akiko-agenda-05.webp" src="assets/home/videos/akiko-agenda-05.mp4" width="720" height="1280" aria-label="Video: agenda y reservas"></video>
-        <figcaption>Agenda y reservas</figcaption>
-      </figure>
-      <figure class="vid">
-        <video controls playsinline preload="none" poster="assets/home/posters/akiko-menu-qr-06.webp" src="assets/home/videos/akiko-menu-qr-06.mp4" width="720" height="1280" aria-label="Video: menú QR en una fonda"></video>
-        <figcaption>Menú QR</figcaption>
-      </figure>
-      <figure class="vid">
-        <video controls playsinline preload="none" poster="assets/home/posters/akiko-invitaciones-07.webp" src="assets/home/videos/akiko-invitaciones-07.mp4" width="720" height="1280" aria-label="Video: invitaciones de boda"></video>
-        <figcaption>Invitaciones</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -327,21 +342,34 @@
   </section>
 
   <section id="contacto" class="sec sec-ink contact" aria-labelledby="contacto-title">
-    <div class="contact-pose" data-par="-0.1"><span><img src="assets/home/akiko/contacto.webp" alt="Akiko listo para atender a tu negocio" width="640" height="640" loading="lazy"></span></div>
-    <h2 id="contacto-title" class="lead">¿Hablamos? Te respondemos por WhatsApp.</h2>
-    <a class="phone-num" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 55 1533 8822">55 1533 8822</a>
-    <div class="contact-info">
-      <p><a class="underline" href="mailto:contacto@akiko-tech.com">contacto@akiko-tech.com</a></p>
-      <p>Lunes a viernes 10:00–18:00 · sábado 10:00–15:00</p>
-      <ul class="zones">
-        <li>Coyoacán</li><li>Taxqueña</li><li>Coapa</li><li>CTM Culhuacán</li><li>Tlalpan</li><li>Iztapalapa</li>
-      </ul>
-      <ul class="social" aria-label="Redes sociales de Akiko">
-        <li><a href="https://www.facebook.com/profile.php?id=61595401118733" target="_blank" rel="me noopener" aria-label="Akiko en Facebook"><svg class="ico"><use href="#i-facebook"/></svg></a></li>
-        <li><a href="https://www.instagram.com/akiko.techh/" target="_blank" rel="me noopener" aria-label="Akiko en Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a></li>
-        <li><a href="https://www.tiktok.com/@akiko.tech" target="_blank" rel="me noopener" aria-label="Akiko en TikTok"><svg class="ico"><use href="#i-tiktok"/></svg></a></li>
-        <li><a href="https://www.google.com/maps?cid=2329265531341208397" target="_blank" rel="me noopener" aria-label="Akiko en Google Maps"><svg class="ico"><use href="#i-pin"/></svg></a></li>
-      </ul>
+    <div class="contact-grid">
+      <div class="contact-main">
+        <p class="lead">¿Hablamos? Te respondemos por WhatsApp.</p>
+        <h2 id="contacto-title" class="title">Hablemos</h2>
+        <a class="phone-num" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 55 1533 8822">55 1533 8822</a>
+        <div class="contact-btns">
+          <a class="btn btn-red" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn btn-line" href="mailto:contacto@akiko-tech.com">Mandar correo</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-pose" data-par="-0.06"><span><img src="assets/home/akiko/contacto.webp" alt="Akiko listo para atender a tu negocio" width="640" height="640" loading="lazy"></span></div>
+        <p class="status" id="status"><i></i><span>Horario de atención</span></p>
+        <dl class="hours">
+          <div><dt>Lunes a viernes</dt><dd>10:00–18:00</dd></div>
+          <div><dt>Sábado</dt><dd>10:00–15:00</dd></div>
+          <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+        </dl>
+        <ul class="zones">
+          <li>Coyoacán</li><li>Taxqueña</li><li>Coapa</li><li>CTM Culhuacán</li><li>Tlalpan</li><li>Iztapalapa</li>
+        </ul>
+        <ul class="social" aria-label="Redes sociales de Akiko">
+          <li><a href="https://www.facebook.com/profile.php?id=61595401118733" target="_blank" rel="me noopener" aria-label="Akiko en Facebook"><svg class="ico"><use href="#i-facebook"/></svg></a></li>
+          <li><a href="https://www.instagram.com/akiko.techh/" target="_blank" rel="me noopener" aria-label="Akiko en Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@akiko.tech" target="_blank" rel="me noopener" aria-label="Akiko en TikTok"><svg class="ico"><use href="#i-tiktok"/></svg></a></li>
+          <li><a href="https://www.google.com/maps?cid=2329265531341208397" target="_blank" rel="me noopener" aria-label="Akiko en Google Maps"><svg class="ico"><use href="#i-pin"/></svg></a></li>
+        </ul>
+      </div>
     </div>
   </section>
 </main>
@@ -371,6 +399,6 @@
   </div>
 </div>
 
-<script src="home.js?v=20261202"></script>
+<script src="home.js?v=20261203"></script>
 </body>
 </html>
