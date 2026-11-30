@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#f1f2f8;--surface:#fff;--ink:#17182b;--mute:#555a72;--line:#e4e6f0;--graphite:#1e2033;--graphite-2:#2a2d45;--purple:#7c3aed;--pink:#ec4899;--orange:#f97316;--teal:#14b8a6;--late:#e11d48;--week:#b45309;--ok:#0f9f6e;--ease:cubic-bezier(.23,1,.32,1);--clay:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -4px 0 rgba(23,24,43,.05),0 16px 32px rgba(31,33,64,.10),0 4px 8px rgba(31,33,64,.06);--pressed:inset 0 3px 8px rgba(23,24,43,.10),inset 0 -1px 0 rgba(255,255,255,.8)}
+    :root{--bg:#f1f2f8;--surface:#fff;--ink:#17182b;--mute:#555a72;--line:#e4e6f0;--graphite:#1e2033;--graphite-2:#2a2d45;--purple:#7c3aed;--pink:#ec4899;--orange:#f97316;--teal:#14b8a6;--late:#be123c;--week:#9a4507;--ok:#09704d;--ease:cubic-bezier(.23,1,.32,1);--clay:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -4px 0 rgba(23,24,43,.05),0 16px 32px rgba(31,33,64,.10),0 4px 8px rgba(31,33,64,.06);--pressed:inset 0 3px 8px rgba(23,24,43,.10),inset 0 -1px 0 rgba(255,255,255,.8)}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
     h1,h2,h3,.num{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0}
@@ -20,12 +20,12 @@
     button:active{transform:scale(.97)}
     :focus-visible{outline:3px solid var(--purple);outline-offset:2px}
     .demo-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;padding:9px 16px;background:var(--graphite);color:#fff;font-size:13px;font-weight:600;text-align:center}
-    .demo-bar a{color:#c4b5fd}
+    .demo-bar a{display:inline-flex;align-items:center;min-height:44px;color:#c4b5fd}
     .wrap{width:min(1120px,100% - 32px);margin:0 auto}
     .note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:14px 0 0;color:var(--mute);font-size:13px}
     .link-btn{min-height:44px;padding:0 4px;color:var(--purple);font-weight:600;text-decoration:underline;text-underline-offset:3px}
     .switch{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#e8e9f3;box-shadow:var(--pressed)}
-    .switch button{min-height:40px;padding:0 16px;border-radius:999px;color:var(--mute);font-weight:600;font-size:14px}
+    .switch button{min-height:44px;padding:0 16px;border-radius:999px;color:var(--mute);font-weight:600;font-size:14px}
     .switch button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--clay)}
     .card{background:var(--surface);border:1.5px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:var(--clay)}
     .hero{position:relative;overflow:hidden;margin:16px 0 0;padding:24px 22px 64px;border-radius:34px;background:var(--graphite);color:#fff;box-shadow:0 20px 40px rgba(31,33,64,.22)}
@@ -182,7 +182,8 @@
           <input class="field" id="reg-pet" autocomplete="off" placeholder="Ej. Toby (perrito)">
         </div>
         <label for="reg-phone">Celular</label>
-        <input class="field" id="reg-phone" inputmode="numeric" maxlength="10" placeholder="10 dígitos">
+        <input class="field" id="reg-phone" inputmode="numeric" maxlength="10" placeholder="10 dígitos" aria-describedby="reg-phone-help">
+        <p class="helper" id="reg-phone-help">10 dígitos, sin espacios</p>
       </div>
       <div class="two">
         <div><label for="reg-service">Servicio</label><select class="field" id="reg-service"></select></div>
@@ -232,12 +233,13 @@
     }
 
     let state;
-    function load() {
-      try { state = JSON.parse(localStorage.getItem(KEY)); } catch { state = null; }
-      if (!state || !BIZ[state.biz] || !Array.isArray(state.clients)) state = seed('estetica');
+    const storageKey = business => `${KEY}-${business}`;
+    function load(business = 'estetica') {
+      try { state = JSON.parse(localStorage.getItem(storageKey(business))); } catch { state = null; }
+      if (!state || state.biz !== business || !Array.isArray(state.clients)) state = seed(business);
       if (state.day !== TODAY) { state.day = TODAY; state.sales = 0; state.done = []; }
     }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+    function save() { try { localStorage.setItem(storageKey(state.biz), JSON.stringify(state)); } catch {} }
 
     const biz = () => BIZ[state.biz];
     const svcOf = c => biz().services[c.svc];
@@ -315,7 +317,12 @@
       $('msg-text').value = message(current);
       $('msg-dialog').showModal();
     });
-    $('msg-open').addEventListener('click', () => window.open('https://wa.me/?text=' + encodeURIComponent($('msg-text').value), '_blank', 'noopener'));
+    $('msg-open').addEventListener('click', () => {
+      const url = current.phone
+        ? `https://wa.me/52${current.phone}?text=${encodeURIComponent($('msg-text').value)}`
+        : 'https://wa.me/?text=' + encodeURIComponent($('msg-text').value);
+      window.open(url, '_blank', 'noopener');
+    });
     $('msg-sent').addEventListener('click', () => {
       if (!state.done.includes(current.id)) state.done.push(current.id);
       save(); render();
@@ -369,10 +376,10 @@
     $('search').addEventListener('input', render);
     document.querySelectorAll('[data-biz]').forEach(b => b.addEventListener('click', () => {
       if (b.dataset.biz === state.biz) return;
-      state = seed(b.dataset.biz); save(); render();
+      save(); load(b.dataset.biz); render();
     }));
     $('reset').addEventListener('click', () => {
-      try { localStorage.removeItem(KEY); } catch {}
+      try { localStorage.removeItem(storageKey(state.biz)); } catch {}
       state = seed(state.biz); render(); toast('Demo reiniciado');
     });
 

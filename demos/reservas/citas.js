@@ -36,6 +36,11 @@
   const mins = time => { const [h, m] = time.split(':').map(Number); return h * 60 + m; };
   const time = n => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
   const id = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 9)}`;
+  const folio = data => {
+    let value;
+    do { value = `ELF-${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`; } while (data.citas.some(c => c.folio === value));
+    return value;
+  };
   const allFree = (date, service, barber, data) => {
     const day = weekday(date), close = day === 0 ? 15 * 60 : 20 * 60;
     if (day === 0 || day === 6 || (day >= 1 && day <= 5)) {
@@ -69,11 +74,23 @@
       const data = read(), svc = serviceById(cita.servicio), free = allFree(cita.fecha, svc.id, cita.barbero, data);
       const slot = free.find(x => x.hora === cita.hora && (cita.barbero === 'Cualquiera' || x.barbero === cita.barbero));
       if (!slot) throw new Error('Ese horario acaba de ocuparse. Elige otra hora.');
-      const saved = { ...cita, id: cita.id || id(), servicio: svc.id, barbero: slot.barbero, estado: 'pendiente', creada: new Date().toISOString() };
+      const saved = { ...cita, id: cita.id || id(), folio: cita.folio || folio(data), servicio: svc.id, barbero: slot.barbero, estado: 'pendiente', cliente: true, creada: new Date().toISOString() };
       data.citas.push(saved); write(data); return saved;
     },
     list(date) { const data = read(); return [...data.citas.filter(x => x.fecha === date), ...data.bloqueos.filter(x => x.fecha === date).map(x => ({ ...x, tipo: 'bloqueo' }))].sort((a, b) => (a.hora || a.desde).localeCompare(b.hora || b.desde)); },
     setStatus(idValue, estado) { const data = read(), cita = data.citas.find(x => x.id === idValue); if (!cita) return null; cita.estado = estado; write(data); return cita; },
+    remove(idValue) { const data = read(), index = data.citas.findIndex(x => x.id === idValue); if (index < 0) return null; data.citas.splice(index, 1); write(data); return true; },
+    update(idValue, changes) {
+      const data = read(), cita = data.citas.find(x => x.id === idValue);
+      if (!cita) throw new Error('No encontramos esa cita.');
+      const svc = serviceById(changes.servicio || cita.servicio);
+      const withoutCurrent = { ...data, citas: data.citas.filter(x => x.id !== idValue) };
+      const free = allFree(changes.fecha, svc.id, changes.barbero, withoutCurrent);
+      const slot = free.find(x => x.hora === changes.hora && (changes.barbero === 'Cualquiera' || x.barbero === changes.barbero));
+      if (!slot) throw new Error('Ese horario acaba de ocuparse. Elige otra hora.');
+      Object.assign(cita, changes, { servicio: svc.id, barbero: slot.barbero }); write(data); return cita;
+    },
+    myAppointments() { return read().citas.filter(c => c.cliente); },
     block(barbero, fecha, desde, hasta) { const data = read(); if (mins(hasta) <= mins(desde)) throw new Error('La hora final debe ser posterior a la inicial.'); if (data.citas.some(c => c.fecha === fecha && c.barbero === barbero && c.estado !== 'cancelada' && mins(desde) < mins(c.hora) + duration(c.servicio) && mins(hasta) > mins(c.hora))) throw new Error('El bloqueo se cruza con una cita existente.'); const bloque = { id: id(), barbero, fecha, desde, hasta, tipo: 'bloqueo' }; data.bloqueos.push(bloque); write(data); return bloque; },
     seedIfEmpty(force = false) {
       const data = read(); if (!force && (data.citas.length || data.bloqueos.length)) return;
@@ -85,6 +102,26 @@
       write({ citas: examples, bloqueos: [] });
     },
     resetDemo() { write({ citas: [], bloqueos: [] }); this.seedIfEmpty(true); },
+    confirmar(titulo, texto, aceptar, cerrar = 'Cancelar') {
+      return new Promise(resolve => {
+        const dialog = document.createElement('dialog'), form = document.createElement('form'), heading = document.createElement('h2'), copy = document.createElement('p'), row = document.createElement('div');
+        dialog.setAttribute('aria-labelledby', 'confirmar-titulo');
+        dialog.style.cssText = 'width:min(380px,calc(100% - 32px));padding:22px;border:1px solid #555;border-radius:12px;background:#1b1815;color:#f3eee7;font:16px/1.45 system-ui,sans-serif';
+        form.method = 'dialog';
+        heading.id = 'confirmar-titulo'; heading.textContent = titulo; heading.style.cssText = 'margin:0 0 8px;font-size:20px';
+        copy.textContent = texto; copy.style.cssText = 'margin:0 0 18px;color:#b3aa9e';
+        row.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px';
+        [[cerrar, 'no', 'transparent'], [aceptar, 'si', '#b11226']].forEach(([label, value, background]) => {
+          const button = document.createElement('button');
+          button.value = value; button.textContent = label;
+          button.style.cssText = `min-height:44px;padding:10px 18px;border:1px solid #777;border-radius:8px;background:${background};color:#fff;font:inherit;cursor:pointer`;
+          row.append(button);
+        });
+        form.append(heading, copy, row); dialog.append(form);
+        dialog.addEventListener('close', () => { const ok = dialog.returnValue === 'si'; dialog.remove(); resolve(ok); });
+        document.body.append(dialog); dialog.showModal();
+      });
+    },
     exportData() { return read(); }
   };
   window.CitasDemo = api;

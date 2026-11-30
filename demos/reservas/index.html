@@ -41,7 +41,7 @@
     @media(hover:hover) and (pointer:fine){.btn:hover{background:var(--accent-hover)}.btn-ghost:hover{background:rgba(243,238,231,.08)}}
 
     .demo-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:8px 16px;background:#000;color:var(--muted);font-size:14px;text-align:center}
-    .demo-bar a{color:var(--ink);text-underline-offset:3px}
+    .demo-bar a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:3px}
 
     /* Hero con foto */
     .hero{position:relative;display:flex;min-height:min(88svh,820px);align-items:flex-end;isolation:isolate}
@@ -49,7 +49,7 @@
     .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
     .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,15,13,.94) 0%,rgba(17,15,13,.72) 42%,rgba(17,15,13,.15) 100%),linear-gradient(0deg,rgba(17,15,13,.95),transparent 45%)}
     .topbar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
-    .logo{font:800 20px/1 var(--display);font-stretch:125%;letter-spacing:.02em;text-transform:uppercase;text-decoration:none}
+    .logo{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;font:800 20px/1 var(--display);font-stretch:125%;letter-spacing:.02em;text-transform:uppercase;text-decoration:none}
     .logo small{display:block;margin-top:4px;color:var(--brass);font:600 10px/1 var(--text);letter-spacing:.24em}
     .topnav{display:flex;align-items:center;gap:22px;font-size:15px}
     .topnav a{text-decoration:none;color:var(--muted)}
@@ -78,7 +78,7 @@
     .price-side{grid-column:2;grid-row:1/3;display:grid;justify-items:end;gap:8px}
     .price{font:800 22px/1 var(--display);font-stretch:112%;font-variant-numeric:tabular-nums}
     .price small{display:block;margin-top:5px;color:var(--muted);font:500 13px/1 var(--text);text-align:right}
-    .pick{min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .18s var(--ease),border-color .18s var(--ease),transform .14s var(--ease)}
+    .pick{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .18s var(--ease),border-color .18s var(--ease),transform .14s var(--ease)}
     .pick:active{transform:scale(.97)}
     @media(hover:hover) and (pointer:fine){.pick:hover{background:var(--accent);border-color:var(--accent)}}
 
@@ -98,7 +98,7 @@
     .booking-step{animation:step-in .26s var(--ease) both}
     .booking-step h3{margin-bottom:6px;font-size:clamp(22px,2.4vw,30px)}
     .booking-step h3:focus{outline:none}
-    .step-hint{color:var(--paper-muted);font-size:15px}
+    .step-hint{display:block;color:var(--paper-muted);font-size:15px}
     .options{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin:20px 0 6px}
     .choice{display:grid;gap:3px;min-height:64px;padding:14px 16px;border:1px solid var(--paper-line);border-radius:12px;background:#fff;color:var(--paper-ink);text-align:left;cursor:pointer;transition:border-color .18s var(--ease),background-color .18s var(--ease),transform .14s var(--ease)}
     .choice b{font-weight:600;font-size:16px;line-height:1.25}
@@ -121,6 +121,7 @@
     .confirm-actions .btn-ghost{border-color:var(--paper-line);color:var(--paper-ink)}
     .done-badge{display:inline-grid;place-items:center;width:52px;height:52px;margin-bottom:14px;border-radius:50%;background:#1f7a46;color:#fff;font-size:24px}
     .panel-link{display:inline-flex;min-height:44px;align-items:center;color:var(--paper-ink);font-weight:600;text-underline-offset:4px}
+    .my-appointments{display:grid;gap:12px}.my-appointment{padding:18px;border:1px solid var(--paper-line);border-radius:16px;background:#fbf8f3}.my-appointment h3,.my-appointment p{margin:0}.my-appointment p{margin-top:5px;color:var(--paper-muted)}.my-appointment .confirm-actions{margin:14px 0 0}.my-appointment .btn{min-height:44px;padding:10px 16px;font-size:14px}.booking-message{margin:14px 0 0;color:var(--paper-muted)}.booking-message a{color:var(--paper-ink);font-weight:600}
     .summary{position:sticky;top:20px;padding:24px;border-radius:22px;background:var(--paper-ink);color:var(--ink)}
     .summary h3{margin-bottom:16px;font-size:20px}
     .summary dl{display:grid;gap:12px;margin:0}
@@ -154,12 +155,13 @@
     .review-meta{display:flex;flex-wrap:wrap;gap:8px 24px;padding-bottom:clamp(40px,6vw,72px);color:var(--muted);font-size:15px}
     .review-meta b{color:var(--brass)}
     .visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
-    .visit-phone{display:block;margin-top:18px;font:800 clamp(32px,5.4vw,72px)/1 var(--display);font-stretch:112%;text-decoration:none;font-variant-numeric:tabular-nums}
+    .visit-phone{display:flex;align-items:center;min-height:44px;margin-top:18px;font:800 clamp(32px,5.4vw,72px)/1 var(--display);font-stretch:112%;text-decoration:none;font-variant-numeric:tabular-nums}
     .visit dl{display:grid;gap:14px;margin:0}
     .visit dt{color:var(--brass);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
     .visit dd{margin:4px 0 0;color:var(--muted)}
     footer{padding:28px var(--margin) 36px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
-    .whatsapp{position:fixed;z-index:15;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;width:54px;height:54px;place-items:center;border-radius:50%;background:#1f7a46;color:#fff;box-shadow:0 12px 26px -10px rgba(0,0,0,.6);transition:transform .14s var(--ease)}
+    footer a{display:inline-flex;align-items:center;min-height:44px}
+.whatsapp{position:fixed;z-index:15;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;width:54px;height:54px;place-items:center;border-radius:50%;background:#1f7a46;color:#fff;box-shadow:0 12px 26px -10px rgba(0,0,0,.6);transition:transform .14s var(--ease)}
     .whatsapp svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .whatsapp:active{transform:scale(.95)}
 
@@ -210,7 +212,7 @@
     <figure class="hero-photo ph" aria-hidden="true"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1800&q=70&fit=crop" alt="" width="1800" height="1200" fetchpriority="high"></figure>
     <div class="topbar frame">
       <a class="logo" href="#inicio">El Filo<small>Barbería · Coyoacán</small></a>
-      <nav class="topnav" aria-label="Principal"><a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#visitanos">Visítanos</a><a class="btn" href="#citas">Aparta tu cita</a></nav>
+      <nav class="topnav" aria-label="Principal"><a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#mis-citas">Mis citas</a><a href="#visitanos">Visítanos</a><a class="btn" href="#citas">Aparta tu cita</a></nav>
     </div>
     <div class="hero-inner frame">
       <p class="eyebrow">Barbería en Coyoacán</p>
@@ -252,7 +254,7 @@
               <div class="booking-step" data-step="1" hidden><h3 class="display" tabindex="-1">¿Con quién?</h3><p class="step-hint">Si te da igual, te asignamos al que tenga lugar.</p><div class="options" id="booking-barbers"></div><button class="back" type="button">Atrás</button></div>
               <div class="booking-step" data-step="2" hidden><h3 class="display" tabindex="-1">Elige el día</h3><p class="step-hint">Los días sin lugares aparecen apagados.</p><div class="options days" id="booking-days"></div><p class="error" id="booking-day-error" aria-live="polite"></p><button class="back" type="button">Atrás</button></div>
               <div class="booking-step" data-step="3" hidden><h3 class="display" tabindex="-1">Elige la hora</h3><p class="step-hint" id="hours-hint">Horarios libres.</p><div class="options hours" id="booking-hours"></div><p class="error" id="booking-slot-error" aria-live="polite"></p><button class="back" type="button">Atrás</button></div>
-              <div class="booking-step" data-step="4" hidden><h3 class="display" tabindex="-1">Tus datos</h3><p class="step-hint">Te mandamos la confirmación por WhatsApp.</p><form id="booking-form" novalidate><label class="field">Nombre<input id="booking-name" name="name" autocomplete="name" aria-describedby="booking-name-error" required minlength="2"></label><small class="error" id="booking-name-error" role="status"></small><label class="field">WhatsApp<input id="booking-phone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" aria-describedby="booking-phone-error" placeholder="10 dígitos" required></label><small class="error" id="booking-phone-error" role="status"></small><button class="btn" type="submit" style="width:100%;margin-top:10px">Confirmar cita</button></form><button class="back" type="button">Atrás</button></div>
+              <div class="booking-step" data-step="4" hidden><h3 class="display" tabindex="-1">Tus datos</h3><p class="step-hint">Te mandamos la confirmación por WhatsApp.</p><form id="booking-form" novalidate><label class="field">Nombre<input id="booking-name" name="name" autocomplete="name" aria-describedby="booking-name-error" required minlength="2"></label><small class="error" id="booking-name-error" role="status"></small><label class="field">WhatsApp<input id="booking-phone" name="tel" type="tel" inputmode="numeric" autocomplete="tel" aria-describedby="booking-phone-help booking-phone-error" placeholder="10 dígitos" required></label><small class="step-hint" id="booking-phone-help">10 dígitos, sin espacios</small><small class="error" id="booking-phone-error" role="status"></small><button class="btn" type="submit" style="width:100%;margin-top:10px">Confirmar cita</button></form><button class="back" type="button">Atrás</button></div>
               <div class="booking-step" data-step="5" hidden aria-live="polite"><span class="done-badge" aria-hidden="true">✓</span><h3 class="display" tabindex="-1">¡Cita apartada!</h3><p id="booking-confirmation" class="step-hint"></p><div class="confirm-actions"><button class="btn" id="booking-ics" type="button">Agregar a mi calendario</button><a class="btn btn-ghost" id="booking-wa" target="_blank" rel="noopener">Avisar por WhatsApp</a></div><a class="panel-link" href="panel/">Ver cómo le llega al dueño →</a></div>
             </div>
             <noscript><p class="step-hint">Para apartar en línea, activa JavaScript en tu navegador.</p></noscript>
@@ -270,6 +272,10 @@
           </aside>
         </div>
       </div>
+    </section>
+
+    <section class="section booking-section" id="mis-citas" aria-labelledby="my-appointments-title">
+      <div class="frame"><div class="section-head"><p class="eyebrow">Tus reservas</p><h2 class="display" id="my-appointments-title">Mis citas</h2><p>Estas citas se guardan solo en este navegador.</p></div><div class="my-appointments" id="my-appointments"></div><p class="booking-message" id="booking-message" aria-live="polite"></p></div>
     </section>
 
     <section class="section" aria-labelledby="works-title">
@@ -315,7 +321,7 @@
   <a class="whatsapp" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20visitar%20Barber%C3%ADa%20El%20Filo" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7a8.5 8.5 0 1 1 16.6-3.6Z"/><path d="M8.2 7.8c.3-.7.6-.7 1-.7h.4c.2 0 .4 0 .5.4l.7 1.7c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.5.9 1.3 1.6 2.2 2.1.3.2.5.2.7-.1l.8-.9c.2-.2.4-.3.7-.2l1.6.8c.3.1.5.3.5.5 0 .4-.2 1.3-.8 1.8-.5.5-1.2.8-2.1.7-1.2-.1-2.7-.8-4.3-2.2-1.3-1.2-2.1-2.7-2.3-3.8-.2-.9.1-1.7.6-2.2Z"/></svg></a>
 
   <!-- Sube ?v= cuando cambie citas.js (Cloudflare guarda los JS unas horas). -->
-  <script src="citas.js?v=20261101"></script>
+  <script src="citas.js?v=20261129"></script>
   <script>
     (()=>{
       /* Fotos que no cargan: se ocultan y queda el fondo del marco. */
@@ -327,11 +333,12 @@
 
       const booking=window.CitasDemo;booking.seedIfEmpty();
       const flow=document.getElementById('booking-flow'),steps=[...flow.querySelectorAll('.booking-step')],stepperItems=[...document.querySelectorAll('#stepper li')];
-      const state={service:'',barber:'',date:'',hour:'',name:'',tel:'',saved:null};
+      const state={service:'',barber:'',date:'',hour:'',name:'',tel:'',saved:null,editing:null};
       const serviceWrap=document.getElementById('booking-services'),barberWrap=document.getElementById('booking-barbers'),daysWrap=document.getElementById('booking-days'),hoursWrap=document.getElementById('booking-hours');
       const money=n=>`$${n.toLocaleString('es-MX')}`;
       const keyFor=(base,offset)=>{const d=new Date(`${base}T12:00:00Z`);d.setUTCDate(d.getUTCDate()+offset);return`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`};
       const service=()=>booking.services.find(s=>s.id===state.service);
+      const businessWhatsApp=(text)=>`https://wa.me/525515338822?text=${encodeURIComponent(text)}`;
       const choice=(title,sub,pressed,action)=>{const el=document.createElement('button');el.type='button';el.className='choice';const b=document.createElement('b');b.textContent=title;el.append(b);if(sub){const s=document.createElement('small');s.textContent=sub;el.append(s)}if(pressed!==null)el.setAttribute('aria-pressed',String(pressed));el.addEventListener('click',action);return el};
 
       const renderSummary=()=>{const svc=service();document.getElementById('sum-service').textContent=svc?svc.name:'—';document.getElementById('sum-barber').textContent=state.barber||'—';document.getElementById('sum-day').textContent=state.date?booking.dateLabel(state.date):'—';document.getElementById('sum-hour').textContent=state.hour||'—';document.getElementById('sum-price').textContent=svc?money(svc.price):'—'};
@@ -343,18 +350,21 @@
       const findNextDay=()=>{for(let i=1;i<15;i++){const key=keyFor(state.date,i);if(booking.slotsFor(key,state.service,state.barber).length)return`Próximo día con lugar: ${booking.dateLabel(key)}.`}return'Escríbenos y te buscamos un horario.'};
       const renderHours=()=>{const slots=booking.slotsFor(state.date,state.service,state.barber);document.getElementById('hours-hint').textContent=`${booking.dateLabel(state.date)} · ${slots.length} horarios libres`;hoursWrap.replaceChildren(...slots.map(slot=>choice(slot.hora,null,state.hour===slot.hora,()=>{state.hour=slot.hora;if(state.barber==='Cualquiera'||!state.barber)state.barber=slot.barbero;showStep(4)})));document.getElementById('booking-slot-error').textContent=slots.length?'':`No quedan horas ese día. ${findNextDay()}`};
 
+      const renderMyAppointments=()=>{const wrap=document.getElementById('my-appointments'),citas=booking.myAppointments().sort((a,b)=>`${a.fecha}${a.hora}`.localeCompare(`${b.fecha}${b.hora}`));wrap.replaceChildren();if(!citas.length){wrap.textContent='Todavía no tienes citas apartadas.';return}citas.forEach(cita=>{const svc=booking.services.find(s=>s.id===cita.servicio),card=document.createElement('article'),title=document.createElement('h3'),details=document.createElement('p'),actions=document.createElement('div'),change=document.createElement('button'),cancel=document.createElement('button');card.className='my-appointment';title.textContent=`${cita.folio} · ${svc.name}`;details.textContent=`${cita.barbero} · ${booking.dateLabel(cita.fecha)} · ${cita.hora}`;actions.className='confirm-actions';change.className='btn btn-ghost';change.type='button';change.textContent='Cambiar día u hora';change.addEventListener('click',()=>{state.service=cita.servicio;state.barber=cita.barbero;state.date='';state.hour='';state.name=cita.nombre;state.tel=cita.tel;state.editing=cita;document.getElementById('booking-name').value=cita.nombre;document.getElementById('booking-phone').value=cita.tel;document.getElementById('booking-form').querySelector('[type="submit"]').textContent='Guardar cambio';renderServices();renderBarbers();renderDays();showStep(2);document.getElementById('citas').scrollIntoView({behavior:reduceMotion?'auto':'smooth'})});cancel.className='btn btn-ghost';cancel.type='button';cancel.textContent='Cancelar cita';cancel.addEventListener('click',async()=>{if(!await booking.confirmar('¿Cancelar esta cita?',`Se liberará el horario de la cita ${cita.folio}.`,'Cancelar cita','Conservar cita'))return;booking.remove(cita.id);renderMyAppointments();const message=document.getElementById('booking-message');message.replaceChildren('Tu cita se canceló. ',Object.assign(document.createElement('a'),{href:businessWhatsApp(`Hola, quiero avisar que cancelé mi cita ${cita.folio}.`),target:'_blank',rel:'noopener',textContent:'Avisar por WhatsApp'}))});actions.append(change,cancel);card.append(title,details,actions);wrap.append(card)})};
+
       flow.addEventListener('click',event=>{if(!event.target.matches('.back'))return;const index=steps.indexOf(event.target.closest('.booking-step'));if(index===4&&state.hour){state.hour=''}showStep(Math.max(0,index-1),-1)});
-      document.querySelectorAll('.pick').forEach(btn=>btn.addEventListener('click',()=>{state.service=btn.dataset.service;state.barber='';state.date='';state.hour='';renderServices();renderBarbers();showStep(1);document.getElementById('citas').scrollIntoView({behavior:reduceMotion?'auto':'smooth'})}));
+      document.querySelectorAll('.pick').forEach(btn=>btn.addEventListener('click',()=>{state.service=btn.dataset.service;state.barber='';state.date='';state.hour='';state.editing=null;document.getElementById('booking-form').querySelector('[type="submit"]').textContent='Confirmar cita';renderServices();renderBarbers();showStep(1);document.getElementById('citas').scrollIntoView({behavior:reduceMotion?'auto':'smooth'})}));
 
       const validName=value=>(value.match(/\p{L}/gu)||[]).length>=2;
       document.getElementById('booking-name').addEventListener('input',event=>{state.name=event.target.value.trim();document.getElementById('booking-name-error').textContent=state.name.length&&!validName(state.name)?'Escribe al menos 2 letras.':''});
       document.getElementById('booking-phone').addEventListener('input',event=>{state.tel=event.target.value.replace(/\D/g,'').slice(0,10);event.target.value=state.tel;document.getElementById('booking-phone-error').textContent=state.tel.length&&state.tel.length!==10?'Escribe los 10 dígitos de tu WhatsApp.':''});
-      document.getElementById('booking-form').addEventListener('submit',event=>{event.preventDefault();state.name=document.getElementById('booking-name').value.trim();state.tel=document.getElementById('booking-phone').value.replace(/\D/g,'');const nameError=document.getElementById('booking-name-error'),phoneError=document.getElementById('booking-phone-error');nameError.textContent=validName(state.name)?'':'Escribe tu nombre (mínimo 2 letras).';phoneError.textContent=state.tel.length!==10?'Escribe un WhatsApp de 10 dígitos.':'';if(nameError.textContent||phoneError.textContent)return;try{state.saved=booking.book({servicio:state.service,barbero:state.barber,fecha:state.date,hora:state.hour,nombre:state.name,tel:state.tel});state.barber=state.saved.barbero;document.getElementById('booking-confirmation').textContent=`¡Listo, ${state.name}! Te esperamos el ${booking.dateLabel(state.date)} a las ${state.hour} con ${state.saved.barbero}.`;const summary=`Cita en Barbería El Filo\n${service().name} · ${money(service().price)}\n${booking.dateLabel(state.date)} a las ${state.hour}\n${state.saved.barbero}`;document.getElementById('booking-wa').href=`https://wa.me/525515338822?text=${encodeURIComponent(`Hola, aparté una cita. ${summary}`)}`;showStep(5)}catch(error){state.hour='';renderHours();document.getElementById('booking-slot-error').textContent=error.message;showStep(3)}});
+      document.getElementById('booking-form').addEventListener('submit',event=>{event.preventDefault();state.name=document.getElementById('booking-name').value.trim();state.tel=document.getElementById('booking-phone').value.replace(/\D/g,'');const nameError=document.getElementById('booking-name-error'),phoneError=document.getElementById('booking-phone-error');nameError.textContent=validName(state.name)?'':'Escribe tu nombre (mínimo 2 letras).';phoneError.textContent=state.tel.length!==10?'Escribe un WhatsApp de 10 dígitos.':'';if(nameError.textContent||phoneError.textContent)return;try{const wasEditing=state.editing;state.saved=wasEditing?booking.update(wasEditing.id,{servicio:state.service,barbero:state.barber,fecha:state.date,hora:state.hour,nombre:state.name,tel:state.tel}):booking.book({servicio:state.service,barbero:state.barber,fecha:state.date,hora:state.hour,nombre:state.name,tel:state.tel});state.barber=state.saved.barbero;document.getElementById('booking-confirmation').textContent=wasEditing?`Listo, tu cita ${state.saved.folio} cambió al ${booking.dateLabel(state.date)} a las ${state.hour}.`:`¡Listo, ${state.name}! Tu folio es ${state.saved.folio}. Te esperamos el ${booking.dateLabel(state.date)} a las ${state.hour} con ${state.saved.barbero}.`;const summary=`${wasEditing?'Cambié':'Aparté'} la cita ${state.saved.folio} en Barbería El Filo\n${service().name} · ${booking.dateLabel(state.date)} a las ${state.hour}`;document.getElementById('booking-wa').href=businessWhatsApp(`Hola, ${summary}`);state.editing=null;document.getElementById('booking-form').querySelector('[type="submit"]').textContent='Confirmar cita';renderMyAppointments();showStep(5)}catch(error){state.hour='';renderHours();document.getElementById('booking-slot-error').textContent=error.message;showStep(3)}});
 
       const icsUtc=(date,clock)=>{const [year,month,day]=date.split('-').map(Number),[hour,minute]=clock.split(':').map(Number);let stamp=Date.UTC(year,month-1,day,hour,minute);for(let pass=0;pass<2;pass++){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:booking.zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(stamp)).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));stamp+=Date.UTC(year,month-1,day,hour,minute)-Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day),Number(p.hour),Number(p.minute))}return new Date(stamp).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
       document.getElementById('booking-ics').addEventListener('click',()=>{const endMin=Number(state.hour.slice(0,2))*60+Number(state.hour.slice(3))+Math.ceil(service().min/20)*20,endClock=`${String(Math.floor(endMin/60)).padStart(2,'0')}:${String(endMin%60).padStart(2,'0')}`;const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Akiko//Citas El Filo//ES\r\nBEGIN:VEVENT\r\nUID:${state.saved.id}@elfilo\r\nDTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}\r\nDTSTART:${icsUtc(state.date,state.hour)}\r\nDTEND:${icsUtc(state.date,endClock)}\r\nSUMMARY:${service().name} - Barbería El Filo\r\nDESCRIPTION:${state.saved.barbero} · ${state.name}\r\nEND:VEVENT\r\nEND:VCALENDAR`;const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='cita-el-filo.ics';a.click();URL.revokeObjectURL(url)});
 
-      renderServices();renderBarbers();renderSummary();
+      window.addEventListener('storage',event=>{if(event.key==='akiko-reservas-demo-v1')renderMyAppointments()});
+      renderServices();renderBarbers();renderSummary();renderMyAppointments();
     })();
   </script>
 </body>
