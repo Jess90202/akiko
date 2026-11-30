@@ -90,6 +90,13 @@
       if (!slot) throw new Error('Ese horario acaba de ocuparse. Elige otra hora.');
       Object.assign(cita, changes, { servicio: svc.id, barbero: slot.barbero }); write(data); return cita;
     },
+    gaps(date, barber, exceptId) {
+      const data = read();
+      return [
+        ...data.bloqueos.filter(b => b.fecha === date && b.barbero === barber).map(b => `bloqueado de ${b.desde} a ${b.hasta}`),
+        ...data.citas.filter(c => c.fecha === date && c.barbero === barber && c.estado !== 'cancelada' && c.id !== exceptId).sort((a, b) => a.hora.localeCompare(b.hora)).map(c => `ocupado de ${c.hora} a ${time(mins(c.hora) + duration(c.servicio))}`)
+      ];
+    },
     myAppointments() { return read().citas.filter(c => c.cliente); },
     block(barbero, fecha, desde, hasta) { const data = read(); if (mins(hasta) <= mins(desde)) throw new Error('La hora final debe ser posterior a la inicial.'); if (data.citas.some(c => c.fecha === fecha && c.barbero === barbero && c.estado !== 'cancelada' && mins(desde) < mins(c.hora) + duration(c.servicio) && mins(hasta) > mins(c.hora))) throw new Error('El bloqueo se cruza con una cita existente.'); const bloque = { id: id(), barbero, fecha, desde, hasta, tipo: 'bloqueo' }; data.bloqueos.push(bloque); write(data); return bloque; },
     seedIfEmpty(force = false) {

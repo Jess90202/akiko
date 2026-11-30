@@ -88,6 +88,12 @@
     .actions .wa{justify-content:center;min-height:50px;font-size:15px}
     .error{min-height:18px;margin:8px 0 0;color:var(--late);font-size:13px}
     .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .who{display:block;width:100%;min-height:44px;padding:0;text-align:left}
+    .mini{margin:0 0 8px;padding:0;list-style:none;font-size:14px}
+    .mini li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
+    .mini span{color:var(--mute)}
+    .mini b{text-align:right;font-weight:600}
+    .sub{margin:16px 0 4px;font-size:14px;font-weight:600}
     .toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:20;max-width:calc(100% - 32px);padding:12px 18px;border-radius:18px;background:var(--graphite);color:#fff;font-weight:500;box-shadow:0 14px 30px rgba(23,24,43,.3);opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
     .toast.show{opacity:1;transform:translate(-50%,0)}
     @media(max-width:380px){.stats{gap:6px}.stat{padding:12px 8px}.hero{padding:20px 16px 60px}.wa span{display:none}.wa{padding:0 12px}}
@@ -197,6 +203,46 @@
     </form>
   </dialog>
 
+  <dialog id="client-dialog" aria-labelledby="cl-title">
+    <form class="sheet" id="client-form" novalidate>
+      <h3 id="cl-title"></h3>
+      <ul class="mini" id="cl-info"></ul>
+      <label for="cl-name" id="cl-name-label">Nombre</label>
+      <input class="field" id="cl-name" autocomplete="off">
+      <div id="cl-pet-field">
+        <label for="cl-pet">Mascota</label>
+        <input class="field" id="cl-pet" autocomplete="off">
+      </div>
+      <label for="cl-phone">Celular</label>
+      <input class="field" id="cl-phone" inputmode="numeric" maxlength="10" aria-describedby="cl-phone-help">
+      <p class="helper" id="cl-phone-help">10 dígitos, sin espacios</p>
+      <label for="cl-cycle">Ciclo en días</label>
+      <input class="field" id="cl-cycle" inputmode="numeric" maxlength="3" aria-describedby="cl-cycle-help">
+      <p class="helper" id="cl-cycle-help">Cada cuántos días le toca volver: de 7 a 120.</p>
+      <h4 class="sub">Historial de servicios</h4>
+      <ul class="mini" id="cl-history"></ul>
+      <label for="cl-notes">Notas</label>
+      <textarea class="field" id="cl-notes"></textarea>
+      <p class="error" id="cl-error" aria-live="polite"></p>
+      <div class="actions">
+        <button class="ghost" type="button" id="cl-delete"></button>
+        <button class="primary" type="submit">Guardar</button>
+      </div>
+      <button class="link-btn" type="button" id="cl-close">Cerrar</button>
+    </form>
+  </dialog>
+
+  <dialog id="ask-dialog" aria-labelledby="ask-title">
+    <form method="dialog" class="sheet">
+      <h3 id="ask-title"></h3>
+      <p id="ask-text"></p>
+      <div class="actions">
+        <button class="ghost" value="no">Cancelar</button>
+        <button class="primary" value="si" id="ask-ok"></button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -228,7 +274,7 @@
       const b = BIZ[biz];
       return {
         biz, day: TODAY, sales: 0, done: [],
-        clients: b.clients.map(([name, pet, svc, ago], i) => ({ id: biz + i, name, pet, phone: '5500' + String(123456 + i * 7919).slice(-6), svc, last: iso(today - ago * DAY) }))
+        clients: b.clients.map(([name, pet, svc, ago], i) => ({ id: biz + i, name, pet, phone: '5500' + String(123456 + i * 7919).slice(-6), svc, last: iso(today - ago * DAY), history: [{ date: iso(today - ago * DAY), svc, price: b.services[svc][2] }] }))
       };
     }
 
@@ -243,9 +289,11 @@
 
     const biz = () => BIZ[state.biz];
     const svcOf = c => biz().services[c.svc];
+    const cycleOf = c => c.cycle ?? svcOf(c)[1];
+    const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     function status(c) {
       const days = Math.round((today - parse(c.last)) / DAY);
-      const left = svcOf(c)[1] - days;
+      const left = cycleOf(c) - days;
       return { days, left, tone: left < 0 ? 'late' : left <= 7 ? 'week' : 'ok' };
     }
     const label = c => c.pet ? `${c.name} · ${c.pet}` : c.name;
@@ -291,12 +339,14 @@
       $('progress-text').textContent = `Contactadas ${done.length} de ${total}`;
       $('progress-bar').style.width = total ? `${(done.length / total) * 100}%` : '100%';
 
-      const q = $('search').value.trim().toLowerCase();
-      const list = rows.filter(r => label(r.c).toLowerCase().includes(q)).sort((a, b) => a.s.left - b.s.left);
+      const q = plain($('search').value.trim());
+      const list = rows.filter(r => plain(label(r.c)).includes(q)).sort((a, b) => a.s.left - b.s.left);
       $('all-count').textContent = `${state.clients.length} en total`;
       $('all').innerHTML = list.map(({ c, s }) => {
-        const next = new Date(parse(c.last).getTime() + svcOf(c)[1] * DAY);
-        return `<li class="row ${s.tone}"><span class="dot" aria-hidden="true"></span><div><b>${esc(label(c))}</b><small>${esc(svcOf(c)[0])} · próxima visita aprox. ${fmtDate(next)}</small></div><span class="chip">${s.tone === 'late' ? 'Atrasada' : s.tone === 'week' ? 'Esta semana' : 'Al día'}</span></li>`;
+        const next = new Date(parse(c.last).getTime() + cycleOf(c) * DAY);
+        const contacted = state.done.includes(c.id);
+        const chip = contacted ? (biz().pets ? 'Contactado hoy' : 'Contactada hoy') : s.tone === 'late' ? 'Atrasada' : s.tone === 'week' ? 'Esta semana' : 'Al día';
+        return `<li class="row ${contacted ? 'ok' : s.tone}"><span class="dot" aria-hidden="true"></span><button class="who" type="button" data-client="${esc(c.id)}"><b>${esc(label(c))}</b><small>${esc(svcOf(c)[0])} · próxima visita aprox. ${fmtDate(next)}</small></button><span class="chip">${chip}</span></li>`;
       }).join('') || '<li class="empty">No hay nadie con ese nombre.</li>';
     }
 
@@ -366,6 +416,7 @@
       }
       client.svc = Number($('reg-service').value);
       client.last = TODAY;
+      (client.history ||= []).unshift({ date: TODAY, svc: client.svc, price });
       state.done = state.done.filter(id => id !== client.id);
       state.sales += price;
       save(); render();
@@ -376,9 +427,67 @@
     $('search').addEventListener('input', render);
     document.querySelectorAll('[data-biz]').forEach(b => b.addEventListener('click', () => {
       if (b.dataset.biz === state.biz) return;
-      save(); load(b.dataset.biz); render();
+      save(); load(b.dataset.biz); $('search').value = ''; render();
     }));
-    $('reset').addEventListener('click', () => {
+    function ask(title, text, okLabel) {
+      const dialog = $('ask-dialog');
+      $('ask-title').textContent = title;
+      $('ask-text').textContent = text;
+      $('ask-ok').textContent = okLabel;
+      dialog.returnValue = '';
+      return new Promise(resolve => {
+        dialog.addEventListener('close', () => resolve(dialog.returnValue === 'si'), { once: true });
+        dialog.showModal();
+      });
+    }
+
+    let editing = null;
+    $('all').addEventListener('click', e => {
+      const btn = e.target.closest('[data-client]');
+      if (!btn) return;
+      editing = state.clients.find(c => c.id === btn.dataset.client);
+      const next = new Date(parse(editing.last).getTime() + cycleOf(editing) * DAY);
+      $('cl-title').textContent = label(editing);
+      $('cl-info').innerHTML = [['Servicio', svcOf(editing)[0]], ['Última visita', fmtDate(parse(editing.last))], ['Próxima visita aprox.', fmtDate(next)]]
+        .map(([k, v]) => `<li><span>${k}</span><b>${esc(v)}</b></li>`).join('');
+      $('cl-name-label').textContent = biz().pets ? 'Nombre del dueño' : 'Nombre';
+      $('cl-pet-field').hidden = !biz().pets;
+      $('cl-name').value = editing.name;
+      $('cl-pet').value = editing.pet;
+      $('cl-phone').value = editing.phone;
+      $('cl-cycle').value = cycleOf(editing);
+      $('cl-notes').value = editing.notes || '';
+      $('cl-history').innerHTML = (editing.history || []).map(h => `<li><span>${fmtDate(parse(h.date))} · ${esc(biz().services[h.svc][0])}</span><b>${money(h.price)}</b></li>`).join('') || '<li><span>Aún no hay servicios registrados.</span></li>';
+      $('cl-delete').textContent = biz().pets ? 'Borrar cliente' : 'Borrar clienta';
+      $('cl-error').textContent = '';
+      $('client-dialog').showModal();
+    });
+    $('cl-close').addEventListener('click', () => $('client-dialog').close());
+    $('client-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('cl-name').value.trim(), pet = $('cl-pet').value.trim(), phone = $('cl-phone').value.trim(), cycle = Number($('cl-cycle').value);
+      const error = !name ? 'Escribe el nombre.'
+        : biz().pets && !pet ? 'Escribe el nombre de la mascota.'
+        : !/^\d{10}$/.test(phone) ? 'El celular debe tener 10 dígitos.'
+        : cycle !== cycleOf(editing) && !(Number.isInteger(cycle) && cycle >= 7 && cycle <= 120) ? 'El ciclo debe ser de 7 a 120 días.' : '';
+      $('cl-error').textContent = error;
+      if (error) return;
+      Object.assign(editing, { name, pet, phone, cycle, notes: $('cl-notes').value.trim() });
+      save(); render();
+      $('client-dialog').close();
+      toast('Cambios guardados');
+    });
+    $('cl-delete').addEventListener('click', async () => {
+      if (!await ask(`¿Borrar a ${label(editing)}?`, 'Se borrará su ficha y su historial.', 'Borrar')) return;
+      state.clients = state.clients.filter(c => c !== editing);
+      state.done = state.done.filter(id => id !== editing.id);
+      save(); render();
+      $('client-dialog').close();
+      toast('Registro borrado');
+    });
+
+    $('reset').addEventListener('click', async () => {
+      if (!await ask('¿Reiniciar el ejemplo?', 'Se borrarán los cambios de este negocio.', 'Reiniciar')) return;
       try { localStorage.removeItem(storageKey(state.biz)); } catch {}
       state = seed(state.biz); render(); toast('Demo reiniciado');
     });
