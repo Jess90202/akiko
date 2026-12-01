@@ -69,7 +69,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=20261207">
+<link rel="stylesheet" href="home.css?v=20261208">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -269,49 +269,68 @@
   <section id="demos" class="sec sec-aqua" data-bg="aqua" aria-labelledby="demos-title">
     <h2 id="demos-title" class="title rv">Pruébalo tú mismo</h2>
     <p class="lead rv">Abre cada demo en tu celular y úsalo como lo usaría tu cliente.</p>
-    <div class="demos rv">
-      <article class="dcard">
-        <img src="demos/previews/menu-qr.webp?v=2" alt="Vista previa del demo del menú QR de Brasa y Maíz" width="480" height="720" loading="lazy">
+    <div class="cflow rv" id="cflow" role="region" aria-roledescription="carrusel" aria-label="Demos de Akiko" tabindex="0">
+      <article class="dcard card-royal" role="group" aria-roledescription="diapositiva" aria-label="1 de 6">
+        <div class="mini"><img src="demos/previews/menu-qr.webp?v=2" alt="Vista previa del demo del menú QR de Brasa y Maíz" width="480" height="720" loading="lazy"></div>
+        <p class="cat">Restaurantes</p>
         <h3>Menú QR</h3>
-        <p>Brasa &amp; Maíz: carta con fotos y un modo dueño para cambiar precios.</p>
-        <p class="price">$800</p>
-        <div class="dcard-btns"><a class="btn-burst btn-sky" href="demos/menu-qr/" target="_blank" rel="noopener">Abrir demo</a></div>
+        <p class="dtext">Brasa &amp; Maíz: carta con fotos y un modo dueño para cambiar precios.</p>
+        <div class="dfoot">
+          <div class="drow"><span class="price">$800</span><a class="btn-burst btn-paper" href="demos/menu-qr/" target="_blank" rel="noopener">Abrir demo</a></div>
+        </div>
       </article>
-      <article class="dcard">
-        <img src="demos/previews/cafeteria.webp" alt="Vista previa del demo de la página web de Café Bruma" width="480" height="720" loading="lazy">
+      <article class="dcard card-sky" role="group" aria-roledescription="diapositiva" aria-label="2 de 6">
+        <div class="mini"><img src="demos/previews/cafeteria.webp" alt="Vista previa del demo de la página web de Café Bruma" width="480" height="720" loading="lazy"></div>
+        <p class="cat">Negocios</p>
         <h3>Página web</h3>
-        <p>Café Bruma: menú con fotos y precios, reseñas, ubicación y pedidos por WhatsApp.</p>
-        <p class="price">$5,000</p>
-        <div class="dcard-btns"><a class="btn-burst btn-sky" href="demos/cafeteria/" target="_blank" rel="noopener">Abrir demo</a></div>
+        <p class="dtext">Café Bruma: menú con fotos y precios, reseñas, ubicación y pedidos por WhatsApp.</p>
+        <div class="dfoot">
+          <div class="drow"><span class="price">$5,000</span><a class="btn-burst btn-paper" href="demos/cafeteria/" target="_blank" rel="noopener">Abrir demo</a></div>
+        </div>
       </article>
-      <article class="dcard">
-        <img src="demos/previews/reservas.webp" alt="Vista previa del demo de Akiko Reservas" width="480" height="720" loading="lazy">
+      <article class="dcard card-deep" role="group" aria-roledescription="diapositiva" aria-label="3 de 6">
+        <div class="mini"><img src="demos/previews/reservas.webp" alt="Vista previa del demo de Akiko Reservas" width="480" height="720" loading="lazy"></div>
+        <p class="cat">Citas</p>
         <h3>Akiko Reservas</h3>
-        <p>Tu cliente se agenda solo desde tu página y tú ves sus citas en tu panel.</p>
-        <p class="price">$1,500 + $249/mes</p>
-        <div class="dcard-btns"><a class="btn-burst btn-sky" href="demos/reservas/#citas">Reservar como cliente</a><a class="btn-burst btn-line" href="demos/reservas/panel/">Panel del dueño</a></div>
+        <p class="dtext">Tu cliente se agenda solo desde tu página y tú ves sus citas en tu panel.</p>
+        <div class="dfoot">
+          <div class="drow"><span class="price">$1,500 + $249/mes</span><a class="btn-burst btn-paper" href="demos/reservas/#citas">Abrir demo</a></div>
+          <p class="dextra"><a class="xl" href="demos/reservas/panel/">Panel del dueño</a></p>
+        </div>
       </article>
-      <article class="dcard">
-        <img src="demos/previews/citas.webp" alt="Vista previa del demo de Akiko Citas" width="480" height="720" loading="lazy">
+      <article class="dcard card-storm" role="group" aria-roledescription="diapositiva" aria-label="4 de 6">
+        <div class="mini"><img src="demos/previews/citas.webp" alt="Vista previa del demo de Akiko Citas" width="480" height="720" loading="lazy"></div>
+        <p class="cat">Citas</p>
         <h3>Akiko Citas</h3>
-        <p>La app te dice a quién escribirle hoy y te deja el WhatsApp listo.</p>
-        <p class="price">$199/mes</p>
-        <div class="dcard-btns"><a class="btn-burst btn-sky" href="demos/citas/">Probar el demo</a></div>
+        <p class="dtext">La app te dice a quién escribirle hoy y te deja el WhatsApp listo.</p>
+        <div class="dfoot">
+          <div class="drow"><span class="price">$199/mes</span><a class="btn-burst btn-paper" href="demos/citas/">Abrir demo</a></div>
+        </div>
       </article>
-      <article class="dcard">
-        <img src="demos/previews/lealtad.webp" alt="Vista previa del demo de Akiko Lealtad" width="480" height="720" loading="lazy">
+      <article class="dcard card-blue" role="group" aria-roledescription="diapositiva" aria-label="5 de 6">
+        <div class="mini"><img src="demos/previews/lealtad.webp" alt="Vista previa del demo de Akiko Lealtad" width="480" height="720" loading="lazy"></div>
+        <p class="cat">Lealtad</p>
         <h3>Akiko Lealtad</h3>
-        <p>Tu cliente crea su tarjeta de sellos y tú sumas sus visitas.</p>
-        <p class="price">$349/mes</p>
-        <div class="dcard-btns"><a class="btn-burst btn-sky" href="demos/lealtad/">Probar el demo</a></div>
+        <p class="dtext">Tu cliente crea su tarjeta de sellos y tú sumas sus visitas.</p>
+        <div class="dfoot">
+          <div class="drow"><span class="price">$349/mes</span><a class="btn-burst btn-paper" href="demos/lealtad/">Abrir demo</a></div>
+        </div>
       </article>
-      <article class="dcard">
-        <img src="demos/previews/invitaciones.webp" alt="Vista previa de la invitación digital de boda" width="480" height="720" loading="lazy">
+      <article class="dcard card-ink" role="group" aria-roledescription="diapositiva" aria-label="6 de 6">
+        <div class="mini"><img src="demos/previews/invitaciones.webp" alt="Vista previa de la invitación digital de boda" width="480" height="720" loading="lazy"></div>
+        <p class="cat">Eventos</p>
         <h3>Invitaciones</h3>
-        <p>Para bodas, XV y cumpleaños. Tus invitados la abren en el celular y te confirman si van.</p>
-        <p class="price">desde $450</p>
-        <div class="dcard-btns"><a class="btn-burst btn-sky" href="inv/valeria-andres/">Ver boda</a><a class="btn-burst btn-line" href="inv/sofia-30/">Ver cumpleaños</a></div>
+        <p class="dtext">Para bodas, XV y cumpleaños. Tus invitados la abren en el celular y te confirman si van.</p>
+        <div class="dfoot">
+          <div class="drow"><span class="price">desde $450</span><a class="btn-burst btn-paper" href="inv/valeria-andres/">Abrir demo</a></div>
+          <p class="dextra"><a class="xl" href="inv/valeria-andres/">Boda</a><a class="xl" href="inv/sofia-30/">Cumpleaños</a></p>
+        </div>
       </article>
+    </div>
+    <div class="cctl">
+      <button class="cbtn" type="button" id="c-prev"><svg class="ico flip"><use href="#i-arrow"/></svg> Anterior</button>
+      <div class="cdots" role="group" aria-label="Elegir demo"><button type="button" class="cdot" aria-label="Ver demo 1: Menú QR"><i></i></button><button type="button" class="cdot" aria-label="Ver demo 2: Página web"><i></i></button><button type="button" class="cdot" aria-label="Ver demo 3: Akiko Reservas"><i></i></button><button type="button" class="cdot" aria-label="Ver demo 4: Akiko Citas"><i></i></button><button type="button" class="cdot" aria-label="Ver demo 5: Akiko Lealtad"><i></i></button><button type="button" class="cdot" aria-label="Ver demo 6: Invitaciones"><i></i></button></div>
+      <button class="cbtn" type="button" id="c-next">Siguiente <svg class="ico"><use href="#i-arrow"/></svg></button>
     </div>
 
     <div class="vpanel rv" id="vpanel">
@@ -450,6 +469,6 @@
   </div>
 </div>
 
-<script src="home.js?v=20261207"></script>
+<script src="home.js?v=20261208"></script>
 </body>
 </html>

@@ -354,7 +354,7 @@ if (matchMedia('(hover: hover)').matches) {
 }
 
 if (matchMedia('(hover: hover)').matches && !reduceMotion.matches) {
-  document.querySelectorAll('[data-tilt], .dcard').forEach(el => {
+  document.querySelectorAll('[data-tilt]').forEach(el => {
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
@@ -400,4 +400,47 @@ if (reduceMotion.matches) {
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   addEventListener('resize', update);
   update();
+})();
+
+(function () {
+  const flow = document.getElementById('cflow');
+  const cards = [...flow.querySelectorAll('.dcard')];
+  const dots = [...document.querySelectorAll('.cdot')];
+  let active = -1;
+  let queued = false;
+
+  function mark() {
+    queued = false;
+    const mid = flow.scrollLeft + flow.clientWidth / 2;
+    let best = 0;
+    cards.forEach((card, i) => {
+      if (Math.abs(card.offsetLeft + card.offsetWidth / 2 - mid) < Math.abs(cards[best].offsetLeft + cards[best].offsetWidth / 2 - mid)) best = i;
+    });
+    if (best === active) return;
+    active = best;
+    cards.forEach((card, i) => {
+      card.classList.toggle('is-active', i === active);
+      card.classList.toggle('is-near', Math.abs(i - active) === 1);
+      if (i === active) card.setAttribute('aria-live', 'polite'); else card.removeAttribute('aria-live');
+    });
+    dots.forEach((d, i) => d.classList.toggle('is-on', i === active));
+  }
+  function go(i) {
+    const card = cards[clamp(i, 0, cards.length - 1)];
+    flow.scrollTo({ left: card.offsetLeft - (flow.clientWidth - card.offsetWidth) / 2, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  }
+  flow.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  flow.addEventListener('keydown', e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); go(active + step); }
+  });
+  flow.addEventListener('click', e => {
+    const card = e.target.closest('.dcard');
+    if (card && !card.classList.contains('is-active')) { e.preventDefault(); go(cards.indexOf(card)); }
+  });
+  document.getElementById('c-prev').addEventListener('click', () => go(active - 1));
+  document.getElementById('c-next').addEventListener('click', () => go(active + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  addEventListener('resize', () => go(active));
+  mark();
 })();
