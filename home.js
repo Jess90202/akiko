@@ -67,8 +67,7 @@ document.querySelectorAll('h1, h2').forEach(heading => {
   heading.classList.add('rv', 'words');
 });
 
-(function () {
-  const items = document.querySelectorAll('.rv, .mk');
+function reveal(items) {
   if (!('IntersectionObserver' in window)) {
     items.forEach(el => el.classList.add('in'));
     return;
@@ -88,7 +87,8 @@ document.querySelectorAll('h1, h2').forEach(heading => {
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
   items.forEach(el => io.observe(el));
-})();
+}
+reveal(document.querySelectorAll('.rv, .mk'));
 
 (function () {
   const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -215,90 +215,52 @@ const schedule = getSchedule();
     { id: 'akiko-menu-qr-06', title: 'Menú QR', cat: 'Restaurantes', desc: 'Tu carta con fotos y precios siempre al día, sin imprimir.', demo: 'demos/menu-qr/' },
     { id: 'akiko-invitaciones-07', title: 'Invitaciones', cat: 'Eventos', desc: 'Tus invitados la abren en el celular y confirman en un toque.', demo: 'inv/valeria-andres/' }
   ];
-  const NEW_IDS = VIDEOS.slice(-3).map(v => v.id);
-  const STORE = 'akiko_vistos';
   const $ = id => document.getElementById(id);
   const poster = v => `assets/home/posters/${v.id}.webp`;
-  const label = v => 'Video ' + v.id.slice(-2);
-  const playIcon = '<span class="play"><svg class="ico ico-fill"><use href="#i-play"/></svg></span>';
-  const video = $('feat-video');
-  let cat = '';
-  let current = VIDEOS[0];
+  const grid = $('vg-grid');
+  const dialog = $('vg-dialog');
+  const video = $('vg-video');
+  let opener = null;
 
-  const visible = () => VIDEOS.filter(v => !cat || v.cat === cat);
-  const readSeen = () => { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch (e) { return []; } };
+  grid.innerHTML = VIDEOS.map(v =>
+    `<li class="rv"><button class="vcard" type="button" data-id="${v.id}" data-cat="${v.cat}"><span class="vc-img"><img src="${poster(v)}" alt="" width="720" height="1280" loading="lazy"><span class="vc-play"><svg class="ico ico-fill"><use href="#i-play"/></svg></span></span><span class="vc-info"><b>${v.title}</b><small>${v.cat}</small></span></button></li>`).join('');
+  reveal(grid.querySelectorAll('.rv'));
 
-  function renderFeatured() {
+  document.querySelectorAll('.vg-filters button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.vg-filters button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    let count = 0;
+    grid.querySelectorAll('li').forEach(li => {
+      const show = !btn.dataset.cat || li.firstElementChild.dataset.cat === btn.dataset.cat;
+      li.hidden = !show;
+      if (show) count++;
+    });
+    $('vg-count').textContent = count + (count === 1 ? ' video' : ' videos');
+  }));
+
+  grid.addEventListener('click', e => {
+    opener = e.target.closest('.vcard');
+    if (!opener) return;
+    const v = VIDEOS.find(item => item.id === opener.dataset.id);
+    video.poster = poster(v);
+    video.src = `assets/home/videos/${v.id}.mp4`;
+    video.setAttribute('aria-label', 'Video: ' + v.title);
+    $('vg-dtitle').textContent = v.title;
+    $('vg-ddesc').textContent = v.desc;
+    $('vg-wa').href = 'https://wa.me/525515338822?text=' + encodeURIComponent(`Hola, vi el video de ${v.title} y quiero informes`);
+    $('vg-demo').hidden = !v.demo;
+    $('vg-demo').href = v.demo || '#';
+    dialog.showModal();
+    video.play().catch(() => {}); // se interrumpe si cierran el modal antes de que cargue
+  });
+  dialog.querySelector('.vg-x').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
     video.pause();
-    video.poster = poster(current);
-    video.src = `assets/home/videos/${current.id}.mp4`;
-    video.setAttribute('aria-label', 'Video: ' + current.title);
-    $('vp-bg').src = poster(current);
-    $('feat-title').textContent = current.title;
-    $('feat-desc').textContent = current.desc;
-    $('feat-tags').innerHTML = `<span>${current.cat}</span>` + (NEW_IDS.includes(current.id) ? '<span>Nuevo</span>' : '');
-    $('feat-wa').href = 'https://wa.me/525515338822?text=' + encodeURIComponent(`Hola, vi el video de ${current.title} y quiero informes`);
-    const demo = $('feat-demo');
-    demo.hidden = !current.demo;
-    demo.href = current.demo || '#';
-    demo.setAttribute('aria-label', 'Ver demo de ' + current.title);
-  }
-
-  function renderRow() {
-    const row = $('vp-row');
-    row.innerHTML = visible().filter(v => v !== current).map(v =>
-      `<li><button class="rcard" type="button" data-id="${v.id}"><img src="${poster(v)}" alt="" width="720" height="1280" loading="lazy"><small>${label(v)}</small><b>${v.title}</b>${playIcon}</button></li>`).join('');
-  }
-
-  function renderSide() {
-    $('vp-new').innerHTML = VIDEOS.filter(v => NEW_IDS.includes(v.id)).map(v =>
-      `<li><button class="thumb" type="button" data-id="${v.id}"><img src="${poster(v)}" alt="" width="720" height="1280" loading="lazy"><b>${v.title}</b>${playIcon}</button></li>`).join('');
-    const seen = readSeen().map(id => VIDEOS.find(v => v.id === id)).filter(Boolean).slice(0, 3);
-    const list = seen.length ? seen : [VIDEOS[0], VIDEOS[1], VIDEOS[5]];
-    $('vp-seen-t').textContent = seen.length ? 'Sigue viendo' : 'Empieza por aquí';
-    $('vp-seen').innerHTML = list.map(v =>
-      `<li><button class="seen" type="button" data-id="${v.id}"><img src="${poster(v)}" alt="" width="48" height="48" loading="lazy"><span><b>${v.title}</b><small>${label(v)}</small></span>${playIcon}</button></li>`).join('');
-  }
-
-  function select(next) {
-    current = next;
-    renderFeatured();
-    renderRow();
-  }
-
-  function applyFilter(value) {
-    cat = value;
-    document.querySelectorAll('.vp-filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
-    const list = visible();
-    $('vp-count').textContent = list.length + (list.length === 1 ? ' video' : ' videos');
-    if (!list.includes(current)) select(list[0]); else renderRow();
-  }
-
-  function step(dir) {
-    const list = visible();
-    const i = list.indexOf(current);
-    select(list[i < 0 ? 0 : (i + dir + list.length) % list.length]);
-  }
-
-  $('vpanel').addEventListener('click', e => {
-    const card = e.target.closest('[data-id]');
-    if (!card) return;
-    select(VIDEOS.find(v => v.id === card.dataset.id));
-    $('feat').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+    if (opener) opener.focus();
   });
-  document.querySelectorAll('.vp-filters button').forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.cat)));
-  $('vp-all').addEventListener('click', () => applyFilter(''));
-  $('feat-prev').addEventListener('click', () => step(-1));
-  $('feat-next').addEventListener('click', () => step(1));
-  $('feat-play').addEventListener('click', () => { video.muted = false; video.play(); });
-  video.addEventListener('play', () => {
-    const ids = [current.id, ...readSeen().filter(id => id !== current.id)].slice(0, 3);
-    try { localStorage.setItem(STORE, JSON.stringify(ids)); } catch (e) {}
-    renderSide();
-  });
-
-  renderSide();
-  renderRow();
 })();
 
 (function () {
@@ -363,7 +325,7 @@ if (matchMedia('(hover: hover)').matches) {
   }
   addEventListener('scroll', () => glow.classList.remove('on'), { passive: true });
   document.addEventListener('pointermove', e => {
-    const card = e.target.closest('.plist li, .dcard, .rcard, .tile, .feature');
+    const card = e.target.closest('.plist li, .dcard, .tile, .feature');
     if (card) {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', e.clientX - r.left + 'px');
