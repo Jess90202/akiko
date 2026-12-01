@@ -115,7 +115,7 @@ document.querySelectorAll('h1, h2').forEach(heading => {
   });
 })();
 
-const schedule = (function () {
+function getSchedule() {
   const parts = {};
   new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
     .formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; });
@@ -123,16 +123,21 @@ const schedule = (function () {
   const minute = Number(parts.hour) * 60 + Number(parts.minute);
   const dayNames = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   const isOpen = today >= 1 && today <= 5 ? minute >= 600 && minute < 1080 : today === 6 && minute >= 600 && minute < 900;
-  function nextOpening() {
-    if (today >= 1 && today <= 6 && minute < 600) return 'hoy a las 10:00';
+  let next = 'hoy a las 10:00';
+  let workDay = today;
+  if (!(today >= 1 && today <= 6 && minute < 600)) {
     for (let offset = 1; offset <= 7; offset++) {
       const day = (today + offset) % 7;
       if (day === 0) continue;
-      return offset === 1 ? 'mañana a las 10:00' : `el ${dayNames[day]} a las 10:00`;
+      next = offset === 1 ? 'mañana a las 10:00' : `el ${dayNames[day]} a las 10:00`;
+      workDay = day;
+      break;
     }
   }
-  return { isOpen, next: nextOpening(), closes: today === 6 ? '15:00' : '18:00' };
-})();
+  const closeMin = (isOpen ? today : workDay) === 6 ? 900 : 1080;
+  return { isOpen, next, today, minute, closeMin, closes: closeMin / 60 + ':00' };
+}
+const schedule = getSchedule();
 
 (function () {
   const status = document.getElementById('status');
@@ -141,43 +146,63 @@ const schedule = (function () {
 })();
 
 (function () {
-  const KEY = 'akiko_after_hours_seen';
-  try { if (sessionStorage.getItem(KEY) === '1') return; } catch (e) {}
-  const media = schedule.isOpen
-    ? '<span class="dot"></span>'
-    : '<img src="assets/home/akiko/mesero.webp" width="56" height="56" alt="" decoding="async">';
-  const text = schedule.isOpen
-    ? '<strong>Estamos abiertos</strong><p>Te respondemos hoy hasta las ' + schedule.closes + '.</p>'
-    : '<strong>Akiko está descansando</strong><p>Te respondemos en cuanto abramos: ' + schedule.next + '.</p>';
-  const toast = document.createElement('aside');
-  toast.id = 'after-hours';
-  toast.setAttribute('role', 'status');
-  toast.innerHTML = '<div class="ah-media">' + media + '</div><div>' + text + '<a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Escribir por WhatsApp</a></div><button class="ah-close" type="button" aria-label="Cerrar aviso">×</button>';
-  document.body.appendChild(toast);
+  const aside = document.createElement('aside');
+  aside.id = 'after-hours';
+  aside.className = 'ah';
+  aside.setAttribute('aria-label', 'Horario de atención');
+  aside.innerHTML = '<div class="ah-card" id="ah-card" inert>' +
+    '<button class="ah-close" type="button" aria-label="Cerrar horario">×</button>' +
+    '<p class="ah-title">Horario</p>' +
+    '<ul class="ah-week"><li>Lun a vie 10:00 a 18:00</li><li>Sábado 10:00 a 15:00</li><li>Domingo cerrado</li></ul>' +
+    '<a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>' +
+    '<button class="ah-pill" type="button" aria-expanded="false" aria-controls="ah-card">' +
+    '<span class="ah-line"><i class="dot"></i><span class="ah-text"></span></span>' +
+    '<span class="ah-rule"><i class="ah-fill"></i><i class="ah-mark"></i></span>' +
+    '<span class="ah-times"><span>10:00</span><span class="ah-end"></span></span></button>';
+  document.body.appendChild(aside);
 
-  let shown = false;
-  function hide() {
-    if (!toast.classList.contains('show')) return;
-    toast.classList.add('leaving');
-    setTimeout(() => toast.remove(), 180);
-  }
-  function show() {
-    if (shown) return;
-    shown = true;
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-    requestAnimationFrame(() => toast.classList.add('show'));
-    setTimeout(hide, 12000);
-  }
-  toast.querySelector('.ah-close').addEventListener('click', hide);
+  const pill = aside.querySelector('.ah-pill');
+  const card = aside.querySelector('.ah-card');
+  const dot = aside.querySelector('.dot');
+  const text = aside.querySelector('.ah-text');
+  const rule = aside.querySelector('.ah-rule');
+  const fill = aside.querySelector('.ah-fill');
+  const mark = aside.querySelector('.ah-mark');
+  const end = aside.querySelector('.ah-end');
+  const week = [...aside.querySelectorAll('.ah-week li')];
 
-  const banner = document.getElementById('cookie-banner');
+  function render() {
+    const s = getSchedule();
+    const p = s.isOpen ? (s.minute - 600) / (s.closeMin - 600) : 0;
+    dot.classList.toggle('off', !s.isOpen);
+    text.innerHTML = s.isOpen ? '<b>Abierto</b> · te respondemos hasta las ' + s.closes : '<b>Cerrado</b> · abrimos ' + s.next;
+    end.textContent = s.closes;
+    fill.style.transform = 'scaleX(' + p + ')';
+    mark.hidden = !s.isOpen;
+    mark.style.transform = 'translateX(' + p * (rule.clientWidth - 12) + 'px)';
+    const todayRow = s.today === 0 ? 2 : s.today === 6 ? 1 : 0;
+    week.forEach((li, i) => {
+      li.classList.toggle('is-today', i === todayRow);
+      if (i === todayRow) li.setAttribute('aria-current', 'date'); else li.removeAttribute('aria-current');
+    });
+  }
+  function setOpen(open) {
+    aside.classList.toggle('open', open);
+    pill.setAttribute('aria-expanded', String(open));
+    card.inert = !open;
+  }
+  render();
+  setInterval(render, 60000);
+  addEventListener('resize', render);
+  pill.addEventListener('click', () => setOpen(!aside.classList.contains('open')));
+  aside.querySelector('.ah-close').addEventListener('click', () => { setOpen(false); pill.focus(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && aside.classList.contains('open')) { setOpen(false); pill.focus(); } });
+
+  const show = () => aside.classList.add('on');
   let consent = false;
   try { consent = !!localStorage.getItem('akiko_cookie_consent'); } catch (e) {}
-  if (!consent || banner.classList.contains('show')) {
-    banner.addEventListener('transitionend', e => {
-      if (e.target === banner && !banner.classList.contains('show')) show();
-    });
-  } else setTimeout(show, 1200);
+  if (consent) setTimeout(show, 1200);
+  else ['cookie-accept', 'cookie-reject'].forEach(id => document.getElementById(id).addEventListener('click', () => setTimeout(show, 1000)));
 })();
 
 (function () {
