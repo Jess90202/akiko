@@ -6,7 +6,7 @@
 <title>Páginas web, menús QR y tarjetas NFC en Coyoacán, CDMX | Akiko Tech</title>
 <meta name="description" content="Páginas web, menús digitales QR, tarjetas NFC para reseñas en Google Maps, citas y lealtad para negocios en Coyoacán, Taxqueña, Coapa y CTM Culhuacán. Cotiza por WhatsApp.">
 <link rel="canonical" href="https://akiko-tech.com/">
-<meta name="theme-color" content="#0A1631">
+<meta name="theme-color" content="#192231">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Akiko Tech">
@@ -23,7 +23,6 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="image" href="assets/home/posters/akiko-portada.webp" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,11 +65,19 @@
   }
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=20261211">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=20261205">
+<link rel="stylesheet" href="assets/vendor/lenis.css?v=20261205">
+<link rel="stylesheet" href="assets/sitio.css?v=20261219">
+<link rel="stylesheet" href="assets/flip.css?v=20261218">
+<link rel="stylesheet" href="home.css?v=20261219">
 <script>document.documentElement.classList.add('js')</script>
+<script defer src="assets/vendor/gsap.min.js?v=20261205"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js?v=20261205"></script>
+<script defer src="assets/vendor/SplitText.min.js?v=20261205"></script>
+<script defer src="assets/vendor/lenis.min.js?v=20261205"></script>
+<script defer src="assets/flip.js?v=20261216"></script>
+<script defer src="assets/sitio.js?v=20261219"></script>
+<script defer src="home.js?v=20261219"></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -78,8 +85,8 @@
 <div class="glow" id="glow" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
   <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M15 3c.4 2.7 2.2 4.4 5 4.6v3.2a8 8 0 0 1-5-1.6v6.3A5.5 5.5 0 1 1 9.5 10v3.3a2.3 2.3 0 1 0 2.3 2.2V3z"/></symbol>
@@ -90,53 +97,59 @@
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
 </svg>
 
-<header class="bar" id="bar">
-  <nav class="bar-l" aria-label="Principal">
-    <a href="#productos">Productos</a>
-    <a href="#demos">Demos</a>
-  </nav>
-  <a class="bar-logo" href="./" aria-label="Akiko Tech, ir al inicio"><img src="assets/marca/akiko-tech-logo-horizontal-white.svg" alt="Akiko Tech" width="149" height="36"></a>
-  <div class="bar-r">
-    <nav aria-label="Secundaria">
-      <a href="#historia">Historia</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="panel">Menú</button>
-    <a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar</a>
+<header class="notch" id="notch">
+  <div class="notch-box">
+    <div class="notch-top">
+      <a class="notch-logo" href="./" aria-label="Akiko Tech, ir al inicio"><img src="assets/marca/akiko-tech-logo-horizontal-white.svg" alt="Akiko Tech" width="149" height="36"></a>
+      <button class="notch-btn" id="notch-btn" type="button" aria-expanded="false" aria-controls="notch-panel" aria-label="Abrir menú"><i></i><i></i></button>
+    </div>
+    <div class="notch-panel" id="notch-panel" data-lenis-prevent>
+      <nav aria-label="Principal">
+        <a href="#productos">Productos</a>
+        <a href="#demos">Demos</a>
+        <a href="#videos">Videos</a>
+        <a href="#historia">Historia</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="btn-burst btn-paper notch-cta" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    </div>
   </div>
 </header>
 
-<div class="panel" id="panel" hidden>
-  <nav aria-label="Menú">
-    <a href="#productos">Productos</a>
-    <a href="#demos">Demos</a>
-    <a href="#historia">Historia</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-</div>
-
 <main id="contenido">
   <section id="inicio" class="hero" data-bg="ink" aria-labelledby="hero-title">
-    <video autoplay muted loop playsinline poster="assets/home/posters/akiko-portada.webp" src="assets/home/videos/akiko-portada.mp4" width="1280" height="720" aria-hidden="true"></video>
-    <div class="hero-in">
-      <h1 id="hero-title" class="rv">Todo tu negocio, en un <em>solo lugar</em></h1>
-      <p class="rv">Fichas de Google, tarjetas NFC, menús QR, apps de citas, lealtad y reservas, invitaciones y páginas web.</p>
-      <div class="hero-btns rv">
-        <a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-        <a class="btn-burst btn-line" href="#productos">Ver productos</a>
+    <div class="hero-stage">
+      <div class="hero-scene" id="scene">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/home/posters/akiko-oficina.webp" src="assets/home/videos/akiko-oficina.mp4" aria-hidden="true"></video>
+        <i class="screen-glow" aria-hidden="true"></i>
+        <div class="hero-top">
+          <p class="brand" id="brand" role="img" aria-label="Akiko Tech"><span class="brand-in" aria-hidden="true">AKIK<span class="brand-o"><img src="assets/home/akiko/akiko-cara.svg" alt="" width="256" height="256"></span> TECH</span></p>
+          <div class="hero-meta">
+            <span>Coyoacán, CDMX</span>
+            <a href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
+          </div>
+        </div>
+        <div class="hero-in">
+          <h1 id="hero-title">Todo tu negocio, en un <em class="mk">solo lugar</em></h1>
+          <p class="rv">Fichas de Google, tarjetas NFC, menús QR, apps de citas, lealtad y reservas, invitaciones y páginas web.</p>
+          <div class="hero-btns rv">
+            <span class="mag"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp</a></span>
+            <span class="mag"><a class="btn-burst btn-line" href="#productos">Ver productos</a></span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="sec sec-ink phrase" data-bg="ink" aria-label="Lo que logras con Akiko">
-    <p class="phrase-lead rv">Todo tu negocio en un <span class="mk">solo lugar</span>, para que:</p>
+  <section class="sec sec-ink phrase stack" data-bg="ink" aria-label="Lo que logras con Akiko">
+    <p class="phrase-lead rv">Todo tu negocio en un <span class="mk">solo lugar</span>, para:</p>
     <p class="giant rv rv-l c-aqua"><a href="#productos" data-tab="0">Que te encuentren.</a></p>
     <p class="giant rv rv-r c-paper"><a class="mk" href="#productos" data-tab="2">Que regresen.</a></p>
     <p class="giant rv rv-l c-sky"><a href="#productos" data-tab="2">Que te reserven solos.</a></p>
     <div class="phrase-pose" data-par="-0.05"><img src="assets/akiko-senala.webp" alt="" width="640" height="640" loading="lazy"></div>
   </section>
 
-  <section id="productos" class="sec sec-storm" data-bg="storm" aria-labelledby="productos-title">
+  <section id="productos" class="sec sec-storm stack" data-bg="storm" aria-labelledby="productos-title">
     <h2 id="productos-title" class="title rv">Lo que hacemos</h2>
     <div class="tabs rv" role="tablist" aria-label="Productos de Akiko">
       <button type="button" role="tab" id="tab-1" aria-controls="pan-1" aria-selected="true">Que te encuentren</button>
@@ -197,17 +210,17 @@
     <p class="center"><a class="btn-burst btn-line" href="precios.html">Ver todos los precios</a></p>
   </section>
 
-  <section class="phone-sec" id="celular" data-bg="ink" aria-labelledby="celular-title">
-    <div class="phone-stick sec-ink">
+  <section id="celular" class="stack" data-bg="ink" aria-labelledby="celular-title">
+    <div class="phone-col sec-ink">
       <h2 id="celular-title" class="giant-word" aria-label="Pruébalo">Pruébalo</h2>
       <div class="phone" id="phone">
-        <video autoplay muted loop playsinline poster="assets/home/posters/akiko-menu-qr-06.webp" src="assets/home/videos/akiko-menu-qr-06.mp4" width="720" height="1280" aria-label="Akiko mostrando un menú QR en una fonda"></video>
+        <video muted loop playsinline preload="none" poster="assets/home/posters/akiko-menu-qr-06.webp" data-src="assets/home/videos/akiko-menu-qr-06.mp4" width="720" height="1280" aria-label="Akiko mostrando un menú QR en una fonda"></video>
       </div>
       <a class="btn-burst btn-line phone-btn" href="#demos">Ver los demos</a>
     </div>
   </section>
 
-  <section class="sec sec-royal" data-bg="royal" aria-labelledby="ayuda-title">
+  <section class="sec sec-royal stack" data-bg="royal" aria-labelledby="ayuda-title">
     <div class="bk bk-main">
       <div class="bk-copy">
         <p class="tag rv">Beneficios</p>
@@ -270,7 +283,7 @@
     <p class="logo-pill"><img src="assets/marca/akiko-tech-logo-horizontal-color.svg" alt="Akiko Tech" width="149" height="36" loading="lazy"></p>
   </section>
 
-  <section id="demos" class="sec sec-aqua" data-bg="aqua" aria-labelledby="demos-title">
+  <section id="demos" class="sec sec-aqua stack" data-bg="aqua" aria-labelledby="demos-title">
     <h2 id="demos-title" class="title rv">Pruébalo tú mismo</h2>
     <p class="lead rv">Abre cada demo en tu celular y úsalo como lo usaría tu cliente.</p>
     <div class="cflow rv" id="cflow" role="region" aria-roledescription="carrusel" aria-label="Demos de Akiko" tabindex="0">
@@ -332,37 +345,24 @@
       </article>
     </div>
     <div class="cctl">
-      <button class="cbtn" type="button" id="c-prev"><svg class="ico flip"><use href="#i-arrow"/></svg> Anterior</button>
+      <button class="cbtn" type="button" id="c-prev"><svg class="ico ico-rev"><use href="#i-arrow"/></svg> Anterior</button>
       <div class="cdots" role="group" aria-label="Elegir demo"><button type="button" class="cdot" aria-label="Ver demo 1: Menú QR"><i></i></button><button type="button" class="cdot" aria-label="Ver demo 2: Página web"><i></i></button><button type="button" class="cdot" aria-label="Ver demo 3: Akiko Reservas"><i></i></button><button type="button" class="cdot" aria-label="Ver demo 4: Akiko Citas"><i></i></button><button type="button" class="cdot" aria-label="Ver demo 5: Akiko Lealtad"><i></i></button><button type="button" class="cdot" aria-label="Ver demo 6: Invitaciones"><i></i></button></div>
       <button class="cbtn" type="button" id="c-next">Siguiente <svg class="ico"><use href="#i-arrow"/></svg></button>
     </div>
-
-    <div class="vgal rv">
-      <div class="vg-top">
-        <h3 class="vg-title">Akiko en video</h3>
-        <p class="vg-count" id="vg-count">7 videos</p>
-      </div>
-      <div class="vg-filters" role="group" aria-label="Filtrar videos">
-        <button type="button" aria-pressed="true" data-cat="">Todos</button>
-        <button type="button" aria-pressed="false" data-cat="Restaurantes">Restaurantes</button>
-        <button type="button" aria-pressed="false" data-cat="Citas y lealtad">Citas y lealtad</button>
-        <button type="button" aria-pressed="false" data-cat="Eventos">Eventos</button>
-      </div>
-      <ul class="vg-grid" id="vg-grid"></ul>
-    </div>
-    <dialog class="vg-dialog" id="vg-dialog" aria-labelledby="vg-dtitle">
-      <button class="vg-x" type="button" aria-label="Cerrar video">×</button>
-      <video id="vg-video" controls playsinline preload="none"></video>
-      <h4 id="vg-dtitle"></h4>
-      <p id="vg-ddesc"></p>
-      <div class="vg-dbtns">
-        <a class="btn-burst btn-sky" id="vg-wa" href="#" target="_blank" rel="noopener">Pedir informes</a>
-        <a class="btn-burst btn-line" id="vg-demo" href="#" hidden>Ver demo</a>
-      </div>
-    </dialog>
   </section>
 
-  <section id="historia" class="sec sec-ink" data-bg="ink" aria-labelledby="historia-title">
+  <section id="videos" class="hscroll stack" data-bg="ink" aria-labelledby="videos-title">
+    <div class="hs-pin">
+      <div class="hs-top">
+        <h2 id="videos-title" class="hs-title">Akiko en video</h2>
+        <p class="hs-count">7 videos</p>
+      </div>
+      <div class="hs-track" id="hs-track"></div>
+      <div class="hs-bar" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <section id="historia" class="sec sec-ink stack" data-bg="ink" aria-labelledby="historia-title">
     <h2 id="historia-title" class="title rv">De un boceto a <span class="mk">Akiko</span></h2>
     <div class="story">
       <div class="story-art rv">
@@ -377,7 +377,7 @@
     </div>
   </section>
 
-  <section id="como-trabajamos" class="sec sec-storm" data-bg="storm" aria-labelledby="como-title">
+  <section id="como-trabajamos" class="sec sec-storm stack" data-bg="storm" aria-labelledby="como-title">
     <h2 id="como-title" class="title rv">Cómo trabajamos</h2>
     <ol class="steps">
       <li class="rv"><h3>Nos escribes</h3><p>Por WhatsApp nos cuentas qué quieres lograr y te decimos qué te conviene.</p></li>
@@ -387,7 +387,7 @@
     <p class="small rv">Pagas 50% al aceptar y 50% al entregar, por transferencia o en efectivo. Los precios incluyen IVA.</p>
   </section>
 
-  <section id="contacto" class="sec sec-ink contact" data-bg="ink" aria-labelledby="contacto-title">
+  <section id="contacto" class="sec sec-ink contact stack" data-bg="ink" aria-labelledby="contacto-title">
     <div class="contact-grid">
       <div class="contact-main">
         <p class="lead">¿Hablamos? Te respondemos por WhatsApp.</p>
@@ -420,7 +420,7 @@
   </section>
 </main>
 
-<footer class="foot" data-bg="ink">
+<footer class="foot stack" data-bg="ink">
   <img class="foot-logo" src="assets/marca/akiko-tech-logo-horizontal-white.svg" alt="Akiko Tech" width="149" height="36" loading="lazy">
   <nav class="foot-links" aria-label="Pie de página">
     <a href="precios.html">Precios</a>
@@ -428,6 +428,8 @@
     <a href="menu-digital-qr-cdmx.html">Menú digital QR</a>
     <a href="citas-y-fidelidad.html">Citas y lealtad</a>
     <a href="paginas-web-coyoacan.html">Páginas web</a>
+    <a href="precios.html#invitaciones">Invitaciones digitales</a>
+    <a href="demos/reservas/">Agenda y reservas</a>
     <a href="#demos">Demos</a>
     <a href="aviso-de-privacidad.html">Aviso de privacidad</a>
     <a href="cookies.html">Política de cookies</a>
@@ -445,6 +447,21 @@
   </div>
 </div>
 
-<script src="home.js?v=20261211"></script>
+<div class="vlay" id="vlay" role="dialog" aria-modal="true" aria-labelledby="vl-title" hidden>
+  <div class="vl-veil"></div>
+  <div class="vl-body" data-lenis-prevent>
+    <div class="vl-stage" id="vl-stage"><video id="vl-video" controls playsinline preload="none" hidden></video></div>
+    <div class="vl-info">
+      <h4 id="vl-title"></h4>
+      <p id="vl-desc"></p>
+      <div class="vl-btns">
+        <a class="btn-burst btn-sky" id="vl-wa" href="#" target="_blank" rel="noopener">Pedir informes</a>
+        <a class="btn-burst btn-line" id="vl-demo" href="#" hidden>Ver demo</a>
+      </div>
+    </div>
+  </div>
+  <button class="vl-x" id="vl-x" type="button" aria-label="Cerrar video">×</button>
+</div>
+
 </body>
 </html>

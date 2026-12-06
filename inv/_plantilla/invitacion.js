@@ -146,6 +146,8 @@
       ['coverPhoto', 'heroPhoto'].forEach((id, index) => {
         const image = document.getElementById(id);
         if (!image) return;
+        image.addEventListener('load', () => image.classList.add('is-loaded'), { once: true });
+        image.addEventListener('error', () => image.classList.add('is-loaded'), { once: true });
         image.src = source;
         image.alt = index ? cover.alt : '';
       });
@@ -448,16 +450,17 @@
         return;
       }
       try {
-        await fetch(rsvp.urlScript, {
+        const response = await fetch(rsvp.urlScript, {
           method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-          body: new URLSearchParams({ ...payload, evento: data.evento })
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: new URLSearchParams({ ...payload, evento: data.evento }).toString()
         });
+        const result = await response.json();
+        if (!result.ok) throw new Error(result.error || 'rechazada');
         markDone();
         status.textContent = '¡Gracias! Recibimos tu respuesta.';
       } catch {
-        status.textContent = 'No pudimos enviar tu respuesta. Puedes avisar por WhatsApp.';
+        status.textContent = 'No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo de nuevo, o avisa por WhatsApp.';
         const link = document.createElement('a');
         const phone = String(rsvp.whatsapp || '').replace(/\D/g, '');
         link.href = `https://wa.me/${phone}?text=${encodeURIComponent(`${payload.nombre} — ${payload.asiste === 'si' ? 'Sí asistiré' : 'No podré asistir'}`)}`;
@@ -628,6 +631,7 @@
       if (milliseconds === 0) setText('countdownMessage', '¡Hoy es el gran día!');
     };
     tick();
+    element.classList.add('is-ready');
     window.setInterval(tick, 1000);
   }
 

@@ -6,7 +6,7 @@
 <title>Precios de páginas web, menús QR y tarjetas NFC en CDMX | Akiko Tech</title>
 <meta name="description" content="Precios de Akiko: ficha de Google Maps $350, tarjeta NFC $500, Ficha + Tarjeta NFC $700, menú QR $800, Paquete Mesa $1,500, Akiko Citas desde $199 al mes y página web $5,000.">
 <link rel="canonical" href="https://akiko-tech.com/precios.html">
-<meta name="theme-color" content="#e1f2ff">
+<meta name="theme-color" content="#192231">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Akiko Tech">
@@ -20,9 +20,27 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<!-- Sube ?v=AAAAMMDD en TODAS las páginas cada vez que cambie styles.css o script.js: Cloudflare guarda CSS/JS unas 4 h y sin versión nueva se mezcla HTML nuevo con CSS viejo. -->
-<link rel="stylesheet" href="styles.css?v=20261130">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=20261205">
+<link rel="stylesheet" href="assets/vendor/lenis.css?v=20261205">
+<link rel="stylesheet" href="assets/sitio.css?v=20261219">
+<link rel="stylesheet" href="assets/flip.css?v=20261218">
+<link rel="stylesheet" href="assets/paginas.css?v=20261223">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="assets/vendor/gsap.min.js?v=20261205"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js?v=20261205"></script>
+<script defer src="assets/vendor/SplitText.min.js?v=20261205"></script>
+<script defer src="assets/vendor/lenis.min.js?v=20261205"></script>
+<script defer src="assets/flip.js?v=20261216"></script>
+<script defer src="assets/sitio.js?v=20261219"></script>
+<script defer src="assets/paginas.js?v=20261219"></script>
+<link rel="stylesheet" href="assets/flip.css?v=20261218">
+<style>
+.pack-grid{--flip-front-bg:#fff;--flip-front-fg:var(--ink);--flip-back-bg:var(--navy);--flip-back-fg:#fff;--flip-accent:var(--navy);--flip-head:var(--f-display);--flip-weight:700;display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:8px}
+.pack-grid .flip{max-width:360px;justify-self:center;width:100%;box-shadow:var(--card-shadow);border-radius:20px}
+@media(min-width:480px){.pack-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1200px){.pack-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+<script defer src="assets/flip.js?v=20261216"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -100,44 +118,140 @@
 }
 </script>
 </head>
-<body class="legal-page svc-page">
-<header class="site"><div class="container nav"><a href="index.html" class="brand" aria-label="Akiko Tech, ir al inicio"><img class="brand-logo" src="assets/marca/akiko-tech-logo-horizontal-reversed.svg" alt="Akiko Tech" width="149" height="36"></a><a class="btn btn-ghost btn-sm" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20sus%20paquetes" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div></header>
-<main class="legal svc-main"><div class="container">
-<nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> <span>Precios</span></nav>
-<article class="doc">
-<div class="svc-hero">
-<div>
-<p class="upd">Precios en pesos mexicanos</p>
-<h1>Precios de páginas web, menús QR y tarjetas NFC en la CDMX</h1>
-<p class="svc-lead">Todos nuestros servicios y paquetes para negocios de Coyoacán, Taxqueña, Coapa y CTM Culhuacán. Los paquetes Mesa, Citas y Lealtad incluyen tu ficha de Google Maps de regalo. Todo tiene garantía de 7 días.</p>
-<a class="btn btn-grad" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20sus%20paquetes" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="notch" id="notch">
+  <div class="notch-box">
+    <div class="notch-top">
+      <a class="notch-logo" href="./" aria-label="Akiko Tech, ir al inicio"><img src="assets/marca/akiko-tech-logo-horizontal-white.svg" alt="Akiko Tech" width="149" height="36"></a>
+      <button class="notch-btn" id="notch-btn" type="button" aria-expanded="false" aria-controls="notch-panel" aria-label="Abrir menú"><i></i><i></i></button>
+    </div>
+    <div class="notch-panel" id="notch-panel" data-lenis-prevent>
+      <nav aria-label="Principal">
+        <a href="index.html#productos">Productos</a>
+        <a href="index.html#demos">Demos</a>
+        <a href="index.html#videos">Videos</a>
+        <a href="index.html#historia">Historia</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a class="btn-burst btn-paper notch-cta" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="p-hero stack" data-bg="ink" aria-labelledby="hero-title">
+  <div class="p-hero-grid">
+    <div class="p-hero-copy">
+      <nav class="p-crumbs p-fade" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> <span>Precios</span></nav>
+      <p class="p-kicker p-fade">Precios en pesos mexicanos</p>
+      <h1 class="p-h1 p-pre" id="hero-title">Precios de páginas web, menús QR y tarjetas NFC en la CDMX</h1>
+      <p class="p-lead p-fade">Todos nuestros servicios y paquetes para negocios de Coyoacán, Taxqueña, Coapa y CTM Culhuacán. Los paquetes Mesa, Citas y Lealtad incluyen tu ficha de Google Maps de regalo. Todo tiene garantía de 7 días.</p>
+      <div class="p-btns p-fade">
+        <a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20sus%20paquetes" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        <a class="btn-burst btn-line" href="#paquetes">Ver precios</a>
+      </div>
+    </div>
+    <div class="p-pose"><i class="p-ring" aria-hidden="true"></i><img src="assets/poses/premio.webp" alt="Akiko celebrando con un premio" width="320" height="320"></div>
+  </div>
+</section>
+
+<section id="paquetes" class="p-sec p-paper stack" data-bg="paper" aria-labelledby="paquetes-title">
+  <h2 class="p-title" id="paquetes-title">Paquetes</h2>
+  <div class="p-cards">
+<article class="flip flip-split rv"><div class="flip-in">
+<div class="flip-face flip-front"><img class="flip-img" src="assets/home/akiko/tarjeta-nfc.webp" alt="" loading="lazy"><div class="flip-cap"><h3 class="flip-title">Ficha + Tarjeta NFC</h3><div class="flip-row"><span class="flip-price">$700</span><button class="flip-btn" type="button" aria-expanded="false">Ver detalles<span class="sr"> de Ficha + Tarjeta NFC</span></button></div></div></div>
+<div class="flip-face flip-back" inert><div class="flip-title">Ficha + Tarjeta NFC</div><div class="flip-desc">Dejamos completa tu ficha de Google Maps y te damos tu tarjeta NFC para que tus clientes te dejen reseña con solo acercar el celular. Por separado serían $850.</div><div class="flip-actions"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20interesa%3A%20Ficha%20%2B%20Tarjeta%20NFC" target="_blank" rel="noopener">Pedir por WhatsApp</a><a class="flip-link" href="tarjetas-nfc-resenas-google.html">Ver más</a><button class="flip-back-btn" type="button">Voltear</button></div></div>
+</div></article>
+<article class="flip flip-split rv"><div class="flip-in">
+<div class="flip-face flip-front"><img class="flip-img" src="assets/home/akiko/menu-qr.webp" alt="" loading="lazy"><div class="flip-cap"><h3 class="flip-title">Paquete Mesa</h3><div class="flip-row"><span class="flip-price">$1,500</span><button class="flip-btn" type="button" aria-expanded="false">Ver detalles<span class="sr"> de Paquete Mesa</span></button></div></div></div>
+<div class="flip-face flip-back" inert><div class="flip-title">Paquete Mesa</div><div class="flip-desc">Menú QR, tarjeta de redes y tu ficha de Google de regalo. Por separado serían $1,950.</div><div class="flip-actions"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20interesa%3A%20Paquete%20Mesa" target="_blank" rel="noopener">Pedir por WhatsApp</a><a class="flip-link" href="menu-digital-qr-cdmx.html">Ver más</a><button class="flip-back-btn" type="button">Voltear</button></div></div>
+</div></article>
+<article class="flip flip-split rv"><div class="flip-in">
+<div class="flip-face flip-front"><img class="flip-img" src="assets/home/escenas/citas.webp" alt="" loading="lazy"><div class="flip-cap"><h3 class="flip-title">Paquete Citas</h3><div class="flip-row"><span class="flip-price">$2,700</span><button class="flip-btn" type="button" aria-expanded="false">Ver detalles<span class="sr"> de Paquete Citas</span></button></div></div></div>
+<div class="flip-face flip-back" inert><div class="flip-title">Paquete Citas</div><div class="flip-desc">Akiko Citas, tarjeta NFC y tu ficha de Google de regalo. En pago mensual: $400 de la tarjeta + $199 al mes.</div><div class="flip-actions"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20interesa%3A%20Paquete%20Citas" target="_blank" rel="noopener">Pedir por WhatsApp</a><a class="flip-link" href="citas-y-fidelidad.html">Ver más</a><button class="flip-back-btn" type="button">Voltear</button></div></div>
+</div></article>
+<article class="flip flip-split rv"><div class="flip-in">
+<div class="flip-face flip-front"><img class="flip-img" src="assets/home/akiko/lealtad.webp" alt="" loading="lazy"><div class="flip-cap"><h3 class="flip-title">Paquete Lealtad</h3><div class="flip-row"><span class="flip-price">$2,700</span><button class="flip-btn" type="button" aria-expanded="false">Ver detalles<span class="sr"> de Paquete Lealtad</span></button></div></div></div>
+<div class="flip-face flip-back" inert><div class="flip-title">Paquete Lealtad</div><div class="flip-desc">Akiko Lealtad, tarjeta NFC y tu ficha de Google de regalo. En pago mensual: $400 de la tarjeta + $349 al mes.</div><div class="flip-actions"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20interesa%3A%20Paquete%20Lealtad" target="_blank" rel="noopener">Pedir por WhatsApp</a><a class="flip-link" href="citas-y-fidelidad.html">Ver más</a><button class="flip-back-btn" type="button">Voltear</button></div></div>
+</div></article>
 </div>
-<img src="assets/poses/premio.webp" alt="Akiko celebrando con un premio" width="320" height="320">
-</div>
-<h2>Lista de precios</h2>
-<table class="price-table"><thead><tr><th>Servicio</th><th class="num">Precio</th></tr></thead><tbody><tr><td><a href="tarjetas-nfc-resenas-google.html">Ficha de Google Maps</a></td><td class="num">$350</td></tr><tr><td><a href="tarjetas-nfc-resenas-google.html">Tarjeta NFC (solo reseñas en Google)</a></td><td class="num">$500</td></tr><tr><td><a href="tarjetas-nfc-resenas-google.html">Ficha de Google Maps + Tarjeta NFC</a></td><td class="num">$700</td></tr><tr><td><a href="menu-digital-qr-cdmx.html">Menú QR (hasta 15 platillos; $30 por platillo extra)</a></td><td class="num">$800</td></tr><tr><td><a href="tarjetas-nfc-resenas-google.html">Tarjeta de redes sociales (reseña + todas tus redes)</a></td><td class="num">$800</td></tr><tr><td><a href="menu-digital-qr-cdmx.html">Paquete Mesa (Menú QR + tarjeta de redes + ficha de regalo; por separado serían $1,950)</a></td><td class="num">$1,500</td></tr><tr><td><a href="citas-y-fidelidad.html">Akiko Citas (seguimiento de clientes)</a></td><td class="num">$199/mes o $2,500 pago único</td></tr><tr><td><a href="citas-y-fidelidad.html">Paquete Citas (Citas + tarjeta NFC + ficha de regalo)</a></td><td class="num">$2,700</td></tr><tr><td><a href="citas-y-fidelidad.html">Akiko Lealtad (tarjeta de sellos digital)</a></td><td class="num">$349/mes o $2,500 pago único</td></tr><tr><td><a href="citas-y-fidelidad.html">Paquete Lealtad (Lealtad + tarjeta NFC + ficha de regalo)</a></td><td class="num">$2,700</td></tr><tr><td><a href="demos/reservas/">Akiko Reservas (tus clientes se agendan desde tu página)</a></td><td class="num">Instalación $1,500 + $249/mes</td></tr><tr><td><a href="#invitaciones">Invitación digital Esencial</a></td><td class="num">$450</td></tr><tr><td><a href="#invitaciones">Invitación digital Clásica</a></td><td class="num">$750</td></tr><tr><td><a href="#invitaciones">Invitación digital Premium</a></td><td class="num">$1,200</td></tr><tr><td><a href="paginas-web-coyoacan.html">Página web</a></td><td class="num">$5,000</td></tr></tbody></table>
-<p class="note"><strong>Todos los precios incluyen IVA.</strong></p>
-<p class="note"><strong>Tarjeta NFC en los paquetes Citas y Lealtad con pago mensual:</strong> $400 una sola vez (sola cuesta $500), más la mensualidad del paquete.</p>
-<h2 id="reservas">Akiko Reservas</h2>
-<p>Tus clientes se agendan solos <em>desde tu página web</em>: eligen servicio, persona, día y hora desde su celular, a cualquier hora. Tú ves todas las citas en tu panel. Cuesta $1,500 de instalación y $249 al mes. <a href="demos/reservas/">Prueba el demo</a>.</p>
-<h2 id="invitaciones">Invitaciones digitales</h2>
-<ul>
+</section>
+
+<section class="p-sec stack" data-bg="ink" aria-labelledby="lista-title">
+<h2 class="p-title" id="lista-title">Lista de precios</h2>
+<table class="p-prices"><thead><tr><th>Servicio</th><th class="num">Precio</th></tr></thead><tbody><tr><td><a href="tarjetas-nfc-resenas-google.html">Ficha de Google Maps</a></td><td class="num">$350</td></tr><tr><td><a href="tarjetas-nfc-resenas-google.html">Tarjeta NFC (solo reseñas en Google)</a></td><td class="num">$500</td></tr><tr><td><a href="tarjetas-nfc-resenas-google.html">Ficha de Google Maps + Tarjeta NFC</a></td><td class="num">$700</td></tr><tr><td><a href="menu-digital-qr-cdmx.html">Menú QR (hasta 15 platillos; $30 por platillo extra)</a></td><td class="num">$800</td></tr><tr><td><a href="tarjetas-nfc-resenas-google.html">Tarjeta de redes sociales (reseña + todas tus redes)</a></td><td class="num">$800</td></tr><tr><td><a href="menu-digital-qr-cdmx.html">Paquete Mesa (Menú QR + tarjeta de redes + ficha de regalo; por separado serían $1,950)</a></td><td class="num">$1,500</td></tr><tr><td><a href="citas-y-fidelidad.html">Akiko Citas (seguimiento de clientes)</a></td><td class="num">$199/mes o $2,500 pago único</td></tr><tr><td><a href="citas-y-fidelidad.html">Paquete Citas (Citas + tarjeta NFC + ficha de regalo)</a></td><td class="num">$2,700</td></tr><tr><td><a href="citas-y-fidelidad.html">Akiko Lealtad (tarjeta de sellos digital)</a></td><td class="num">$349/mes o $2,500 pago único</td></tr><tr><td><a href="citas-y-fidelidad.html">Paquete Lealtad (Lealtad + tarjeta NFC + ficha de regalo)</a></td><td class="num">$2,700</td></tr><tr><td><a href="demos/reservas/">Akiko Reservas (tus clientes se agendan desde tu página)</a></td><td class="num">Instalación $1,500 + $249/mes</td></tr><tr><td><a href="#invitaciones">Invitación digital Esencial</a></td><td class="num">$450</td></tr><tr><td><a href="#invitaciones">Invitación digital Clásica</a></td><td class="num">$750</td></tr><tr><td><a href="#invitaciones">Invitación digital Premium</a></td><td class="num">$1,200</td></tr><tr><td><a href="paginas-web-coyoacan.html">Página web</a></td><td class="num">$5,000</td></tr></tbody></table>
+<p class="p-fine"><strong>Todos los precios incluyen IVA.</strong></p>
+<p class="p-fine"><strong>Tarjeta NFC en los paquetes Citas y Lealtad con pago mensual:</strong> $400 una sola vez (sola cuesta $500), más la mensualidad del paquete.</p>
+</section>
+
+<section class="p-sec stack" data-bg="aqua" aria-label="Akiko Reservas e invitaciones digitales">
+  <div class="p-duo">
+    <div class="p-block">
+      <h2 id="reservas">Akiko Reservas</h2>
+      <p>Tus clientes se agendan solos <em>desde tu página web</em>: eligen servicio, persona, día y hora desde su celular, a cualquier hora. Tú ves todas las citas en tu panel. Cuesta $1,500 de instalación y $249 al mes. <a href="demos/reservas/">Prueba el demo</a>.</p>
+    </div>
+    <div class="p-block">
+      <h2 id="invitaciones">Invitaciones digitales</h2>
+      <ul>
 <li><strong>Esencial, $450:</strong> tus invitados confirman su asistencia por WhatsApp.</li>
 <li><strong>Clásica, $750:</strong> las confirmaciones llegan a una hoja de Google, con galería de fotos y mesa de regalos.</li>
 <li><strong>Premium, $1,200:</strong> pases por familia, panel de confirmaciones, colores a tu gusto y 3 rondas de cambios.</li>
 </ul>
-<p>Mira cómo se ven: <a href="inv/valeria-andres/">invitación de boda</a> y <a href="inv/sofia-30/">invitación de cumpleaños</a>.</p>
-<h2>Cómo trabajamos</h2>
-<ol class="steps"><li>Nos escribes por WhatsApp o pasamos a tu negocio.</li><li>Te mostramos cómo funciona y te decimos el precio exacto.</li><li>Pagas 50% al aceptar, por transferencia o en efectivo.</li><li>Lo dejamos listo, te enseñamos a usarlo y pagas el otro 50%.</li></ol>
-<h2>Preguntas frecuentes</h2>
-<div class="faq"><details><summary>¿Qué es lo más económico?</summary><p>La Ficha de Google Maps, de $350: dejamos completo el perfil de tu negocio en Google. Si además quieres reseñas, la Ficha + Tarjeta NFC cuesta $700 (por separado serían $850).</p></details><details><summary>¿Los precios incluyen IVA?</summary><p>Sí, nuestros precios ya incluyen IVA. Si necesitas factura, solo pídela antes de pagar y mándanos tus datos fiscales.</p></details><details><summary>¿Qué pasa con los paquetes en pago mensual?</summary><p>La tarjeta NFC se cobra a $400 una sola vez (sola cuesta $500) y se suma la mensualidad: Paquete Citas mensual es $400 + $199 al mes y Paquete Lealtad mensual es $400 + $349 al mes.</p></details><details><summary>¿Cuál es el horario de atención?</summary><p>Lunes a viernes de 10:00 a 18:00 y sábado de 10:00 a 15:00. Domingo cerrado.</p></details><details><summary>¿Tiene garantía?</summary><p>Garantía de 7 días. Si en los 7 días siguientes a la entrega tu servicio no funciona como te lo mostramos y no logramos corregirlo, te devolvemos lo que pagaste por ese servicio. No aplica cuando el problema se debe a materiales o accesos incorrectos o incompletos, a cambios hechos sin avisarnos, a fallas de plataformas externas (Google, redes sociales, WhatsApp) o a no renovar el dominio. Las tarjetas NFC con defecto de fabricación se reponen o se reembolsan. La garantía no cubre resultados de ventas, reseñas o seguidores.</p></details><details><summary>¿Cómo se paga?</summary><p>50% al aceptar y 50% al entregar, por transferencia o en efectivo. La Ficha + Tarjeta NFC ($700) se paga completa al aceptar, porque se entrega el mismo día.</p></details></div>
-<div class="svc-cta"><p>¿No sabes cuál te conviene? Cuéntanos de tu negocio y te recomendamos uno.</p><a class="btn btn-grad" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20sus%20paquetes" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
-</article></div></main>
-<footer class="site"><div class="container">
-<nav class="svc-foot" aria-label="Servicios"><ul><li><a href="paginas-web-coyoacan.html">Páginas web</a></li><li><a href="menu-digital-qr-cdmx.html">Menú digital QR</a></li><li><a href="tarjetas-nfc-resenas-google.html">Tarjetas NFC</a></li><li><a href="citas-y-fidelidad.html">Citas y lealtad</a></li><li><a href="precios.html" aria-current="page">Precios</a></li></ul></nav>
-<p class="copy">© Akiko · Coyoacán, CDMX · <a href="index.html">Inicio</a> · <a href="aviso-de-privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · WhatsApp <a href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes">55 1533 8822</a></p>
-<p class="copy">Horario: Lunes a viernes de 10:00 a 18:00 · Sábado de 10:00 a 15:00 · Domingo cerrado</p>
-<p class="copy svc-social">Síguenos: <a href="https://www.facebook.com/profile.php?id=61595401118733" target="_blank" rel="me noopener">Facebook</a> · <a href="https://www.instagram.com/akiko.techh/" target="_blank" rel="me noopener">Instagram</a> · <a href="https://www.tiktok.com/@akiko.tech" target="_blank" rel="me noopener">TikTok</a> · <a href="https://www.google.com/maps?cid=2329265531341208397" target="_blank" rel="me noopener">Google Maps</a></p>
-</div></footer>
+      <p>Mira cómo se ven: <a href="inv/valeria-andres/">invitación de boda</a> y <a href="inv/sofia-30/">invitación de cumpleaños</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec p-paper stack" data-bg="paper" aria-labelledby="como-title">
+  <h2 class="p-title" id="como-title">Cómo trabajamos</h2>
+  <ol class="p-steps"><li>Nos escribes por WhatsApp o pasamos a tu negocio.</li><li>Te mostramos cómo funciona y te decimos el precio exacto.</li><li>Pagas 50% al aceptar, por transferencia o en efectivo.</li><li>Lo dejamos listo, te enseñamos a usarlo y pagas el otro 50%.</li></ol>
+</section>
+
+<section class="p-sec stack" data-bg="ink" aria-labelledby="faq-title">
+  <div class="p-faq-grid">
+    <h2 class="p-title" id="faq-title">Preguntas frecuentes</h2>
+    <div class="p-faq"><details><summary>¿Qué es lo más económico?</summary><p>La Ficha de Google Maps, de $350: dejamos completo el perfil de tu negocio en Google. Si además quieres reseñas, la Ficha + Tarjeta NFC cuesta $700 (por separado serían $850).</p></details><details><summary>¿Los precios incluyen IVA?</summary><p>Sí, nuestros precios ya incluyen IVA. Si necesitas factura, solo pídela antes de pagar y mándanos tus datos fiscales.</p></details><details><summary>¿Qué pasa con los paquetes en pago mensual?</summary><p>La tarjeta NFC se cobra a $400 una sola vez (sola cuesta $500) y se suma la mensualidad: Paquete Citas mensual es $400 + $199 al mes y Paquete Lealtad mensual es $400 + $349 al mes.</p></details><details><summary>¿Cuál es el horario de atención?</summary><p>Lunes a viernes de 10:00 a 18:00 y sábado de 10:00 a 15:00. Domingo cerrado.</p></details><details><summary>¿Tiene garantía?</summary><p>Garantía de 7 días. Si en los 7 días siguientes a la entrega tu servicio no funciona como te lo mostramos y no logramos corregirlo, te devolvemos lo que pagaste por ese servicio. No aplica cuando el problema se debe a materiales o accesos incorrectos o incompletos, a cambios hechos sin avisarnos, a fallas de plataformas externas (Google, redes sociales, WhatsApp) o a no renovar el dominio. Las tarjetas NFC con defecto de fabricación se reponen o se reembolsan. La garantía no cubre resultados de ventas, reseñas o seguidores.</p></details><details><summary>¿Cómo se paga?</summary><p>50% al aceptar y 50% al entregar, por transferencia o en efectivo. La Ficha + Tarjeta NFC ($700) se paga completa al aceptar, porque se entrega el mismo día.</p></details></div>
+  </div>
+</section>
+
+<section class="p-sec p-paper stack" data-bg="paper" aria-label="Escríbenos">
+  <div class="p-cta-card">
+    <p>¿No sabes cuál te conviene? Cuéntanos de tu negocio y te recomendamos uno.</p>
+    <div class="p-cta-side">
+      <img src="assets/poses/premio.webp" alt="" width="320" height="320" loading="lazy">
+      <a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20sus%20paquetes" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot stack" data-bg="ink">
+  <img class="foot-logo" src="assets/marca/akiko-tech-logo-horizontal-white.svg" alt="Akiko Tech" width="149" height="36" loading="lazy">
+  <nav class="foot-links" aria-label="Pie de página">
+    <a href="precios.html" aria-current="page">Precios</a>
+    <a href="tarjetas-nfc-resenas-google.html">Fichas y tarjetas NFC</a>
+    <a href="menu-digital-qr-cdmx.html">Menú digital QR</a>
+    <a href="citas-y-fidelidad.html">Citas y lealtad</a>
+    <a href="paginas-web-coyoacan.html">Páginas web</a>
+    <a href="precios.html#invitaciones">Invitaciones digitales</a>
+    <a href="demos/reservas/">Agenda y reservas</a>
+    <a href="index.html#demos">Demos</a>
+    <a href="aviso-de-privacidad.html">Aviso de privacidad</a>
+    <a href="cookies.html">Política de cookies</a>
+    <a href="terminos.html">Términos y condiciones</a>
+    <a href="#" id="cookie-settings">Preferencias de cookies</a>
+  </nav>
+  <p class="small">© <span id="year">2026</span> Akiko Tech · Hecho en México</p>
+</footer>
+
+<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+  <p>Usamos cookies esenciales para que el sitio funcione y, con tu permiso, cookies de analítica para mejorarlo. Conoce más en nuestra <a href="cookies.html"><strong>Política de cookies</strong></a> y en el <a href="aviso-de-privacidad.html"><strong>Aviso de privacidad</strong></a>.</p>
+  <div class="row">
+    <button class="btn-burst btn-sky" id="cookie-accept" type="button">Aceptar todas</button>
+    <button class="btn-burst btn-line" id="cookie-reject" type="button">Solo esenciales</button>
+  </div>
+</div>
 </body>
 </html>

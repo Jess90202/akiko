@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Página no encontrada | Akiko Tech</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#070a1c">
+<meta name="theme-color" content="#192231">
 <script>
   // GitHub Pages muestra esta página en cualquier ruta: fijamos la base para que carguen estilos e imágenes.
   (function () {
@@ -18,62 +18,101 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<!-- Sube ?v=AAAAMMDD en TODAS las páginas cada vez que cambie styles.css o script.js: Cloudflare guarda CSS/JS unas 4 h y sin versión nueva se mezcla HTML nuevo con CSS viejo. -->
-<link rel="stylesheet" href="styles.css?v=20261130">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=20261205">
+<link rel="stylesheet" href="assets/vendor/lenis.css?v=20261205">
+<link rel="stylesheet" href="assets/sitio.css?v=20261219">
+<link rel="stylesheet" href="assets/paginas.css?v=20261223">
 <script>document.documentElement.classList.add('js')</script>
+<script defer src="assets/vendor/gsap.min.js?v=20261205"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js?v=20261205"></script>
+<script defer src="assets/vendor/SplitText.min.js?v=20261205"></script>
+<script defer src="assets/vendor/lenis.min.js?v=20261205"></script>
+<script defer src="assets/sitio.js?v=20261219"></script>
+<script defer src="assets/paginas.js?v=20261219"></script>
 </head>
-<body class="page-404">
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
-</svg>
-
-<header class="site">
-  <div class="nav">
-    <a href="./" class="brand" aria-label="Akiko, ir al inicio"><img class="brand-logo" src="assets/marca/akiko-tech-logo-horizontal-reversed.svg" alt="Akiko Tech" width="149" height="36"></a>
-    <a class="btn btn-light btn-sm" href="./">Ir al inicio</a>
+<header class="notch" id="notch">
+  <div class="notch-box">
+    <div class="notch-top">
+      <a class="notch-logo" href="./" aria-label="Akiko Tech, ir al inicio"><img src="assets/marca/akiko-tech-logo-horizontal-white.svg" alt="Akiko Tech" width="149" height="36"></a>
+      <button class="notch-btn" id="notch-btn" type="button" aria-expanded="false" aria-controls="notch-panel" aria-label="Abrir menú"><i></i><i></i></button>
+    </div>
+    <div class="notch-panel" id="notch-panel" data-lenis-prevent>
+      <nav aria-label="Principal">
+        <a href="index.html#productos">Productos</a>
+        <a href="index.html#demos">Demos</a>
+        <a href="index.html#videos">Videos</a>
+        <a href="index.html#historia">Historia</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a class="btn-burst btn-paper notch-cta" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    </div>
   </div>
 </header>
 
-<main class="lost">
-  <canvas class="flow" aria-hidden="true"></canvas>
-  <div class="lost-glow" aria-hidden="true"></div>
+<main id="contenido">
+<section class="p-hero p-lost stack" data-bg="ink" aria-labelledby="hero-title">
+  <div class="p-hero-grid">
+    <div class="p-hero-copy">
+      <p class="p-kicker p-fade">Error 404 · Página no encontrada</p>
 
-  <div class="wrap lost-inner">
-    <p class="mono label reveal">Error 404 · Página no encontrada</p>
+      <div class="big404" aria-label="404">
+        <span class="d p-fade">4</span>
+        <button class="lost-mascot p-fade" type="button" aria-label="Tocar a Akiko">
+          <img src="assets/akiko-mascota.webp" alt="Akiko buscando la página con su tarjeta NFC" width="900" height="726">
+          <span class="lost-bubble" aria-live="polite">Mmm… aquí no hay nada.</span>
+        </button>
+        <span class="d p-fade">4</span>
+      </div>
 
-    <div class="big404" aria-label="404">
-      <span class="d reveal" style="--d:.05s">4</span>
-      <button class="lost-mascot reveal" style="--d:.15s" type="button" aria-label="Tocar a Akiko">
-        <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
-        <img src="assets/akiko-mascota.webp" alt="Akiko buscando la página con su tarjeta NFC" width="900" height="726">
-        <span class="bubble lost-bubble" aria-live="polite">Mmm… aquí no hay nada.</span>
-      </button>
-      <span class="d reveal" style="--d:.25s">4</span>
+      <h1 class="p-h1 p-pre" id="hero-title">Esta página <em>se nos perdió</em></h1>
+      <p class="lost-text p-fade">Akiko acercó su tarjeta, pero este enlace no lleva a ningún lado. Puede que lo hayamos movido o que la dirección tenga un error.</p>
+
+      <div class="p-btns p-fade">
+        <a class="btn-burst btn-sky" href="./">Ir al inicio</a>
+        <a class="btn-burst btn-line" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+      </div>
+
+      <nav class="lost-links p-fade" aria-label="Atajos">
+        <span>¿Buscabas algo de esto?</span>
+        <a href="./#productos">Productos</a>
+        <a href="./#demos">Demos</a>
+        <a href="./#contacto">Contacto</a>
+      </nav>
     </div>
-
-    <h1 class="split">Esta página <em>se nos perdió</em></h1>
-    <p class="lost-text reveal" style="--d:.4s">Akiko acercó su tarjeta, pero este enlace no lleva a ningún lado. Puede que lo hayamos movido o que la dirección tenga un error.</p>
-
-    <div class="lost-cta reveal" style="--d:.5s">
-      <a class="btn btn-grad magnetic" href="./"><svg class="ico"><use href="#i-left"/></svg> Volver al inicio</a>
-      <a class="btn btn-line" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Avisarnos por WhatsApp</a>
-    </div>
-
-    <nav class="lost-links reveal" style="--d:.6s" aria-label="Atajos">
-      <span class="mono">¿Buscabas algo de esto?</span>
-      <a href="./#productos">Productos</a>
-      <a href="./#demos">Demos</a>
-      <a href="./#contacto">Contacto</a>
-    </nav>
   </div>
+</section>
 </main>
 
-<script src="script.js?v=20261101"></script>
+<footer class="foot stack" data-bg="ink">
+  <img class="foot-logo" src="assets/marca/akiko-tech-logo-horizontal-white.svg" alt="Akiko Tech" width="149" height="36" loading="lazy">
+  <nav class="foot-links" aria-label="Pie de página">
+    <a href="precios.html">Precios</a>
+    <a href="tarjetas-nfc-resenas-google.html">Fichas y tarjetas NFC</a>
+    <a href="menu-digital-qr-cdmx.html">Menú digital QR</a>
+    <a href="citas-y-fidelidad.html">Citas y lealtad</a>
+    <a href="paginas-web-coyoacan.html">Páginas web</a>
+    <a href="precios.html#invitaciones">Invitaciones digitales</a>
+    <a href="demos/reservas/">Agenda y reservas</a>
+    <a href="index.html#demos">Demos</a>
+    <a href="aviso-de-privacidad.html">Aviso de privacidad</a>
+    <a href="cookies.html">Política de cookies</a>
+    <a href="terminos.html">Términos y condiciones</a>
+    <a href="#" id="cookie-settings">Preferencias de cookies</a>
+  </nav>
+  <p class="small">© <span id="year">2026</span> Akiko Tech · Hecho en México</p>
+</footer>
+
+<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+  <p>Usamos cookies esenciales para que el sitio funcione y, con tu permiso, cookies de analítica para mejorarlo. Conoce más en nuestra <a href="cookies.html"><strong>Política de cookies</strong></a> y en el <a href="aviso-de-privacidad.html"><strong>Aviso de privacidad</strong></a>.</p>
+  <div class="row">
+    <button class="btn-burst btn-sky" id="cookie-accept" type="button">Aceptar todas</button>
+    <button class="btn-burst btn-line" id="cookie-reject" type="button">Solo esenciales</button>
+  </div>
+</div>
+
 <script>
   (function () {
     var btn = document.querySelector('.lost-mascot');
@@ -84,7 +123,7 @@
       'Revisé debajo del sillón. Nada.',
       'Mejor vamos al inicio, ¿va?',
       '¡Oye, me haces cosquillas!',
-      'Toca el botón azul, yo te llevo.'
+      'Toca «Ir al inicio», yo te llevo.'
     ];
     var i = 0;
     btn.addEventListener('click', function () {

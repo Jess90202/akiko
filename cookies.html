@@ -3,34 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e1f2ff">
+<meta name="theme-color" content="#192231">
 <title>Política de Cookies | Akiko Tech</title>
 <meta name="robots" content="noindex,follow">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<!-- Sube ?v=AAAAMMDD en TODAS las páginas cada vez que cambie styles.css o script.js: Cloudflare guarda CSS/JS unas 4 h y sin versión nueva se mezcla HTML nuevo con CSS viejo. -->
-<link rel="stylesheet" href="styles.css?v=20261130">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=20261205">
+<link rel="stylesheet" href="assets/vendor/lenis.css?v=20261205">
+<link rel="stylesheet" href="assets/sitio.css?v=20261219">
+<link rel="stylesheet" href="assets/paginas.css?v=20261223">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="assets/vendor/gsap.min.js?v=20261205"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js?v=20261205"></script>
+<script defer src="assets/vendor/SplitText.min.js?v=20261205"></script>
+<script defer src="assets/vendor/lenis.min.js?v=20261205"></script>
+<script defer src="assets/sitio.js?v=20261219"></script>
+<script defer src="assets/paginas.js?v=20261219"></script>
 </head>
-<body class="legal-page">
-<header class="site"><div class="container nav"><a href="index.html" class="brand" aria-label="Akiko"><img class="brand-logo" src="assets/marca/akiko-tech-logo-horizontal-reversed.svg" alt="Akiko Tech" width="149" height="36"></a><a class="btn btn-ghost btn-sm" href="index.html">← Volver al inicio</a></div></header>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<main class="legal"><div class="container"><div class="doc">
-<h1>Política de Cookies</h1>
-<p class="upd">Última actualización: 18 de octubre de 2026</p>
+<header class="notch" id="notch">
+  <div class="notch-box">
+    <div class="notch-top">
+      <a class="notch-logo" href="./" aria-label="Akiko Tech, ir al inicio"><img src="assets/marca/akiko-tech-logo-horizontal-white.svg" alt="Akiko Tech" width="149" height="36"></a>
+      <button class="notch-btn" id="notch-btn" type="button" aria-expanded="false" aria-controls="notch-panel" aria-label="Abrir menú"><i></i><i></i></button>
+    </div>
+    <div class="notch-panel" id="notch-panel" data-lenis-prevent>
+      <nav aria-label="Principal">
+        <a href="index.html#productos">Productos</a>
+        <a href="index.html#demos">Demos</a>
+        <a href="index.html#videos">Videos</a>
+        <a href="index.html#historia">Historia</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a class="btn-burst btn-paper notch-cta" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="p-hero p-short stack" data-bg="ink" aria-labelledby="hero-title">
+  <div class="p-hero-grid">
+    <div class="p-hero-copy">
+      <h1 class="p-h1 p-pre" id="hero-title">Política de Cookies</h1>
+      <p class="p-kicker p-fade">Última actualización: 18 de octubre de 2026</p>
+    </div>
+  </div>
+</section>
+
+<section class="p-doc stack" data-bg="paper"><div class="p-doc-in">
 
 <h2>1. ¿Qué son las cookies?</h2>
 <p>Son pequeños archivos que un sitio guarda en tu dispositivo para recordar información, hacer que funcione correctamente o medir su uso. También usamos almacenamiento local del navegador (localStorage) con fines similares.</p>
 
 <h2>2. ¿Qué usamos en este sitio?</h2>
-<table>
+<div class="p-scroll"><table>
   <tr><th>Tipo</th><th>Para qué</th><th>Requiere tu permiso</th></tr>
   <tr><td>Esenciales / técnicas</td><td>Recordar tu elección sobre cookies (<code>akiko_cookie_consent</code>) y el funcionamiento básico del sitio.</td><td>No</td></tr>
   <tr><td>Analítica</td><td>Conocer cuántas personas visitan el sitio y qué secciones interesan, de forma estadística. <em>(Se activan solo si aceptas; actualmente no usamos ninguna.)</em></td><td>Sí</td></tr>
   <tr><td>De terceros</td><td>Fuentes de Google Fonts y enlaces a WhatsApp pueden generar solicitudes a esos servicios, que tienen sus propias políticas.</td><td>Según el tercero</td></tr>
-</table>
+</table></div>
 
 <h2>3. Cómo administrar tus preferencias</h2>
 <ul>
@@ -40,8 +75,34 @@
 
 <h2>4. Más información</h2>
 <p>El tratamiento de datos personales que pudiera derivarse del uso de cookies se rige por nuestro <a href="aviso-de-privacidad.html">Aviso de Privacidad</a>. Para dudas escríbenos por WhatsApp al <strong>55 1533 8822</strong>.</p>
-</div></div></main>
+</div></section>
+</main>
 
-<footer class="site"><div class="container"><p class="copy">© Akiko · <a href="index.html">Inicio</a> · <a href="aviso-de-privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p></div></footer>
+<footer class="foot stack" data-bg="ink">
+  <img class="foot-logo" src="assets/marca/akiko-tech-logo-horizontal-white.svg" alt="Akiko Tech" width="149" height="36" loading="lazy">
+  <nav class="foot-links" aria-label="Pie de página">
+    <a href="precios.html">Precios</a>
+    <a href="tarjetas-nfc-resenas-google.html">Fichas y tarjetas NFC</a>
+    <a href="menu-digital-qr-cdmx.html">Menú digital QR</a>
+    <a href="citas-y-fidelidad.html">Citas y lealtad</a>
+    <a href="paginas-web-coyoacan.html">Páginas web</a>
+    <a href="precios.html#invitaciones">Invitaciones digitales</a>
+    <a href="demos/reservas/">Agenda y reservas</a>
+    <a href="index.html#demos">Demos</a>
+    <a href="aviso-de-privacidad.html">Aviso de privacidad</a>
+    <a href="cookies.html" aria-current="page">Política de cookies</a>
+    <a href="terminos.html">Términos y condiciones</a>
+    <a href="#" id="cookie-settings">Preferencias de cookies</a>
+  </nav>
+  <p class="small">© <span id="year">2026</span> Akiko Tech · Hecho en México</p>
+</footer>
+
+<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+  <p>Usamos cookies esenciales para que el sitio funcione y, con tu permiso, cookies de analítica para mejorarlo. Conoce más en nuestra <a href="cookies.html"><strong>Política de cookies</strong></a> y en el <a href="aviso-de-privacidad.html"><strong>Aviso de privacidad</strong></a>.</p>
+  <div class="row">
+    <button class="btn-burst btn-sky" id="cookie-accept" type="button">Aceptar todas</button>
+    <button class="btn-burst btn-line" id="cookie-reject" type="button">Solo esenciales</button>
+  </div>
+</div>
 </body>
 </html>

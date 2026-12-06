@@ -2,7 +2,7 @@ const HOJA_RESPUESTAS = 'Respuestas';
 const CABECERAS = ['Fecha', 'Evento', 'Nombre', 'Asiste', 'Personas', 'Mensaje', 'Pase'];
 
 function doPost(e) {
-  const p = (e && e.parameter) || {};
+  const p = parseBody_(e);
   const event = clean(p.evento, 100), name = clean(p.nombre, 100), attendance = clean(p.asiste, 2), pass = clean(p.pase, 100);
   const passes = JSON.parse(PropertiesService.getScriptProperties().getProperty('PASES_JSON') || '{}');
   const hasPass = Object.prototype.hasOwnProperty.call(passes, pass);
@@ -10,9 +10,33 @@ function doPost(e) {
   const guests = attendance === 'no' ? 0 : parseInt(p.personas, 10);
   if (!event || !name || !['si', 'no'].includes(attendance) || (pass && !hasPass) || !Number.isInteger(guests) || guests < 0 || guests > maxGuests || (attendance === 'si' && guests < 1)) return json({ ok: false, error: 'Datos incompletos o fuera de los límites del pase' });
   const row = [new Date(), event, name, attendance, guests, clean(p.mensaje, 500), pass];
-  const sheet = getSheet_();
-  sheet.appendRow(row);
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(10000);
+  } catch (err) {
+    return json({ ok: false, error: 'Servicio ocupado, intenta de nuevo' });
+  }
+  try {
+    const sheet = getSheet_();
+    const existing = pass ? sheet.getDataRange().getValues().findIndex((r, i) => i > 0 && clean(r[1], 100) === event && clean(r[6], 100) === pass) : -1;
+    if (existing > 0) sheet.getRange(existing + 1, 1, 1, row.length).setValues([row]);
+    else sheet.appendRow(row);
+  } finally {
+    lock.releaseLock();
+  }
   return json({ ok: true });
+}
+
+function parseBody_(e) {
+  const out = {};
+  const raw = (e && e.postData && e.postData.contents) || '';
+  raw.split('&').forEach(pair => {
+    if (!pair) return;
+    const i = pair.indexOf('=');
+    const decode = t => { try { return decodeURIComponent(t.replace(/\+/g, ' ')); } catch (err) { return ''; } };
+    out[decode(i < 0 ? pair : pair.slice(0, i))] = i < 0 ? '' : decode(pair.slice(i + 1));
+  });
+  return Object.assign({}, (e && e.parameter) || {}, out);
 }
 
 function doGet(e) {

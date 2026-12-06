@@ -36,8 +36,7 @@ window.INVITACION = {
     fondo: '#2a1219'
   },
   tipografia: {
-    script: 'Great Vibes',
-    titulo: 'Italiana'
+    script: 'Great Vibes'
   },
   lugares: [
     {

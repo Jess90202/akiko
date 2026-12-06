@@ -6,7 +6,7 @@
 <title>Seguimiento de clientes y tarjeta de lealtad digital | Akiko Tech</title>
 <meta name="description" content="Akiko Citas ($2,500 o $199/mes) te dice a quién escribirle por WhatsApp. Akiko Lealtad ($2,500 o $349/mes): tarjeta de sellos o de fidelidad en el celular. Coyoacán y sur de la CDMX.">
 <link rel="canonical" href="https://akiko-tech.com/citas-y-fidelidad.html">
-<meta name="theme-color" content="#e1f2ff">
+<meta name="theme-color" content="#192231">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Akiko Tech">
@@ -20,9 +20,19 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<!-- Sube ?v=AAAAMMDD en TODAS las páginas cada vez que cambie styles.css o script.js: Cloudflare guarda CSS/JS unas 4 h y sin versión nueva se mezcla HTML nuevo con CSS viejo. -->
-<link rel="stylesheet" href="styles.css?v=20261130">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=20261205">
+<link rel="stylesheet" href="assets/vendor/lenis.css?v=20261205">
+<link rel="stylesheet" href="assets/sitio.css?v=20261219">
+<link rel="stylesheet" href="assets/flip.css?v=20261218">
+<link rel="stylesheet" href="assets/paginas.css?v=20261223">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="assets/vendor/gsap.min.js?v=20261205"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js?v=20261205"></script>
+<script defer src="assets/vendor/SplitText.min.js?v=20261205"></script>
+<script defer src="assets/vendor/lenis.min.js?v=20261205"></script>
+<script defer src="assets/flip.js?v=20261216"></script>
+<script defer src="assets/sitio.js?v=20261219"></script>
+<script defer src="assets/paginas.js?v=20261219"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -152,40 +162,141 @@
 }
 </script>
 </head>
-<body class="legal-page svc-page">
-<header class="site"><div class="container nav"><a href="index.html" class="brand" aria-label="Akiko Tech, ir al inicio"><img class="brand-logo" src="assets/marca/akiko-tech-logo-horizontal-reversed.svg" alt="Akiko Tech" width="149" height="36"></a><a class="btn btn-ghost btn-sm" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20Akiko%20Citas%20y%20Akiko%20Lealtad" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div></header>
-<main class="legal svc-main"><div class="container">
-<nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> <span>Citas y lealtad</span></nav>
-<article class="doc">
-<div class="svc-hero">
-<div>
-<p class="upd">Coyoacán · Taxqueña · Coapa · CTM Culhuacán</p>
-<h1>Seguimiento de clientes y tarjeta de lealtad para que tus clientes regresen</h1>
-<p class="svc-lead">Akiko Citas te dice cada mañana a quién escribirle y te abre WhatsApp con el mensaje listo. Akiko Lealtad pone tu tarjeta de sellos en el celular de tu cliente. Las dos con pago único o mensual.</p>
-<a class="btn btn-grad" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20Akiko%20Citas%20y%20Akiko%20Lealtad" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol></svg>
+
+<header class="notch" id="notch">
+  <div class="notch-box">
+    <div class="notch-top">
+      <a class="notch-logo" href="./" aria-label="Akiko Tech, ir al inicio"><img src="assets/marca/akiko-tech-logo-horizontal-white.svg" alt="Akiko Tech" width="149" height="36"></a>
+      <button class="notch-btn" id="notch-btn" type="button" aria-expanded="false" aria-controls="notch-panel" aria-label="Abrir menú"><i></i><i></i></button>
+    </div>
+    <div class="notch-panel" id="notch-panel" data-lenis-prevent>
+      <nav aria-label="Principal">
+        <a href="index.html#productos">Productos</a>
+        <a href="index.html#demos">Demos</a>
+        <a href="index.html#videos">Videos</a>
+        <a href="index.html#historia">Historia</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a class="btn-burst btn-paper notch-cta" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="p-hero stack" data-bg="ink" aria-labelledby="hero-title">
+  <div class="p-hero-grid">
+    <div class="p-hero-copy">
+      <nav class="p-crumbs p-fade" aria-label="Ruta"><a href="index.html">Inicio</a> <span aria-hidden="true">/</span> <span>Citas y lealtad</span></nav>
+      <p class="p-kicker p-fade">Coyoacán · Taxqueña · Coapa · CTM Culhuacán</p>
+      <h1 class="p-h1 p-pre" id="hero-title">Seguimiento de clientes y tarjeta de lealtad para que tus clientes regresen</h1>
+      <p class="p-lead p-fade">Akiko Citas te dice cada mañana a quién escribirle y te abre WhatsApp con el mensaje listo. Akiko Lealtad pone tu tarjeta de sellos en el celular de tu cliente. Las dos con pago único o mensual.</p>
+      <p class="p-from p-fade"><span>Desde</span> <b>$199</b> <span>al mes</span></p>
+      <div class="p-btns p-fade">
+        <a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20Akiko%20Citas%20y%20Akiko%20Lealtad" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+        <a class="btn-burst btn-line" href="#precios">Ver precios</a>
+      </div>
+    </div>
+    <div class="p-pose"><i class="p-ring" aria-hidden="true"></i><img src="assets/poses/citas.webp" alt="Akiko con un calendario de citas" width="320" height="320"></div>
+  </div>
+</section>
+
+<section id="precios" class="p-sec p-paper stack" data-bg="paper" aria-labelledby="precios-title">
+  <div class="p-head">
+    <h2 class="p-title" id="precios-title">Precios</h2>
+    <p class="p-note">Ve todos los paquetes en la <a href="precios.html">página de precios</a>.</p>
+  </div>
+  <div class="p-cards">
+    <article class="flip rv"><div class="flip-in">
+      <div class="flip-face flip-front"><div class="p-card-top"><span class="flip-cat">Citas y lealtad</span><h3 class="flip-title">Akiko Citas</h3></div><div class="p-card-bottom"><p class="flip-price">$199</p><p class="p-per">al mes <small>o $2,500 pago único</small></p><button class="flip-btn" type="button" aria-expanded="false">Ver detalles<span class="sr"> de Akiko Citas</span></button></div></div>
+      <div class="flip-face flip-back" inert><div class="flip-title">Akiko Citas</div><div class="flip-desc">Registras cada servicio y la app cuenta los días. Cada mañana te dice a quién escribirle y te abre WhatsApp con el mensaje listo. No es un sistema de reservas en línea.</div><div class="flip-actions"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20interesa%3A%20Akiko%20Citas" target="_blank" rel="noopener">Pedir por WhatsApp</a><button class="flip-back-btn" type="button">Voltear</button></div></div>
+    </div></article>
+    <article class="flip rv"><div class="flip-in">
+      <div class="flip-face flip-front"><div class="p-card-top"><span class="flip-cat">Citas y lealtad</span><h3 class="flip-title">Akiko Lealtad</h3></div><div class="p-card-bottom"><p class="flip-price">$349</p><p class="p-per">al mes <small>o $2,500 pago único</small></p><button class="flip-btn" type="button" aria-expanded="false">Ver detalles<span class="sr"> de Akiko Lealtad</span></button></div></div>
+      <div class="flip-face flip-back" inert><div class="flip-title">Akiko Lealtad</div><div class="flip-desc">La tarjeta de sellos de papel, ahora en el celular de tu cliente. Tu equipo escanea su QR, la visita se suma y al llegar a la meta el premio queda listo.</div><div class="flip-actions"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20interesa%3A%20Akiko%20Lealtad" target="_blank" rel="noopener">Pedir por WhatsApp</a><button class="flip-back-btn" type="button">Voltear</button></div></div>
+    </div></article>
+    <article class="flip rv"><div class="flip-in">
+      <div class="flip-face flip-front"><div class="p-card-top"><span class="flip-cat">Citas y lealtad</span><h3 class="flip-title">Paquete Citas</h3></div><div class="p-card-bottom"><p class="flip-price">$2,700</p><p class="p-per"><small>pago único · o $400 + $199 al mes</small></p><button class="flip-btn" type="button" aria-expanded="false">Ver detalles<span class="sr"> de Paquete Citas</span></button></div></div>
+      <div class="flip-face flip-back" inert><div class="flip-title">Paquete Citas</div><div class="flip-desc">Akiko Citas + tarjeta NFC de reseñas + ficha de Google Maps de regalo. Por separado serían $3,350. Garantía de 7 días.</div><div class="flip-actions"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20interesa%3A%20Paquete%20Citas" target="_blank" rel="noopener">Pedir por WhatsApp</a><button class="flip-back-btn" type="button">Voltear</button></div></div>
+    </div></article>
+    <article class="flip rv"><div class="flip-in">
+      <div class="flip-face flip-front"><div class="p-card-top"><span class="flip-cat">Citas y lealtad</span><h3 class="flip-title">Paquete Lealtad</h3></div><div class="p-card-bottom"><p class="flip-price">$2,700</p><p class="p-per"><small>pago único · o $400 + $349 al mes</small></p><button class="flip-btn" type="button" aria-expanded="false">Ver detalles<span class="sr"> de Paquete Lealtad</span></button></div></div>
+      <div class="flip-face flip-back" inert><div class="flip-title">Paquete Lealtad</div><div class="flip-desc">Akiko Lealtad + tarjeta NFC + ficha de Google Maps de regalo. Por separado serían $3,350. Garantía de 7 días.</div><div class="flip-actions"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20interesa%3A%20Paquete%20Lealtad" target="_blank" rel="noopener">Pedir por WhatsApp</a><button class="flip-back-btn" type="button">Voltear</button></div></div>
+    </div></article>
+  </div>
+</section>
+
+<section class="p-sec stack" data-bg="ink" aria-labelledby="incluye-title">
+  <div class="p-inc-grid">
+    <h2 class="p-title" id="incluye-title">Qué incluye</h2>
+    <ul class="p-inc"><li>Instalación con tus colores y logo.</li><li>Pago único: capacitación y 1 mes de soporte.</li><li>Akiko Citas te ayuda a dar seguimiento a tus clientes: te avisa a quién escribirle y abre WhatsApp con el mensaje listo. No es un sistema de reservas en línea.</li><li>Mensualidad: $199/mes (Citas) o $349/mes (Lealtad).</li><li>Plan mensual: sin costo de instalación, con plazo mínimo de 3 meses; después cancelas con 30 días de aviso.</li><li>Tarjeta NFC $400 (pago único), aparte de la mensualidad.</li><li>Akiko Citas: te avisa a ti cuando a un cliente ya le toca repetir su servicio (cortes, uñas, tintes, vacunas o desparasitaciones), y tú le mandas el WhatsApp con un toque.</li><li>Akiko Lealtad: tarjeta de sellos digital con premio al llegar a la meta.</li></ul>
+  </div>
+</section>
+
+<section class="p-sec p-phrase stack" data-bg="storm" aria-labelledby="para-title">
+  <h2 id="para-title">Para quién es</h2>
+  <p>Estéticas, barberías, salones de uñas, spas y veterinarias para Akiko Citas. Cafeterías, barberías y negocios con clientes frecuentes para Akiko Lealtad.</p>
+</section>
+
+<section class="p-sec p-paper stack" data-bg="paper" aria-labelledby="como-title">
+  <h2 class="p-title" id="como-title">Cómo trabajamos</h2>
+  <ol class="p-steps"><li>Nos escribes por WhatsApp o pasamos a tu negocio.</li><li>Te mostramos cómo funciona y te decimos el precio exacto.</li><li>Pagas 50% al aceptar, por transferencia o en efectivo.</li><li>Lo dejamos listo, te enseñamos a usarlo y pagas el otro 50%.</li></ol>
+</section>
+
+<section class="p-sec stack" data-bg="ink" aria-labelledby="faq-title">
+  <div class="p-faq-grid">
+    <h2 class="p-title" id="faq-title">Preguntas frecuentes</h2>
+    <div class="p-faq"><details><summary>¿Cuánto cuesta Akiko Citas?</summary><p>$2,500 en un solo pago, o $199 al mes sin costo de instalación (mínimo 3 meses). No es un sistema de reservas en línea.</p></details><details><summary>¿Cuánto cuesta Akiko Lealtad?</summary><p>$2,500 en un solo pago, o $349 al mes sin costo de instalación (mínimo 3 meses).</p></details><details><summary>¿Qué conviene más, pago único o mensual?</summary><p>El pago único incluye instalación, capacitación y 1 mes de soporte. El mensual no cobra instalación e incluye soporte y cambios mientras lo uses, con un mínimo de 3 meses.</p></details><details><summary>¿Sirve para veterinarias?</summary><p>Sí. Akiko Citas cuenta los días desde la última visita y te avisa cuándo toca vacuna, desparasitación o revisión.</p></details><details><summary>¿Tiene garantía?</summary><p>Garantía de 7 días. Si en los 7 días siguientes a la entrega tu servicio no funciona como te lo mostramos y no logramos corregirlo, te devolvemos lo que pagaste por ese servicio. No aplica cuando el problema se debe a materiales o accesos incorrectos o incompletos, a cambios hechos sin avisarnos, a fallas de plataformas externas (Google, redes sociales, WhatsApp) o a no renovar el dominio. Las tarjetas NFC con defecto de fabricación se reponen o se reembolsan. La garantía no cubre resultados de ventas, reseñas o seguidores.</p></details></div>
+  </div>
+</section>
+
+<section class="p-sec p-paper stack" data-bg="paper" aria-label="Escríbenos y otros servicios">
+  <div class="p-cta-card">
+    <p>¿Tienes un negocio en Coyoacán, Taxqueña, Coapa o CTM Culhuacán? Escríbenos y te decimos qué te conviene.</p>
+    <div class="p-cta-side">
+      <img src="assets/poses/citas.webp" alt="" width="320" height="320" loading="lazy">
+      <a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20Akiko%20Citas%20y%20Akiko%20Lealtad" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+  <div class="p-more-wrap">
+    <h2 class="p-title">Otros servicios</h2>
+    <ul class="p-more">
+      <li><a href="paginas-web-coyoacan.html"><span class="p-more-img"><img src="assets/poses/web.webp" alt="" width="320" height="320" loading="lazy"></span><span class="p-more-name">Páginas web <svg class="ico"><use href="#i-arrow"/></svg></span></a></li>
+      <li><a href="menu-digital-qr-cdmx.html"><span class="p-more-img"><img src="assets/poses/menu.webp" alt="" width="320" height="320" loading="lazy"></span><span class="p-more-name">Menú digital QR <svg class="ico"><use href="#i-arrow"/></svg></span></a></li>
+      <li><a href="tarjetas-nfc-resenas-google.html"><span class="p-more-img"><img src="assets/poses/nfc.webp" alt="" width="320" height="320" loading="lazy"></span><span class="p-more-name">Tarjetas NFC <svg class="ico"><use href="#i-arrow"/></svg></span></a></li>
+      <li><a href="precios.html"><span class="p-more-img"><img src="assets/poses/premio.webp" alt="" width="320" height="320" loading="lazy"></span><span class="p-more-name">Todos los precios <svg class="ico"><use href="#i-arrow"/></svg></span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot stack" data-bg="ink">
+  <img class="foot-logo" src="assets/marca/akiko-tech-logo-horizontal-white.svg" alt="Akiko Tech" width="149" height="36" loading="lazy">
+  <nav class="foot-links" aria-label="Pie de página">
+    <a href="precios.html">Precios</a>
+    <a href="tarjetas-nfc-resenas-google.html">Fichas y tarjetas NFC</a>
+    <a href="menu-digital-qr-cdmx.html">Menú digital QR</a>
+    <a href="citas-y-fidelidad.html" aria-current="page">Citas y lealtad</a>
+    <a href="paginas-web-coyoacan.html">Páginas web</a>
+    <a href="precios.html#invitaciones">Invitaciones digitales</a>
+    <a href="demos/reservas/">Agenda y reservas</a>
+    <a href="index.html#demos">Demos</a>
+    <a href="aviso-de-privacidad.html">Aviso de privacidad</a>
+    <a href="cookies.html">Política de cookies</a>
+    <a href="terminos.html">Términos y condiciones</a>
+    <a href="#" id="cookie-settings">Preferencias de cookies</a>
+  </nav>
+  <p class="small">© <span id="year">2026</span> Akiko Tech · Hecho en México</p>
+</footer>
+
+<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+  <p>Usamos cookies esenciales para que el sitio funcione y, con tu permiso, cookies de analítica para mejorarlo. Conoce más en nuestra <a href="cookies.html"><strong>Política de cookies</strong></a> y en el <a href="aviso-de-privacidad.html"><strong>Aviso de privacidad</strong></a>.</p>
+  <div class="row">
+    <button class="btn-burst btn-sky" id="cookie-accept" type="button">Aceptar todas</button>
+    <button class="btn-burst btn-line" id="cookie-reject" type="button">Solo esenciales</button>
+  </div>
 </div>
-<img src="assets/poses/citas.webp" alt="Akiko con un calendario de citas" width="320" height="320">
-</div>
-<h2>Precios</h2>
-<div class="price-grid"><div class="price-card"><h3>Akiko Citas</h3><p class="price">$199 al mes <small>o $2,500 pago único</small></p><p>Registras cada servicio y la app cuenta los días. Cada mañana te dice a quién escribirle y te abre WhatsApp con el mensaje listo. No es un sistema de reservas en línea.</p></div><div class="price-card"><h3>Akiko Lealtad</h3><p class="price">$349 al mes <small>o $2,500 pago único</small></p><p>La tarjeta de sellos de papel, ahora en el celular de tu cliente. Tu equipo escanea su QR, la visita se suma y al llegar a la meta el premio queda listo.</p></div><div class="price-card"><h3>Paquete Citas</h3><p class="price">$2,700 <small>pago único · o $400 + $199 al mes</small></p><p>Akiko Citas + tarjeta NFC de reseñas + ficha de Google Maps de regalo. Por separado serían $3,350. Garantía de 7 días.</p></div><div class="price-card"><h3>Paquete Lealtad</h3><p class="price">$2,700 <small>pago único · o $400 + $349 al mes</small></p><p>Akiko Lealtad + tarjeta NFC + ficha de Google Maps de regalo. Por separado serían $3,350. Garantía de 7 días.</p></div></div>
-<p class="note">Ve todos los paquetes en la <a href="precios.html">página de precios</a>.</p>
-<h2>Qué incluye</h2>
-<ul><li>Instalación con tus colores y logo.</li><li>Pago único: capacitación y 1 mes de soporte.</li><li>Akiko Citas te ayuda a dar seguimiento a tus clientes: te avisa a quién escribirle y abre WhatsApp con el mensaje listo. No es un sistema de reservas en línea.</li><li>Mensualidad: $199/mes (Citas) o $349/mes (Lealtad).</li><li>Plan mensual: sin costo de instalación, con plazo mínimo de 3 meses; después cancelas con 30 días de aviso.</li><li>Tarjeta NFC $400 (pago único), aparte de la mensualidad.</li><li>Akiko Citas: te avisa a ti cuando a un cliente ya le toca repetir su servicio (cortes, uñas, tintes, vacunas o desparasitaciones), y tú le mandas el WhatsApp con un toque.</li><li>Akiko Lealtad: tarjeta de sellos digital con premio al llegar a la meta.</li></ul>
-<h2>Para quién es</h2>
-<p>Estéticas, barberías, salones de uñas, spas y veterinarias para Akiko Citas. Cafeterías, barberías y negocios con clientes frecuentes para Akiko Lealtad.</p>
-<h2>Cómo trabajamos</h2>
-<ol class="steps"><li>Nos escribes por WhatsApp o pasamos a tu negocio.</li><li>Te mostramos cómo funciona y te decimos el precio exacto.</li><li>Pagas 50% al aceptar, por transferencia o en efectivo.</li><li>Lo dejamos listo, te enseñamos a usarlo y pagas el otro 50%.</li></ol>
-<h2>Preguntas frecuentes</h2>
-<div class="faq"><details><summary>¿Cuánto cuesta Akiko Citas?</summary><p>$2,500 en un solo pago, o $199 al mes sin costo de instalación (mínimo 3 meses). No es un sistema de reservas en línea.</p></details><details><summary>¿Cuánto cuesta Akiko Lealtad?</summary><p>$2,500 en un solo pago, o $349 al mes sin costo de instalación (mínimo 3 meses).</p></details><details><summary>¿Qué conviene más, pago único o mensual?</summary><p>El pago único incluye instalación, capacitación y 1 mes de soporte. El mensual no cobra instalación e incluye soporte y cambios mientras lo uses, con un mínimo de 3 meses.</p></details><details><summary>¿Sirve para veterinarias?</summary><p>Sí. Akiko Citas cuenta los días desde la última visita y te avisa cuándo toca vacuna, desparasitación o revisión.</p></details><details><summary>¿Tiene garantía?</summary><p>Garantía de 7 días. Si en los 7 días siguientes a la entrega tu servicio no funciona como te lo mostramos y no logramos corregirlo, te devolvemos lo que pagaste por ese servicio. No aplica cuando el problema se debe a materiales o accesos incorrectos o incompletos, a cambios hechos sin avisarnos, a fallas de plataformas externas (Google, redes sociales, WhatsApp) o a no renovar el dominio. Las tarjetas NFC con defecto de fabricación se reponen o se reembolsan. La garantía no cubre resultados de ventas, reseñas o seguidores.</p></details></div>
-<div class="svc-cta"><p>¿Tienes un negocio en Coyoacán, Taxqueña, Coapa o CTM Culhuacán? Escríbenos y te decimos qué te conviene.</p><a class="btn btn-grad" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes%20sobre%20Akiko%20Citas%20y%20Akiko%20Lealtad" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
-<h2>Otros servicios</h2>
-<ul class="svc-links"><li><a href="paginas-web-coyoacan.html">Páginas web</a></li><li><a href="menu-digital-qr-cdmx.html">Menú digital QR</a></li><li><a href="tarjetas-nfc-resenas-google.html">Tarjetas NFC</a></li><li><a href="precios.html">Todos los precios</a></li></ul>
-</article></div></main>
-<footer class="site"><div class="container">
-<nav class="svc-foot" aria-label="Servicios"><ul><li><a href="paginas-web-coyoacan.html">Páginas web</a></li><li><a href="menu-digital-qr-cdmx.html">Menú digital QR</a></li><li><a href="tarjetas-nfc-resenas-google.html">Tarjetas NFC</a></li><li><a href="citas-y-fidelidad.html" aria-current="page">Citas y lealtad</a></li><li><a href="precios.html">Precios</a></li></ul></nav>
-<p class="copy">© Akiko · Coyoacán, CDMX · <a href="index.html">Inicio</a> · <a href="aviso-de-privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · WhatsApp <a href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes">55 1533 8822</a></p>
-<p class="copy">Horario: Lunes a viernes de 10:00 a 18:00 · Sábado de 10:00 a 15:00 · Domingo cerrado</p>
-<p class="copy svc-social">Síguenos: <a href="https://www.facebook.com/profile.php?id=61595401118733" target="_blank" rel="me noopener">Facebook</a> · <a href="https://www.instagram.com/akiko.techh/" target="_blank" rel="me noopener">Instagram</a> · <a href="https://www.tiktok.com/@akiko.tech" target="_blank" rel="me noopener">TikTok</a> · <a href="https://www.google.com/maps?cid=2329265531341208397" target="_blank" rel="me noopener">Google Maps</a></p>
-</div></footer>
 </body>
 </html>
