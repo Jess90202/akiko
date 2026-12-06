@@ -285,7 +285,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     .to(scene, { scale: 12, duration: 0.85 }, 0.15)
     .to(glow, { opacity: 1, duration: 0.425 }, 0.575);
 
-  gsap.utils.toArray('[data-par]').forEach(el => {
+  gsap.utils.toArray(matchMedia('(min-width: 768px)').matches ? '[data-par]' : []).forEach(el => {
     const section = el.closest('section');
     const travel = () => ((innerHeight + section.offsetHeight) / 2) * parseFloat(el.dataset.par);
     gsap.fromTo(el, { y: () => travel() }, {

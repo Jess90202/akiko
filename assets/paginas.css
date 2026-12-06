@@ -6,7 +6,7 @@
 .p-pose { position: relative; order: -1; width: 60%; max-width: 320px; aspect-ratio: 1; }
 .p-ring { position: absolute; inset: 0; border: 1px solid var(--sky); border-radius: 50%; background: radial-gradient(circle, var(--deep2) 0%, transparent 70%); }
 .p-ring::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--sky); }
-.p-pose img { position: relative; width: 84%; height: auto; margin: 8%; }
+.p-pose img { position: relative; width: 84%; height: auto; margin: 8%; border-radius: 50%; }
 
 .p-crumbs { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 8px; font: 600 14px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--aqua); }
 .p-crumbs a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
@@ -79,12 +79,12 @@
 .p-cta-card { display: grid; gap: 32px; align-items: center; max-width: 1100px; margin-inline: auto; padding: clamp(28px, 5vw, 64px); border-radius: 32px; background: var(--storm); color: var(--paper); }
 .p-cta-card > p { font: 400 clamp(28px, 3.4vw, 44px)/1.1 var(--head); }
 .p-cta-side { display: grid; justify-items: center; gap: 24px; }
-.p-cta-side img { width: min(100%, 240px); height: auto; }
+.p-cta-side img { width: min(100%, 240px); height: auto; border-radius: 28px; }
 .p-more-wrap { margin-top: clamp(56px, 7vw, 96px); }
 .p-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; }
 .p-more a { display: grid; grid-template-rows: auto 1fr; min-height: 44px; overflow: hidden; border-radius: 20px; background: var(--aqua); color: var(--ink); text-decoration: none; transition: transform .25s var(--ease); }
-.p-more-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
-.p-more-img img { width: 100%; height: 100%; padding: 12px; object-fit: contain; transition: transform .25s var(--ease); }
+.p-more-img { display: flex; justify-content: center; aspect-ratio: 4 / 3; padding: 12px; overflow: hidden; }
+.p-more-img img { width: auto; height: 100%; min-height: 0; aspect-ratio: 1; border-radius: 16px; object-fit: cover; transition: transform .25s var(--ease); }
 .p-more-name { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; font: 600 18px/1.2 var(--body); }
 
 .p-prices, .p-prices tbody { display: block; width: 100%; }
