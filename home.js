@@ -236,3 +236,14 @@ mm.add('(hover: hover) and (prefers-reduced-motion: no-preference)', () => {
 
   return () => ac.abort();
 });
+
+(function () {
+  const timeline = document.querySelector('.timeline');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  timeline.classList.add('tl-wait');
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    timeline.classList.remove('tl-wait');
+    observer.disconnect();
+  }, { threshold: 0.3 }).observe(timeline);
+})();
