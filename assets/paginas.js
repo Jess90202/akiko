@@ -37,28 +37,6 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', reduce: '(prefers-re
     }
   }
 
-  const phrase = q('.p-phrase p');
-  if (phrase) {
-    SplitText.create(phrase, {
-      type: 'words',
-      autoSplit: true,
-      onSplit(self) {
-        return gsap.fromTo(self.words, { opacity: 0.25 }, {
-          opacity: 1,
-          stagger: 0.1,
-          ease: 'none',
-          scrollTrigger: { trigger: phrase, start: 'top 80%', end: 'bottom 50%', scrub: true }
-        });
-      }
-    });
-  }
-
-  all('.p-inc li').forEach(li => {
-    gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 88%', once: true } })
-      .from(li, { opacity: 0, y: 24, duration: 0.6, ease })
-      .fromTo(li, { '--line': 0 }, { '--line': 1, duration: 0.8, ease }, 0);
-  });
-
   const list = q('.p-steps');
   if (list) {
     ScrollTrigger.create({
@@ -94,9 +72,6 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', reduce: '(prefers-re
       gsap.fromTo(body, { height: 0, paddingBottom: 0, opacity: 0 }, { height: 'auto', paddingBottom: 20, opacity: 1, duration: 0.25, ease, clearProps: 'height,paddingBottom,opacity' });
     }, { signal: ac.signal });
   });
-
-  const card = q('.p-cta-card');
-  if (card) gsap.from(card, { scale: 0.95, opacity: 0, duration: 0.7, ease, scrollTrigger: { trigger: card, start: 'top 85%', once: true } });
 
   return () => ac.abort();
 });

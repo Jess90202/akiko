@@ -24,12 +24,101 @@ const starts = new Map(stacks.map(el => [el, ScrollTrigger.create({ trigger: el,
 
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href^="#"]');
-    const trigger = link && starts.get(document.getElementById(link.getAttribute('href').slice(1)));
-    if (!trigger) return;
+    const target = link && document.getElementById(link.getAttribute('href').slice(1));
+    if (!target) return;
     e.preventDefault();
-    lenis.scrollTo(trigger.start);
+    if (target.tagName === 'DETAILS') target.open = true;
+    const trigger = starts.get(target);
+    lenis.scrollTo(trigger ? trigger.start : target, trigger ? {} : { offset: -88 });
   });
+
+  const opener = document.getElementById(location.hash.slice(1));
+  if (opener && opener.tagName === 'DETAILS') opener.open = true;
 })();
+
+document.addEventListener('click', e => {
+  const button = e.target.closest('.more');
+  if (!button) return;
+  const open = button.getAttribute('aria-expanded') !== 'true';
+  button.setAttribute('aria-expanded', String(open));
+  button.firstChild.textContent = open ? 'Ver menos' : 'Ver más';
+  button.closest('.prow').classList.toggle('is-open', open);
+});
+
+const RIPPLE = '.btn-burst[href*="wa.me"], .btn-burst[href="#servicios"]';
+const ROLL = RIPPLE + ', .prow-btns .btn-line, .dcard .btn-burst';
+
+document.addEventListener('pointerdown', e => {
+  const button = e.target.closest(RIPPLE);
+  if (!button || reduceMotion.matches) return;
+  const r = button.getBoundingClientRect();
+  const size = Math.max(r.width, r.height) * 2;
+  let box = button.querySelector(':scope > .ripple-box');
+  if (!box) {
+    box = document.createElement('span');
+    box.className = 'ripple-box';
+    box.setAttribute('aria-hidden', 'true');
+    button.append(box);
+  }
+  const dot = document.createElement('span');
+  dot.className = 'ripple';
+  Object.assign(dot.style, { width: size + 'px', height: size + 'px', left: e.clientX - r.left - size / 2 + 'px', top: e.clientY - r.top - size / 2 + 'px' });
+  box.append(dot);
+  gsap.fromTo(dot, { scale: 0.1, opacity: 1 }, { scale: 1, opacity: 0, duration: 0.5, ease: 'power3.out', onComplete: () => dot.remove() });
+});
+
+mm.add('(hover: hover) and (prefers-reduced-motion: no-preference)', () => {
+  const ac = new AbortController();
+  const opts = { signal: ac.signal };
+  const undo = [];
+
+  document.querySelectorAll(ROLL).forEach(button => {
+    const label = button.textContent;
+    const front = Object.assign(document.createElement('span'), { className: 'roll-a', textContent: label });
+    const back = Object.assign(document.createElement('span'), { className: 'roll-b', textContent: label });
+    back.setAttribute('aria-hidden', 'true');
+    button.replaceChildren(Object.assign(document.createElement('span'), { className: 'roll' }));
+    button.firstChild.append(front, back);
+    undo.push(() => button.replaceChildren(label));
+  });
+
+  document.querySelectorAll('.pgroup > ul, .notch-panel nav').forEach(list => {
+    const itemSelector = list.matches('nav') ? 'a' : '.prow';
+    const hl = document.createElement('span');
+    hl.className = 'hl';
+    hl.setAttribute('aria-hidden', 'true');
+    list.prepend(hl);
+    undo.push(() => { gsap.killTweensOf(hl); hl.remove(); });
+    const hide = () => gsap.to(hl, { opacity: 0, duration: 0.15, overwrite: 'auto' });
+    const show = item => {
+      const box = { x: item.offsetLeft, y: item.offsetTop, width: item.offsetWidth, height: item.offsetHeight };
+      if (Number(gsap.getProperty(hl, 'opacity')) === 0) gsap.set(hl, box);
+      gsap.to(hl, { ...box, opacity: 1, duration: 0.22, ease: 'power3.out', overwrite: 'auto' });
+    };
+    list.addEventListener('pointerover', e => { const item = e.target.closest(itemSelector); if (item) show(item); }, opts);
+    list.addEventListener('pointerleave', hide, opts);
+    list.addEventListener('focusin', e => { const item = e.target.matches(':focus-visible') && e.target.closest(itemSelector); if (item) show(item); }, opts);
+    list.addEventListener('focusout', hide, opts);
+    list.addEventListener('click', e => { if (e.target.closest('.more')) hide(); }, opts);
+  });
+
+  return () => { ac.abort(); undo.forEach(fn => fn()); };
+});
+
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[data-back]');
+  if (!link || !document.referrer) return;
+  const from = new URL(document.referrer);
+  if (from.origin !== location.origin || !(from.pathname === '/' || from.pathname.endsWith('/index.html'))) return;
+  e.preventDefault();
+  history.back();
+});
+
+document.querySelectorAll('.p-crumbs').forEach(bar => {
+  const current = bar.querySelector('[aria-current]');
+  if (!current || bar.scrollWidth <= bar.clientWidth) return;
+  bar.scrollLeft += current.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - current.offsetWidth) / 2;
+});
 
 function trapTab(e, box) {
   if (e.key !== 'Tab') return;
@@ -52,7 +141,18 @@ function trapTab(e, box) {
     const ac = new AbortController();
     const opts = { signal: ac.signal };
     let open = false;
+    let away = false;
     panel.inert = true;
+
+    function onScroll({ scroll, direction }) {
+      const next = direction === 1 && scroll > 120 && !open ? true : direction === -1 || scroll <= 120 ? false : away;
+      if (next === away) return;
+      away = next;
+      document.documentElement.classList.toggle('nav-away', away);
+      gsap.to(notch, { yPercent: away ? -110 : 0, duration: reduce ? 0 : 0.25, ease: 'power3.out', overwrite: 'auto' });
+    }
+    lenis.on('scroll', onScroll);
+    notch.addEventListener('focusin', () => onScroll({ scroll: 0, direction: -1 }), opts);
 
     function setMenu(next) {
       open = next;
@@ -75,8 +175,9 @@ function trapTab(e, box) {
 
     return () => {
       ac.abort();
+      lenis.off('scroll', onScroll);
       gsap.killTweensOf([notch, items]);
-      gsap.set(notch, { clearProps: 'height' });
+      gsap.set(notch, { clearProps: 'height,transform' });
       gsap.set(items, { clearProps: 'transform,opacity' });
       panel.inert = false;
       btn.setAttribute('aria-expanded', 'false');
@@ -108,56 +209,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
   });
 })();
 
-document.querySelectorAll('h2').forEach(heading => {
-  heading.setAttribute('aria-label', heading.textContent.replace(/\s+/g, ' ').trim());
-  let n = 0;
-  (function walk(node) {
-    [...node.childNodes].forEach(child => {
-      if (child.nodeType === 1) { walk(child); return; }
-      if (child.nodeType !== 3) return;
-      const frag = document.createDocumentFragment();
-      child.textContent.split(/(\s+)/).forEach(part => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.append(' '); return; }
-        const mask = document.createElement('span');
-        const word = document.createElement('span');
-        mask.className = 'w';
-        mask.setAttribute('aria-hidden', 'true');
-        word.className = 'wi';
-        word.style.setProperty('--w', n++);
-        word.textContent = part;
-        mask.append(word);
-        frag.append(mask);
-      });
-      child.replaceWith(frag);
-    });
-  })(heading);
-  heading.classList.add('rv', 'words');
-});
-
-function reveal(items) {
-  if (!('IntersectionObserver' in window)) {
-    items.forEach(el => el.classList.add('in'));
-    return;
-  }
-  const seen = new Map();
-  items.forEach(el => {
-    const group = el.closest('section');
-    const n = seen.get(group) || 0;
-    seen.set(group, n + 1);
-    el.style.setProperty('--i', Math.min(n, 5));
-  });
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('in');
-      io.unobserve(entry.target);
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-  items.forEach(el => io.observe(el));
-}
-reveal(document.querySelectorAll('.rv, .mk'));
-
 function getSchedule() {
   const parts = {};
   new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
@@ -165,23 +216,29 @@ function getSchedule() {
   const today = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[parts.weekday];
   const minute = Number(parts.hour) * 60 + Number(parts.minute);
   const dayNames = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-  const isOpen = today >= 1 && today <= 5 ? minute >= 600 && minute < 1080 : today === 6 && minute >= 600 && minute < 900;
+  const dayShort = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  const isOpen = today >= 1 && today <= 5 ? minute >= 600 && minute < 1080 : today === 6 && minute >= 600 && minute < 840;
   let next = 'hoy a las 10:00';
+  let nextShort = 'hoy 10:00';
   let workDay = today;
   if (!(today >= 1 && today <= 6 && minute < 600)) {
     for (let offset = 1; offset <= 7; offset++) {
       const day = (today + offset) % 7;
       if (day === 0) continue;
       next = offset === 1 ? 'mañana a las 10:00' : `el ${dayNames[day]} a las 10:00`;
+      nextShort = offset === 1 ? 'mañana 10:00' : `${dayShort[day]} 10:00`;
       workDay = day;
       break;
     }
   }
-  const closeMin = (isOpen ? today : workDay) === 6 ? 900 : 1080;
-  return { isOpen, next, today, minute, closeMin, closes: closeMin / 60 + ':00' };
+  const closeMin = (isOpen ? today : workDay) === 6 ? 840 : 1080;
+  return { isOpen, next, nextShort, closes: closeMin / 60 + ':00' };
 }
 
 (function () {
+  const HIDDEN_KEY = 'akiko_ah_hidden';
+  try { if (sessionStorage.getItem(HIDDEN_KEY)) return; } catch (e) {}
+
   const aside = document.createElement('aside');
   aside.id = 'after-hours';
   aside.className = 'ah';
@@ -190,12 +247,11 @@ function getSchedule() {
     '<button class="ah-close" type="button" aria-label="Cerrar horario">×</button>' +
     '<div class="ah-rest"><img src="assets/home/img/sleep.webp" alt="" width="72" height="72"><p>Akiko está descansando. Escríbenos y te respondemos en cuanto abramos.</p></div>' +
     '<p class="ah-title">Horario</p>' +
-    '<ul class="ah-week"><li>Lun a vie 10:00 a 18:00</li><li>Sábado 10:00 a 15:00</li><li>Domingo cerrado</li></ul>' +
+    '<p class="ah-hours">Lunes a viernes 10:00–18:00 · Sábado 10:00–14:00 · Domingo cerrado</p>' +
     '<a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>' +
-    '<button class="ah-pill" type="button" aria-expanded="false" aria-controls="ah-card">' +
-    '<span class="ah-line"><i class="dot"></i><img class="ah-sleep" src="assets/home/img/sleep.webp" alt="" width="36" height="36"><span class="ah-text"></span></span>' +
-    '<span class="ah-rule"><i class="ah-fill"></i><i class="ah-mark"></i></span>' +
-    '<span class="ah-times"><span>10:00</span><span class="ah-end"></span></span></button>';
+    '<div class="ah-bar"><button class="ah-pill" type="button" aria-expanded="false" aria-controls="ah-card">' +
+    '<i class="dot"></i><img class="ah-sleep" src="assets/home/img/sleep.webp" alt="" width="24" height="24"><span class="ah-text"></span></button>' +
+    '<button class="ah-x" type="button" aria-label="Ocultar aviso de horario">×</button></div>';
   document.body.appendChild(aside);
 
   const pill = aside.querySelector('.ah-pill');
@@ -204,28 +260,13 @@ function getSchedule() {
   const sleep = aside.querySelector('.ah-sleep');
   const rest = aside.querySelector('.ah-rest');
   const text = aside.querySelector('.ah-text');
-  const rule = aside.querySelector('.ah-rule');
-  const fill = aside.querySelector('.ah-fill');
-  const mark = aside.querySelector('.ah-mark');
-  const end = aside.querySelector('.ah-end');
-  const week = [...aside.querySelectorAll('.ah-week li')];
 
   function render() {
     const s = getSchedule();
-    const p = s.isOpen ? (s.minute - 600) / (s.closeMin - 600) : 0;
     dot.hidden = !s.isOpen;
     sleep.hidden = s.isOpen;
     rest.hidden = s.isOpen;
-    text.innerHTML = s.isOpen ? '<b>Abierto</b> · te respondemos hasta las ' + s.closes : '<b>Cerrado</b> · abrimos ' + s.next;
-    end.textContent = s.closes;
-    fill.style.transform = 'scaleX(' + p + ')';
-    mark.hidden = !s.isOpen;
-    mark.style.transform = 'translateX(' + p * (rule.clientWidth - 10) + 'px)';
-    const todayRow = s.today === 0 ? 2 : s.today === 6 ? 1 : 0;
-    week.forEach((li, i) => {
-      li.classList.toggle('is-today', i === todayRow);
-      if (i === todayRow) li.setAttribute('aria-current', 'date'); else li.removeAttribute('aria-current');
-    });
+    text.innerHTML = s.isOpen ? '<b>Abierto</b> hasta ' + s.closes : '<b>Cerrado</b> · abre ' + s.nextShort;
   }
   function setOpen(open) {
     aside.classList.toggle('open', open);
@@ -235,8 +276,11 @@ function getSchedule() {
   }
   render();
   setInterval(render, 60000);
-  addEventListener('resize', render);
   pill.addEventListener('click', () => setOpen(!aside.classList.contains('open')));
+  aside.querySelector('.ah-x').addEventListener('click', () => {
+    try { sessionStorage.setItem(HIDDEN_KEY, '1'); } catch (e) {}
+    aside.remove();
+  });
   aside.querySelector('.ah-close').addEventListener('click', () => { setOpen(false); pill.focus(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && aside.classList.contains('open')) { setOpen(false); pill.focus(); } });
 
