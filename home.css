@@ -9,11 +9,11 @@
 @media (hover: hover) {
   .plist li:hover::before, .dcard:hover::before, .tile:hover::before, .feature:hover::before { opacity: 1; }
 }
-.sec { position: relative; overflow: hidden; padding: clamp(80px, 10vw, 160px) var(--pad); }
-.sec-ink { background: radial-gradient(60% 50% at 82% 8%, rgba(var(--deep2-rgb), .3), transparent 70%); color: var(--paper); }
-.sec-storm { background: radial-gradient(60% 50% at 14% 0%, rgba(var(--aqua-rgb), .12), transparent 70%); color: var(--paper); }
+.sec { overflow: hidden; padding: clamp(80px, 10vw, 160px) var(--pad); }
+.sec-ink { background-image: radial-gradient(60% 50% at 82% 8%, rgba(var(--deep2-rgb), .3), transparent 70%); color: var(--paper); }
+.sec-storm { background-image: radial-gradient(60% 50% at 14% 0%, rgba(var(--aqua-rgb), .12), transparent 70%); color: var(--paper); }
 .sec-aqua { color: var(--ink); }
-.sec-royal { padding-bottom: 80px; background: radial-gradient(55% 45% at 50% 0%, rgba(var(--ink-rgb), .3), transparent 70%); color: var(--paper); }
+.sec-royal { padding-bottom: 80px; background-image: radial-gradient(55% 45% at 50% 0%, rgba(var(--ink-rgb), .3), transparent 70%); color: var(--paper); }
 
 .title { font: 400 clamp(44px, 7.5vw, 120px)/.95 var(--head); text-transform: uppercase; margin-bottom: 40px; max-width: 16ch; }
 .lead { font: 400 18px/1.55 var(--body); max-width: 65ch; }
@@ -197,6 +197,13 @@
 .hs-track .flip-front { box-shadow: 0 24px 34px -14px rgba(var(--ink-rgb), .8); }
 .hs-bar { height: 4px; margin: 0 var(--pad); border-radius: 2px; background: var(--deep2); overflow: hidden; }
 .hs-bar i { display: block; height: 100%; background: var(--sky); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 767px) {
+  .hscroll { height: auto; }
+  .hs-pin { position: static; height: auto; overflow: visible; padding: 80px 0 64px; }
+  .hs-track { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: auto; }
+  .hs-track .flip { width: auto; }
+  .hs-bar { display: none; }
+}
 .flip-play { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sky); color: var(--ink); }
 .flip-play .ico { width: 20px; height: 20px; fill: currentColor; }
 @media (max-width: 599px) {

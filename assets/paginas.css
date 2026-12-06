@@ -32,8 +32,7 @@
 .p-cards { --flip-front-bg: var(--storm); --flip-front-fg: var(--paper); --flip-back-bg: var(--ink); --flip-back-fg: var(--paper); --flip-accent: var(--aqua); --flip-head: var(--head); --flip-case: uppercase; display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
 .p-cards > .flip { display: grid; flex: 1 1 100%; min-width: 0; }
 /* Opacity below 1 flattens the 3D flip in Chrome and shows the back face mid-entrance. */
-.js .p-cards > .flip.rv { opacity: 1; }
-.p-cards .flip-face { border-radius: 24px; }
+.js .p-cards > .flip.rv { opacity: 1; }.p-cards .flip-face { border-radius: 24px; }
 .p-cards .flip-front { justify-content: space-between; gap: 24px; min-height: 340px; box-shadow: 0 24px 34px -14px rgba(var(--ink-rgb), .45); }
 .p-cards .flip-split .flip-front { min-height: 0; padding: 0; gap: 0; }
 .p-card-top, .p-card-bottom { padding: 28px; }

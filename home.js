@@ -144,7 +144,7 @@ const schedule = getSchedule();
   }));
 })();
 
-mm.add('(prefers-reduced-motion: no-preference)', () => {
+mm.add('(prefers-reduced-motion: no-preference) and (min-width: 768px)', () => {
   const section = document.getElementById('videos');
   const track = document.getElementById('hs-track');
   const bar = section.querySelector('.hs-bar i');
