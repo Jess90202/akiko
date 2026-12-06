@@ -132,11 +132,13 @@
 <main id="contenido">
   <section id="inicio" class="hero" data-bg="ink" aria-labelledby="hero-title">
     <div class="hero-stage">
-      <div class="hero-scene" id="scene">
-        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/home/posters/akiko-oficina.webp" src="assets/home/videos/akiko-oficina.mp4" aria-hidden="true"></video>
-        <i class="screen-glow" aria-hidden="true"></i>
+      <div class="hero-scene">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/home/posters/akiko-tarjeta.webp" src="assets/home/videos/akiko-tarjeta.mp4" aria-hidden="true"></video>
+        <svg class="hero-mask" id="hero-mask" role="img" aria-label="Akiko Tech">
+          <defs aria-hidden="true"><mask id="hero-letters" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/><text x="50%" text-anchor="middle" fill="#000">AKIKO</text></mask></defs>
+          <rect width="100%" height="100%" fill="var(--ink)" mask="url(#hero-letters)" aria-hidden="true"/>
+        </svg>
         <div class="hero-top">
-          <p class="brand" id="brand" role="img" aria-label="Akiko Tech"><span class="brand-in" aria-hidden="true">AKIK<span class="brand-o"><img src="assets/home/akiko/akiko-cara.svg" alt="" width="256" height="256"></span> TECH</span></p>
           <div class="hero-meta">
             <span>Todo México, 100% en línea</span>
             <a href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>

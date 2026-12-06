@@ -1,13 +1,38 @@
-(function () {
-  const brand = document.getElementById('brand');
-  const text = brand.firstElementChild;
+const heroMask = (function () {
+  const svg = document.getElementById('hero-mask');
+  const text = svg.querySelector('text');
+  const meta = document.querySelector('.hero-top');
+  const ctx = document.createElement('canvas').getContext('2d');
+  const I = 2;
+  let origin = { x: 0, y: 0 };
+  let ink = { w: 1, h: 1 };
   function fit() {
-    brand.style.fontSize = '100px';
-    brand.style.fontSize = (100 * (document.documentElement.clientWidth - 32)) / text.offsetWidth + 'px';
+    text.style.fontSize = '100px';
+    const size = (100 * (document.documentElement.clientWidth - 32)) / text.getComputedTextLength();
+    text.style.fontSize = size + 'px';
+    ctx.font = '800 ' + size + 'px ' + getComputedStyle(text).fontFamily;
+    const cap = ctx.measureText('AKIKO').actualBoundingBoxAscent;
+    const stem = ctx.measureText('I');
+    const wide = matchMedia('(min-width: 768px)').matches;
+    const block = cap + 12 + meta.offsetHeight;
+    const space = document.querySelector('.hero-in').offsetTop - 72 - block;
+    const baseline = (wide ? 96 : 72 + Math.max(space, 0) / 2) + cap;
+    text.setAttribute('y', baseline);
+    meta.style.top = baseline + 12 + 'px';
+    const box = text.getExtentOfChar(I);
+    origin = { x: box.x + box.width / 2, y: baseline - cap / 2 };
+    ink = { w: stem.actualBoundingBoxLeft + stem.actualBoundingBoxRight, h: cap };
   }
+  function zoom() {
+    const w = svg.clientWidth;
+    const h = svg.clientHeight;
+    return 2.4 * Math.max(Math.max(origin.x, w - origin.x) / ink.w, Math.max(origin.y, h - origin.y) / ink.h);
+  }
+  function transformOrigin() { return origin.x + 'px ' + origin.y + 'px'; }
   fit();
   document.fonts.ready.then(fit);
   addEventListener('resize', fit);
+  return { svg, zoom, transformOrigin };
 })();
 
 const schedule = getSchedule();
@@ -168,28 +193,8 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 
   const title = SplitText.create('#hero-title', { type: 'words,chars' });
   gsap.from(title.chars, { y: 20, opacity: 0, duration: 0.6, stagger: 0.018, ease: 'power3.out', delay: 0.2 });
-  gsap.fromTo('.brand-o img', { rotation: -6 }, { rotation: 6, duration: 3, yoyo: true, repeat: -1, ease: 'sine.inOut' });
 
-  const scene = document.getElementById('scene');
-  const video = scene.querySelector('.hero-video');
-  const glow = scene.querySelector('.screen-glow');
-  const SCREEN = { x: 0.508, y: 0.33, w: 0.234, h: 0.32 };
-
-  function placeScreen() {
-    const w = scene.clientWidth;
-    const h = scene.clientHeight;
-    const scale = Math.max(w / 1280, h / 720);
-    const dw = 1280 * scale;
-    const dh = 720 * scale;
-    const [fx, fy] = getComputedStyle(video).objectPosition.split(' ').map(v => parseFloat(v) / 100);
-    const left = (w - dw) * fx + SCREEN.x * dw;
-    const top = (h - dh) * fy + SCREEN.y * dh;
-    Object.assign(glow.style, { left: left + 'px', top: top + 'px', width: SCREEN.w * dw + 'px', height: SCREEN.h * dh + 'px' });
-    scene.style.transformOrigin = Math.min(left + SCREEN.w * dw / 2, w - 40) + 'px ' + (top + SCREEN.h * dh / 2) + 'px';
-  }
-  placeScreen();
-  addEventListener('resize', placeScreen);
-  ScrollTrigger.addEventListener('refresh', placeScreen);
+  const video = document.querySelector('.hero-video');
 
   ScrollTrigger.create({ trigger: '#inicio', start: 'top top', end: 'bottom top', onLeave: () => video.pause(), onEnterBack: () => video.play().catch(() => {}) });
 
@@ -198,8 +203,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     scrollTrigger: { trigger: '.hero-stage', start: 'top top', end: 'bottom 200%', scrub: true, invalidateOnRefresh: true }
   })
     .to('.hero-top, .hero-in', { autoAlpha: 0, y: -20, duration: 0.15 }, 0)
-    .to(scene, { scale: 12, duration: 0.85 }, 0.15)
-    .to(glow, { opacity: 1, duration: 0.425 }, 0.575);
+    .fromTo(heroMask.svg, { scale: 1, transformOrigin: () => heroMask.transformOrigin() }, { scale: () => heroMask.zoom(), force3D: false, duration: 0.85 }, 0.15);
 
   gsap.utils.toArray(matchMedia('(min-width: 768px)').matches ? '[data-par]' : []).forEach(el => {
     const section = el.closest('section');
@@ -210,11 +214,6 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
       scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true }
     });
   });
-
-  return () => {
-    removeEventListener('resize', placeScreen);
-    ScrollTrigger.removeEventListener('refresh', placeScreen);
-  };
 });
 
 mm.add('(hover: hover) and (prefers-reduced-motion: no-preference)', () => {
