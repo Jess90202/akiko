@@ -250,7 +250,7 @@ function getSchedule() {
     '<div class="ah-rest"><img src="assets/home/img/sleep.webp" alt="" width="72" height="72"><p>Akiko está descansando. Escríbenos y te respondemos en cuanto abramos.</p></div>' +
     '<p class="ah-title">Horario</p>' +
     '<p class="ah-hours">Lunes a viernes 10:00–18:00 · Sábado 10:00–14:00 · Domingo cerrado</p>' +
-    '<a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>' +
+    '<a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20tengo%20un%20negocio%20y%20quiero%20que%20me%20orienten%20sobre%20qu%C3%A9%20soluci%C3%B3n%20me%20conviene." target="_blank" rel="noopener">Escribir por WhatsApp</a></div>' +
     '<div class="ah-bar"><button class="ah-pill" type="button" aria-expanded="false" aria-controls="ah-card">' +
     '<i class="dot"></i><img class="ah-sleep" src="assets/home/img/sleep.webp" alt="" width="24" height="24"><span class="ah-text"></span></button>' +
     '<button class="ah-x" type="button" aria-label="Ocultar aviso de horario">×</button></div>';

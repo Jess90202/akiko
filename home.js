@@ -40,7 +40,7 @@ const schedule = getSchedule();
 (function () {
   const status = document.getElementById('status');
   status.classList.toggle('is-closed', !schedule.isOpen);
-  status.querySelector('span').textContent = schedule.isOpen ? 'Abierto ahora' : 'Cerrado · abrimos ' + schedule.next;
+  status.querySelector('span').textContent = schedule.isOpen ? 'Abierto ahora' : 'Cerrado · déjanos tu mensaje, abrimos ' + schedule.next;
 })();
 
 (function () {
