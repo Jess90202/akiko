@@ -118,7 +118,10 @@ a { color: inherit; }
 
 .stack { position: sticky; top: var(--stick, 0px); z-index: 1; border-radius: 32px 32px 0 0; background-color: var(--sec-color); box-shadow: 0 -24px 48px -12px rgba(0, 0, 0, .45); }
 .stack + .stack, .foot.stack { margin-top: -32px; }
-@media (max-width: 767px) { .stack { position: relative; top: auto; } }
+@media (max-width: 767px) {
+  .stack { position: relative; top: auto; }
+  .stack::after { content: ""; position: absolute; inset: 0; z-index: 10; border-radius: inherit; background: var(--notch); opacity: var(--dim, 0); pointer-events: none; }
+}
 
 .dot, .status i { position: relative; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--aqua); }
 .dot::after, .status i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--aqua); animation: pulse 2s var(--ease) infinite; }

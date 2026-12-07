@@ -79,17 +79,17 @@
 </script>
 <link rel="preload" href="assets/fonts/cabinet-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=20261207b">
-<link rel="stylesheet" href="assets/vendor/lenis.css?v=20261207b">
-<link rel="stylesheet" href="assets/sitio.css?v=20261207b">
-<link rel="stylesheet" href="home.css?v=20261207b">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=20261207c">
+<link rel="stylesheet" href="assets/vendor/lenis.css?v=20261207c">
+<link rel="stylesheet" href="assets/sitio.css?v=20261207c">
+<link rel="stylesheet" href="home.css?v=20261207c">
 <script>document.documentElement.classList.add('js')</script>
-<script defer src="assets/vendor/gsap.min.js?v=20261207b"></script>
-<script defer src="assets/vendor/ScrollTrigger.min.js?v=20261207b"></script>
-<script defer src="assets/vendor/SplitText.min.js?v=20261207b"></script>
-<script defer src="assets/vendor/lenis.min.js?v=20261207b"></script>
-<script defer src="assets/sitio.js?v=20261207b"></script>
-<script defer src="home.js?v=20261207b"></script>
+<script defer src="assets/vendor/gsap.min.js?v=20261207c"></script>
+<script defer src="assets/vendor/ScrollTrigger.min.js?v=20261207c"></script>
+<script defer src="assets/vendor/SplitText.min.js?v=20261207c"></script>
+<script defer src="assets/vendor/lenis.min.js?v=20261207c"></script>
+<script defer src="assets/sitio.js?v=20261207c"></script>
+<script defer src="home.js?v=20261207c"></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -99,6 +99,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
   <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M15 3c.4 2.7 2.2 4.4 5 4.6v3.2a8 8 0 0 1-5-1.6v6.3A5.5 5.5 0 1 1 9.5 10v3.3a2.3 2.3 0 1 0 2.3 2.2V3z"/></symbol>
@@ -150,6 +151,7 @@
             <span class="mag"><a class="btn-burst btn-line" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Cotizar por WhatsApp</a></span>
           </div>
         </div>
+        <button class="hero-toggle" id="hero-toggle" type="button" aria-label="Pausar video"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg></button>
       </div>
     </div>
   </section>
@@ -332,7 +334,7 @@
   </section>
 
   <section id="historia" class="sec sec-ink stack" data-bg="ink" aria-labelledby="historia-title">
-    <h2 id="historia-title" class="title">De un boceto a Akiko</h2>
+    <h2 id="historia-title" class="title rv">De un boceto a Akiko</h2>
     <p class="lead historia-intro">Akiko empezó en una hoja de papel, con una idea sencilla: que la tecnología también sea para la fonda, la estética y la barbería de la esquina. Sin palabras raras ni sistemas imposibles; solo herramientas que funcionan desde el primer día.</p>
     <div class="story">
       <div class="story-art">
@@ -382,7 +384,7 @@
     <div class="contact-grid">
       <div class="contact-main">
         <p class="lead">¿Hablamos? Te respondemos por WhatsApp.</p>
-        <h2 id="contacto-title" class="title">Hablemos</h2>
+        <h2 id="contacto-title" class="title rv">Hablemos</h2>
         <a class="phone-num mk" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 55 1533 8822">55 1533 8822</a>
         <div class="contact-btns">
           <a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Escribir por WhatsApp</a>

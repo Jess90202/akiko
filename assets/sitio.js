@@ -48,8 +48,10 @@ document.addEventListener('click', e => {
 const RIPPLE = '.btn-burst[href*="wa.me"], .btn-burst[href="#servicios"]';
 const ROLL = RIPPLE + ', .prow-btns .btn-line, .dcard .btn-burst';
 
+const touch = matchMedia('(hover: none)');
+
 document.addEventListener('pointerdown', e => {
-  const button = e.target.closest(RIPPLE);
+  const button = e.target.closest(touch.matches ? '.btn-burst' : RIPPLE);
   if (!button || reduceMotion.matches) return;
   const r = button.getBoundingClientRect();
   const size = Math.max(r.width, r.height) * 2;
