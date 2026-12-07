@@ -196,6 +196,9 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 
   const video = document.querySelector('.hero-video');
 
+  const retryPlay = () => { if (video.paused) video.play().catch(() => {}); };
+  ['touchstart', 'scroll'].forEach(type => addEventListener(type, retryPlay, { once: true, passive: true }));
+
   ScrollTrigger.create({ trigger: '#inicio', start: 'top top', end: 'bottom top', onLeave: () => video.pause(), onEnterBack: () => video.play().catch(() => {}) });
 
   gsap.timeline({

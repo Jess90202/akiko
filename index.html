@@ -54,15 +54,12 @@
       {"@type": "Offer", "priceSpecification": {"@type": "PriceSpecification", "minPrice": "5000", "priceCurrency": "MXN"}, "url": "https://akiko-tech.com/paginas-web-coyoacan.html", "itemOffered": {"@type": "Service", "name": "Páginas web para negocios"}},
       {"@type": "Offer", "price": "300", "priceCurrency": "MXN", "url": "https://akiko-tech.com/paginas-web-coyoacan.html", "itemOffered": {"@type": "Service", "name": "Cambio menor posterior"}},
       {"@type": "Offer", "price": "800", "priceCurrency": "MXN", "url": "https://akiko-tech.com/menu-digital-qr-cdmx.html", "itemOffered": {"@type": "Service", "name": "Menú digital QR"}},
-      {"@type": "Offer", "price": "800", "priceCurrency": "MXN", "url": "https://akiko-tech.com/menu-digital-qr-cdmx.html", "itemOffered": {"@type": "Service", "name": "Paquete Mesa Todo México"}},
       {"@type": "Offer", "price": "500", "priceCurrency": "MXN", "url": "https://akiko-tech.com/tarjetas-nfc-resenas-google.html", "itemOffered": {"@type": "Service", "name": "Tarjeta NFC para reseñas en Google Maps"}},
       {"@type": "Offer", "price": "350", "priceCurrency": "MXN", "url": "https://akiko-tech.com/tarjetas-nfc-resenas-google.html", "itemOffered": {"@type": "Service", "name": "Ficha de Google Maps"}},
       {"@type": "Offer", "price": "800", "priceCurrency": "MXN", "url": "https://akiko-tech.com/tarjetas-nfc-resenas-google.html", "itemOffered": {"@type": "Service", "name": "Tarjeta NFC de redes sociales"}},
       {"@type": "Offer", "price": "3000", "priceCurrency": "MXN", "url": "https://akiko-tech.com/citas-y-fidelidad.html", "itemOffered": {"@type": "Service", "name": "Akiko Citas: seguimiento de clientes"}},
       {"@type": "Offer", "price": "3000", "priceCurrency": "MXN", "url": "https://akiko-tech.com/citas-y-fidelidad.html", "itemOffered": {"@type": "Service", "name": "Akiko Lealtad: tarjeta de lealtad digital"}},
       {"@type": "Offer", "price": "3000", "priceCurrency": "MXN", "url": "https://akiko-tech.com/citas-y-fidelidad.html#reservas", "itemOffered": {"@type": "Service", "name": "Akiko Reservas"}},
-      {"@type": "Offer", "price": "3000", "priceCurrency": "MXN", "url": "https://akiko-tech.com/citas-y-fidelidad.html", "itemOffered": {"@type": "Service", "name": "Paquete Citas Todo México"}},
-      {"@type": "Offer", "price": "3000", "priceCurrency": "MXN", "url": "https://akiko-tech.com/citas-y-fidelidad.html", "itemOffered": {"@type": "Service", "name": "Paquete Lealtad Todo México"}},
       {"@type": "Offer", "price": "450", "priceCurrency": "MXN", "url": "https://akiko-tech.com/inv/valeria-andres/", "itemOffered": {"@type": "Service", "name": "Invitaciones digitales"}}
     ]
   }
@@ -73,7 +70,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "¿La tarjeta NFC funciona con iPhone y Android?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los iPhone desde el XS y casi todos los Android con NFC la leen con solo acercar el celular, sin instalar nada. En Android, el NFC debe estar activado en los ajustes."}},
+    {"@type": "Question", "name": "¿La tarjeta NFC funciona con iPhone y Android?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los iPhone desde el XS y casi todos los Android con NFC la leen con solo acercar el celular, sin instalar nada. En Android, el NFC debe estar activado en los ajustes. Si el celular no tiene NFC, tu cliente escanea el QR impreso en la misma tarjeta y llega al mismo lugar."}},
     {"@type": "Question", "name": "¿Necesito instalar una app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tus clientes lo usan desde el navegador del celular: acercan el celular a la tarjeta o escanean el código con la cámara, sin instalar nada."}},
     {"@type": "Question", "name": "¿Necesito una ficha de Google para la tarjeta NFC?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La tarjeta se programa a tu ficha de Google. Si no la tienes, pide primero la ficha o el paquete Ficha + Tarjeta NFC."}},
     {"@type": "Question", "name": "¿Cuál es la diferencia entre Akiko Citas y Akiko Reservas?", "acceptedAnswer": {"@type": "Answer", "text": "En Akiko Reservas el cliente agenda solo desde tu página. En Akiko Citas tú le escribes para que regrese: es seguimiento, no un sistema de reservas en línea. Se pueden tener los dos."}}
@@ -117,7 +114,8 @@
     <div class="notch-panel" id="notch-panel" data-lenis-prevent>
       <nav aria-label="Principal">
         <a href="./">Inicio</a>
-        <a href="#servicios">Servicios y precios</a>
+        <a href="#servicios">Servicios</a>
+        <a href="precios.html">Precios</a>
         <a href="#demos">Demos</a>
         <a href="#historia">Nuestra historia</a>
         <a href="#como-trabajamos">Cómo trabajamos</a>
@@ -185,16 +183,8 @@
             <div class="prow-main"><b>Tarjeta NFC de reseñas</b><span class="pr">$500<small>pago único</small></span></div>
             <button class="more" type="button" aria-expanded="false" aria-controls="d-nfc">Ver más<span class="sr"> de Tarjeta NFC de reseñas</span></button>
             <div class="prow-detail" id="d-nfc"><div>
-              <p>Tarjeta física con QR de respaldo, programada a tu ficha. $400 dentro de un paquete. Solo sur de la CDMX.</p>
+              <p>Tarjeta física con QR de respaldo, programada a tu ficha. Solo sur de la CDMX.</p>
               <div class="prow-btns"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20informes%20de%20Tarjeta%20NFC%20de%20rese%C3%B1as." target="_blank" rel="noopener">Cotizar Tarjeta NFC de reseñas por WhatsApp</a></div>
-            </div></div>
-          </li>
-          <li class="prow is-pack">
-            <div class="prow-main"><b>Ficha + Tarjeta NFC <em class="tag">Paquete</em></b><span class="pr">$700<small>pago único</small></span></div>
-            <button class="more" type="button" aria-expanded="false" aria-controls="d-fichanfc">Ver más<span class="sr"> de Ficha + Tarjeta NFC</span></button>
-            <div class="prow-detail" id="d-fichanfc"><div>
-              <p>Por separado serían $850. Solo sur de la CDMX.</p>
-              <div class="prow-btns"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20informes%20de%20Ficha%20%2B%20Tarjeta%20NFC." target="_blank" rel="noopener">Cotizar Ficha + Tarjeta NFC por WhatsApp</a></div>
             </div></div>
           </li>
           <li class="prow">
@@ -217,22 +207,6 @@
             <div class="prow-detail" id="d-menuqr"><div>
               <p>Carta con fotos y modo dueño para editar precios. Platillo extra: $30. Todo México.</p>
               <div class="prow-btns"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20informes%20de%20Men%C3%BA%20QR." target="_blank" rel="noopener">Cotizar Menú QR por WhatsApp</a><a class="btn-burst btn-line" href="demos/menu-qr/" target="_blank" rel="noopener">Ver demo</a></div>
-            </div></div>
-          </li>
-          <li class="prow is-pack">
-            <div class="prow-main"><b>Paquete Mesa <em class="tag">Paquete</em></b><span class="pr">$1,500<small>pago único</small></span></div>
-            <button class="more" type="button" aria-expanded="false" aria-controls="d-mesa">Ver más<span class="sr"> de Paquete Mesa</span></button>
-            <div class="prow-detail" id="d-mesa"><div>
-              <p>Menú QR, tarjeta de redes NFC y ficha de regalo. Por separado serían $1,950. Solo sur de la CDMX.</p>
-              <div class="prow-btns"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20informes%20de%20Paquete%20Mesa." target="_blank" rel="noopener">Cotizar Paquete Mesa por WhatsApp</a></div>
-            </div></div>
-          </li>
-          <li class="prow is-pack">
-            <div class="prow-main"><b>Paquete Mesa Todo México <em class="tag">Paquete</em></b><span class="pr">$800<small>pago único</small></span></div>
-            <button class="more" type="button" aria-expanded="false" aria-controls="d-mesamx">Ver más<span class="sr"> de Paquete Mesa Todo México</span></button>
-            <div class="prow-detail" id="d-mesamx"><div>
-              <p>Menú QR con ficha de regalo, sin tarjeta física. Por separado serían $1,150.</p>
-              <div class="prow-btns"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20informes%20de%20Paquete%20Mesa%20Todo%20M%C3%A9xico." target="_blank" rel="noopener">Cotizar Paquete Mesa Todo México por WhatsApp</a></div>
             </div></div>
           </li>
           <li class="prow">
@@ -265,22 +239,6 @@
               <div class="prow-btns"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20informes%20de%20Akiko%20Citas." target="_blank" rel="noopener">Cotizar Akiko Citas por WhatsApp</a><a class="btn-burst btn-line" href="demos/citas/" target="_blank" rel="noopener">Ver demo</a></div>
             </div></div>
           </li>
-          <li class="prow is-pack">
-            <div class="prow-main"><b>Paquete Citas <em class="tag">Paquete</em></b><span class="pr">$3,200<small>pago único</small></span></div>
-            <button class="more" type="button" aria-expanded="false" aria-controls="d-paqcitas">Ver más<span class="sr"> de Paquete Citas</span></button>
-            <div class="prow-detail" id="d-paqcitas"><div>
-              <p>Citas, tarjeta NFC de reseñas y ficha de regalo. O $400 una sola vez (tarjeta) + $400 al mes. Por separado $3,850: ahorras $650. Solo sur de la CDMX.</p>
-              <div class="prow-btns"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20informes%20de%20Paquete%20Citas." target="_blank" rel="noopener">Cotizar Paquete Citas por WhatsApp</a></div>
-            </div></div>
-          </li>
-          <li class="prow is-pack">
-            <div class="prow-main"><b>Paquete Citas Todo México <em class="tag">Paquete</em></b><span class="pr">$3,000<small>pago único o $400/mes</small></span></div>
-            <button class="more" type="button" aria-expanded="false" aria-controls="d-paqcitasmx">Ver más<span class="sr"> de Paquete Citas Todo México</span></button>
-            <div class="prow-detail" id="d-paqcitasmx"><div>
-              <p>Citas con ficha de regalo, sin tarjeta física. Por separado serían $3,350.</p>
-              <div class="prow-btns"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20informes%20de%20Paquete%20Citas%20Todo%20M%C3%A9xico." target="_blank" rel="noopener">Cotizar Paquete Citas Todo México por WhatsApp</a></div>
-            </div></div>
-          </li>
           <li class="prow">
             <div class="prow-main"><b>Akiko Reservas</b><span class="pr">$3,000<small>pago único o $400/mes</small></span></div>
             <button class="more" type="button" aria-expanded="false" aria-controls="d-reservas">Ver más<span class="sr"> de Akiko Reservas</span></button>
@@ -295,30 +253,6 @@
             <div class="prow-detail" id="d-lealtad"><div>
               <p>Tarjeta de sellos digital en el celular de tu cliente. Tú defines meta y premio.</p>
               <div class="prow-btns"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20informes%20de%20Akiko%20Lealtad." target="_blank" rel="noopener">Cotizar Akiko Lealtad por WhatsApp</a><a class="btn-burst btn-line" href="demos/lealtad/" target="_blank" rel="noopener">Ver demo</a></div>
-            </div></div>
-          </li>
-          <li class="prow is-pack">
-            <div class="prow-main"><b>Paquete Lealtad <em class="tag">Paquete</em></b><span class="pr">$3,200<small>pago único</small></span></div>
-            <button class="more" type="button" aria-expanded="false" aria-controls="d-paqlealtad">Ver más<span class="sr"> de Paquete Lealtad</span></button>
-            <div class="prow-detail" id="d-paqlealtad"><div>
-              <p>Lealtad, tarjeta NFC de reseñas y ficha de regalo. O $400 una sola vez (tarjeta) + $400 al mes. Por separado $3,850: ahorras $650. Solo sur de la CDMX.</p>
-              <div class="prow-btns"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20informes%20de%20Paquete%20Lealtad." target="_blank" rel="noopener">Cotizar Paquete Lealtad por WhatsApp</a></div>
-            </div></div>
-          </li>
-          <li class="prow is-pack">
-            <div class="prow-main"><b>Paquete Lealtad Todo México <em class="tag">Paquete</em></b><span class="pr">$3,000<small>pago único o $400/mes</small></span></div>
-            <button class="more" type="button" aria-expanded="false" aria-controls="d-paqlealtadmx">Ver más<span class="sr"> de Paquete Lealtad Todo México</span></button>
-            <div class="prow-detail" id="d-paqlealtadmx"><div>
-              <p>Lealtad con ficha de regalo, sin tarjeta física. Por separado serían $3,350.</p>
-              <div class="prow-btns"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20informes%20de%20Paquete%20Lealtad%20Todo%20M%C3%A9xico." target="_blank" rel="noopener">Cotizar Paquete Lealtad Todo México por WhatsApp</a></div>
-            </div></div>
-          </li>
-          <li class="prow is-pack">
-            <div class="prow-main"><b>Akiko Total <em class="tag">Paquete</em></b><span class="pr">Precio por WhatsApp</span></div>
-            <button class="more" type="button" aria-expanded="false" aria-controls="d-total">Ver más<span class="sr"> de Akiko Total</span></button>
-            <div class="prow-detail" id="d-total"><div>
-              <p>Lealtad y Citas juntas. El precio se arma según tu negocio.</p>
-              <div class="prow-btns"><a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%2C%20quiero%20informes%20de%20Akiko%20Total." target="_blank" rel="noopener">Cotizar Akiko Total por WhatsApp</a></div>
             </div></div>
           </li>
         </ul>
@@ -339,7 +273,7 @@
       </div>
 
     </div>
-    <p class="center"><a class="btn-burst btn-line" href="precios.html">Ver la lista completa de precios</a></p>
+    <p class="center"><a class="btn-burst btn-line" href="precios.html#paquetes">Ver paquetes con descuento</a></p>
   </section>
 
   <section id="demos" class="sec sec-aqua stack" data-bg="aqua" aria-labelledby="demos-title">
@@ -435,7 +369,7 @@
     <h2 id="preguntas-title" class="title rv">Preguntas frecuentes</h2>
     <div class="faq">
       <div class="p-faq">
-        <details><summary>¿La tarjeta NFC funciona con iPhone y Android?</summary><p>Sí. Los iPhone desde el XS y casi todos los Android con NFC la leen con solo acercar el celular, sin instalar nada. En Android, el NFC debe estar activado en los ajustes.</p></details>
+        <details><summary>¿La tarjeta NFC funciona con iPhone y Android?</summary><p>Sí. Los iPhone desde el XS y casi todos los Android con NFC la leen con solo acercar el celular, sin instalar nada. En Android, el NFC debe estar activado en los ajustes. Si el celular no tiene NFC, tu cliente escanea el QR impreso en la misma tarjeta y llega al mismo lugar.</p></details>
         <details><summary>¿Necesito instalar una app?</summary><p>No. Tus clientes lo usan desde el navegador del celular: acercan el celular a la tarjeta o escanean el código con la cámara, sin instalar nada.</p></details>
         <details><summary>¿Necesito una ficha de Google para la tarjeta NFC?</summary><p>Sí. La tarjeta se programa a tu ficha de Google. Si no la tienes, pide primero la ficha o el paquete Ficha + Tarjeta NFC.</p></details>
         <details><summary>¿Cuál es la diferencia entre Akiko Citas y Akiko Reservas?</summary><p>En Akiko Reservas el cliente agenda solo desde tu página. En Akiko Citas tú le escribes para que regrese: es seguimiento, no un sistema de reservas en línea. Se pueden tener los dos.</p></details>
@@ -452,12 +386,11 @@
         <a class="phone-num mk" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al 55 1533 8822">55 1533 8822</a>
         <div class="contact-btns">
           <a class="btn-burst btn-sky" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20me%20gustar%C3%ADa%20pedir%20informes" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-          <a class="btn-burst btn-line" href="mailto:contacto@akiko-tech.com">Mandar correo</a>
+          <a class="btn-burst btn-line" href="mailto:contacto@akiko-tech.com">contacto@akiko-tech.com</a>
         </div>
-        <p class="mail">Correo: <span>contacto@akiko-tech.com</span></p>
       </div>
       <div class="contact-card">
-        <div class="contact-pose" data-par="-0.06"><span><img src="assets/home/akiko/contacto.webp" alt="Akiko listo para atender a tu negocio" width="640" height="640" loading="lazy"></span></div>
+        <div class="contact-pose"><span><img src="assets/marca/akiko-tech-symbol-color.svg" alt="Akiko listo para atender a tu negocio" width="320" height="320" loading="lazy"></span></div>
         <p class="status" id="status"><i></i><span>Horario de atención</span></p>
         <p class="hours-line">Lunes a viernes 10:00–18:00 · Sábado 10:00–14:00 · Domingo cerrado</p>
         <p class="zones">Coyoacán, Taxqueña, Coapa, CTM Culhuacán, Tlalpan e Iztapalapa.<br>Para todo México, 100% en línea. Solo las tarjetas NFC físicas se entregan en el sur de la Ciudad de México.</p>
