@@ -191,7 +191,7 @@
   .dgrid { grid-template-columns: 1fr; }
 }
 @media (max-width: 599px) {
-  .hero-meta { flex-direction: column; align-items: center; }
+  .hero-meta { flex-direction: column; align-items: center; line-height: 1.4; text-align: center; }
 }
 .vcard h4 { min-height: 2em; }
 #como-trabajamos .pcard-inc { max-width: none; }

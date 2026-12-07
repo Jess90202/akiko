@@ -8,14 +8,21 @@ const heroMask = (function () {
   let ink = { w: 1, h: 1 };
   function fit() {
     text.style.fontSize = '100px';
-    const size = (100 * (document.documentElement.clientWidth - 32)) / text.getComputedTextLength();
-    text.style.fontSize = size + 'px';
+    let size = (100 * (document.documentElement.clientWidth - 32)) / text.getComputedTextLength();
     ctx.font = '800 ' + size + 'px ' + getComputedStyle(text).fontFamily;
-    const cap = ctx.measureText('AKIKO').actualBoundingBoxAscent;
-    const stem = ctx.measureText('I');
+    let cap = ctx.measureText('AKIKO').actualBoundingBoxAscent;
     const wide = matchMedia('(min-width: 768px)').matches;
+    const heroTop = document.querySelector('.hero-in').offsetTop;
+    const room = heroTop - 96 - 12 - meta.offsetHeight - 32;
+    if (wide && room > 0 && cap > room) {
+      size *= room / cap;
+      cap = room;
+      ctx.font = '800 ' + size + 'px ' + getComputedStyle(text).fontFamily;
+    }
+    text.style.fontSize = size + 'px';
+    const stem = ctx.measureText('I');
     const block = cap + 12 + meta.offsetHeight;
-    const space = document.querySelector('.hero-in').offsetTop - 72 - block;
+    const space = heroTop - 72 - block;
     const baseline = (wide ? 96 : 72 + Math.max(space, 0) / 2) + cap;
     text.setAttribute('y', baseline);
     meta.style.top = baseline + 12 + 'px';
