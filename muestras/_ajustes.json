@@ -1,0 +1,9 @@
+{
+  "los-pozolitos-de-coyoacan": { "grupos": [["Pozole", ["Pozole rojo", "Pozole verde", "Pozole blanco"]], ["Antojitos", ["Tostadas", "Quesadillas", "Sopes"]], ["Para tomar", ["Agua fresca", "Refresco", "Café de olla"]]] },
+  "santomate": { "grupos": [["Para empezar", ["Bruschetta", "Ensalada de la casa", "Antipasto"]], ["Pastas y pizzas", ["Pasta de la casa", "Pizza al horno", "Risotto"]], ["Para cerrar", ["Tiramisú", "Café", "Postre del día"]]] },
+  "nomnom-donuts": { "tituloLista": "Donas y café", "grupos": [["Donas", ["Glaseada", "Rellena", "Dona de temporada"]], ["Café", ["Americano", "Latte", "Frappé"]], ["Para compartir", ["Caja de 6", "Caja de 12", "Pedido para evento"]]] },
+  "ritual-coffee-brunch": { "grupos": [["Brunch", ["Chilaquiles", "Huevos al gusto", "Pan francés"]], ["Café", ["Americano", "Capuchino", "Latte"]], ["Fríos", ["Frappé", "Cold brew", "Jugo natural"]]] },
+  "microblading-zona-rio": { "grupos": [["Cejas", ["Microblading", "Diseño de cejas", "Retoque"]], ["Pestañas", ["Lifting de pestañas", "Extensiones", "Tinte de pestañas"]], ["Rostro", ["Limpieza facial", "Laminado de cejas", "Asesoría"]]] },
+  "beauty-siluet-spaa": { "grupos": [["Spa", ["Masaje relajante", "Facial", "Exfoliación"]], ["Cuerpo", ["Tratamiento reductivo", "Drenaje linfático", "Moldeado"]], ["Manos y pies", ["Manicure", "Pedicure", "Gelish"]]] },
+  "sublime-body-mod-and-tattoo-queretaro": { "grupos": [["Tatuajes", ["Línea fina", "Tradicional", "Realismo"]], ["Perforaciones", ["Oreja", "Nariz", "Joyería"]], ["Otros", ["Diseño personalizado", "Cover up", "Retoque"]]] }
+}

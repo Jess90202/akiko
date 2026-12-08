@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{nombre}} · {{giroNombre}} en {{zona}}</title>
+<meta name="description" content="{{descripcion}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{nombre}} · {{giroNombre}} en {{zona}}">
+<meta property="og:description" content="{{descripcion}}">
+<meta property="og:image" content="https://akiko-tech.com/muestras/fotos/{{giro}}-1.webp">
+<meta property="og:url" content="{{url}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{fuentes}}">
+<link rel="stylesheet" href="../muestra.css?v=2">
+<script src="../muestra.js?v=1" defer></script>
+</head>
+<body class="{{claseDisplay}}" style="{{tokens}}">
+
+<div class="franja">
+  <span>Muestra hecha por Akiko Tech para {{nombre}}. No es su página oficial.</span>
+  <a href="{{waAkiko}}" target="_blank" rel="noopener">Quiero una así</a>
+</div>
+
+<main>
+  <header class="cab">
+    <p class="marca">{{nombre}}</p>
+    <nav aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="btn btn-ac" href="{{waNegocio}}" target="_blank" rel="noopener">WhatsApp</a>
+  </header>
+
+  <section class="portada">
+    <img class="portada-foto" src="../fotos/{{giro}}-1.webp" alt="" width="1600" height="1000" fetchpriority="high">
+    <div class="carta-caja">
+      <article class="carta esq" style="--k:{{k}}">
+        <h1 class="nombre">{{nombre}}</h1>
+        <p class="linea">{{frase}} en {{zona}}</p>
+        <a class="sello" href="{{maps}}" target="_blank" rel="noopener" aria-label="Calificación {{rating}} de 5 con {{resenas}} reseñas en Google. Abrir en Google Maps">
+          <b>{{rating}} ★</b>
+          <small>{{resenas}} reseñas en Google</small>
+        </a>
+        <div class="botones">
+          <a class="btn btn-ac" href="{{waNegocio}}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn btn-ink" href="{{telLink}}">Llamar</a>
+        </div>
+        <p class="papel-pie">{{papel}} · {{zona}}</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="servicios" class="servicios">
+    <div class="hoja fest-tb">
+      <div class="medida">
+        <div data-r><h2>{{tituloLista}}</h2></div>
+        <p class="intro" data-r>Servicios de ejemplo para esta muestra. Toca los que quieras y te armamos el mensaje.</p>
+        <div data-servicios>
+{{serviciosHtml}}
+        </div>
+        <div class="pedir-caja" data-r>
+          <a class="btn btn-ac pedir" data-pedir data-wa="{{waBase}}" data-verbo="{{verboMinuscula}}" href="{{waNegocio}}" target="_blank" rel="noopener">{{verbo}} por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fotos">
+    <h2 data-r>{{tituloFotos}}</h2>
+    <div class="malla">
+      <figure class="f1" data-r>
+        <img src="../fotos/{{giro}}-1.webp" alt="{{alt1}}" width="800" height="1000" loading="lazy">
+        <figcaption>Foto de ejemplo</figcaption>
+      </figure>
+      <figure class="f2" data-r>
+        <img src="../fotos/{{giro}}-2.webp" alt="{{alt2}}" width="800" height="800" loading="lazy">
+        <figcaption>Foto de ejemplo</figcaption>
+      </figure>
+      <figure class="f3" data-r>
+        <img src="../fotos/{{giro}}-3.webp" alt="{{alt3}}" width="600" height="800" loading="lazy">
+        <figcaption>Foto de ejemplo</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="opiniones">
+    <div class="op-carta esq">
+      <h2 data-r>Lo que dicen en Google</h2>
+      <p class="nota" data-r>{{rating}} <span aria-hidden="true">★</span></p>
+      <p class="de5" data-r>de 5, con {{resenas}} reseñas</p>
+      <div data-r><a class="btn btn-ac" href="{{maps}}" target="_blank" rel="noopener">Leer las reseñas en Google Maps</a></div>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="ubicacion">
+    <div class="u-foto">
+      <img src="../fotos/{{giro}}-2.webp" alt="{{alt2}}" width="1600" height="1000" loading="lazy" data-zoom>
+    </div>
+    <div class="u-carta esq">
+      <h2>Visítanos</h2>
+      <p>{{direccion}}</p>
+      <p>Horario: pregúntalo por WhatsApp</p>
+      <p><a class="enl" href="{{telLink}}">{{tel}}</a></p>
+{{redesHtml}}
+      <a class="btn btn-ac" href="{{maps}}" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie-panel fest-t">
+    <div class="pie-cols">
+      <div>
+        <h2>¿Te gusta cómo se ve?</h2>
+        <p class="pie-texto">Esta es una muestra que hicimos para {{nombre}}. Tu página web real, con tus fotos, tus servicios y tus precios, desde $5,000 pago único.</p>
+        <a class="btn btn-ac" href="{{waAkiko}}" target="_blank" rel="noopener">Quiero mi página</a>
+      </div>
+      <div class="pie-akiko">
+        <p class="pie-marca">Akiko Tech</p>
+        <p><a class="enl" href="{{waAkiko}}" target="_blank" rel="noopener">WhatsApp +52 55 1533 8822</a></p>
+        <p><a class="enl" href="https://akiko-tech.com" target="_blank" rel="noopener">akiko-tech.com</a></p>
+      </div>
+    </div>
+    <p class="pie-final">Muestra sin valor oficial. Servicios y fotos de ejemplo (fotos: Unsplash y Akiko Tech). Datos públicos de Google Maps.</p>
+  </div>
+</footer>
+
+</body>
+</html>
