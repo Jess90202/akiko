@@ -196,11 +196,9 @@ function subirALaCombi(e){
   const l=carrito.find(x=>x.k===k);
   if(l)l.cant=Math.min(MAX_CANT,l.cant+cant);
   else carrito.push({k,id:p.id,cant,quitar,tune,nota});
-  volar(desde,autoDe(p)).then(()=>{
-    render();
-    anunciar(`${p.n} agregado a tu combi`);
-    rebote();
-  });
+  render();
+  anunciar(`${p.n} agregado a tu combi`);
+  volar(desde,autoDe(p)).then(rebote);
 }
 
 function renderLineas(){
@@ -257,6 +255,7 @@ function resumen(){
   $('#envio').textContent=fmt(t.envio);
   $('#total').textContent=fmt(t.total);
   $$('[data-cuenta]').forEach(c=>{c.textContent=carrito.reduce((s,l)=>s+l.cant,0)});
+  document.body.classList.toggle('con-carrito',hay);
   $$('[data-vacio]').forEach(x=>{x.hidden=hay});
   $$('[data-con-lineas]').forEach(x=>{x.hidden=!hay});
   $$('[data-solo-domicilio]').forEach(x=>{x.hidden=entrega()!=='domicilio'});
