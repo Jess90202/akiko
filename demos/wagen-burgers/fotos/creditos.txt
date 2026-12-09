@@ -1,0 +1,5 @@
+burger-2.webp: "DSC 9052 A juicy cheeseburger topped with crispy onion rings and melted cheddar..." de PattayaPatrol, CC BY-SA 4.0, Wikimedia Commons. https://commons.wikimedia.org/w/index.php?curid=200122410
+burger-3.webp: "DSC 7869 Juicy double cheeseburger with melted cheese crispy bacon..." de PattayaPatrol, CC BY-SA 4.0, Wikimedia Commons. https://commons.wikimedia.org/w/index.php?curid=202853620
+hotdog-1.webp: "Sonoran-hot-dog-01" de stu_spivack, CC BY-SA 2.0, Wikimedia Commons. https://commons.wikimedia.org/w/index.php?curid=48107018
+papas.webp: "Spicy Fries Basket" de Michelle Martin, CC BY-SA 4.0, Wikimedia Commons. https://commons.wikimedia.org/w/index.php?curid=50276534
+Todas se redimensionaron y se convirtieron a WebP. Son provisionales: se cambian por fotos reales de Wagen Burgers.
