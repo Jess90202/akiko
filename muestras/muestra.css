@@ -214,13 +214,14 @@ figcaption{position:absolute;z-index:1;left:0;bottom:0;padding:8px 16px;backgrou
   .pie-cols{grid-template-columns:1.6fr 1fr;gap:64px}
 }
 
-.cur{
-  position:fixed;left:0;top:0;z-index:60;display:grid;place-items:center;width:56px;height:56px;margin:-28px 0 0 -28px;
-  border-radius:50%;background:var(--accent);color:transparent;pointer-events:none;scale:.1786;
+.cur{position:fixed;left:0;top:0;z-index:60;margin:-28px 0 0 -28px;pointer-events:none}
+.cur span{
+  display:grid;place-items:center;width:56px;height:56px;
+  border-radius:50%;background:var(--accent);color:transparent;scale:.1786;
   font:600 .8125rem/1 "General Sans",sans-serif;
   transition:scale 250ms var(--ease),background-color 200ms,color 200ms;
 }
-.cur.grande{scale:1;background:var(--ink);color:var(--bg)}
+.cur.grande span{scale:1;background:var(--accent);color:var(--on-accent)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

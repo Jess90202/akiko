@@ -123,7 +123,7 @@ function cursor() {
   const punto = document.createElement('div');
   punto.className = 'cur';
   punto.setAttribute('aria-hidden', 'true');
-  punto.textContent = 'Tocar';
+  punto.innerHTML = '<span>Tocar</span>';
   document.body.append(punto);
   const mueveX = gsap.quickTo(punto, 'x', { duration: 0.25, ease: 'power3' });
   const mueveY = gsap.quickTo(punto, 'y', { duration: 0.25, ease: 'power3' });
