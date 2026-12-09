@@ -103,7 +103,7 @@ function tamanoNombre(nombre, ancho) {
     return total;
   };
   for (const [maxLineas, minimo] of [[1, 9], [2, 4]]) {
-    for (let k = 16; k > minimo; k -= 0.25) if (lineas(Math.floor(90 / (k * ancho))) <= maxLineas) return k;
+    for (let k = 16; k > minimo; k -= 0.25) if (lineas(Math.floor(84 / (k * ancho))) <= maxLineas) return k;
   }
   return 4;
 }
@@ -155,9 +155,9 @@ for (const slug of Object.keys(ajustes)) {
 }
 
 function htmlServicios(grupos) {
-  return grupos.map(([titulo, items], g) => `          <div class="grupo">
+  return grupos.map(([titulo, items]) => `          <div class="grupo">
             <h3 class="grupo-n">${esc(titulo)}</h3>
-${items.map((s) => `            <button type="button" class="sv" aria-pressed="false" data-s="${esc(s)}" data-f="${g % 2 === 0 ? 2 : 3}" data-cur><span class="sv-fill" aria-hidden="true"></span><span class="sv-n">${esc(s)}</span><small>ejemplo</small><span class="sv-m" aria-hidden="true"></span></button>`).join('\n')}
+${items.map((s) => `            <button type="button" class="sv" aria-pressed="false" data-s="${esc(s)}" data-cur><span class="sv-fill" aria-hidden="true"></span><span class="sv-n">${esc(s)}</span><small>ejemplo</small><span class="sv-m" aria-hidden="true"></span></button>`).join('\n')}
           </div>`).join('\n');
 }
 
@@ -184,7 +184,7 @@ function paginaNegocio(n) {
     url: `${BASE}${n.slug}/`,
     fuentes: `https://api.fontshare.com/v2/css?f[]=${f.slug}&f[]=general-sans@400,500,600&display=swap`,
     ciudad: n.ciudad,
-    kc: Math.min(26, 100 / (n.ciudad.length * f.ancho)).toFixed(2),
+    kc: Math.min(26, 68 / (n.ciudad.length * (n.ciudad.length <= 6 ? Math.max(f.ancho, 0.85) : f.ancho))).toFixed(2),
     selloTexto: `★ ${n.rating} EN GOOGLE · ${n.resenas} RESEÑAS · `,
     huecoEstrellas: `${(100 - Number(n.rating) * 20).toFixed(1)}%`,
     tokens,

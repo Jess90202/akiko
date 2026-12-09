@@ -32,7 +32,7 @@ body::after{
 }
 
 h1,h2,h3,.marca,.sello b,.nota{font-family:var(--display);font-weight:var(--dw);line-height:.9;letter-spacing:-.01em;margin:0}
-h2{font-size:var(--t-title)}
+h2{font-size:calc(var(--t-title) * var(--fr))}
 .pie h2{line-height:1}
 p{margin:0}
 img{display:block;max-width:100%}
@@ -100,7 +100,7 @@ main{overflow-x:clip}
 .botones .btn{width:100%}
 [class*="-mask"]{padding-block:.14em;margin-block:-.14em}
 
-@media (min-width:900px){
+@media (min-width:1200px){
   .portada{grid-template-columns:1fr 42%;grid-template-areas:"frase foto" "botones foto" "nombre foto";grid-template-rows:auto auto 1fr;column-gap:var(--g);row-gap:20px;padding-bottom:24px}
   .p-frase{grid-area:frase;max-width:16ch;font-size:clamp(2rem,1rem + 2.4vw,2.75rem)}
   .p-foto{grid-area:foto;height:62svh;min-height:420px}
@@ -177,12 +177,6 @@ main{overflow-x:clip}
   .barra{display:none}
 }
 
-.flota{position:fixed;left:0;top:0;z-index:40;width:260px;height:320px;pointer-events:none}
-.flota-in{position:absolute;inset:0;overflow:hidden;border-radius:var(--r-card);opacity:0;transform:scale(.8);transition:opacity 250ms var(--ease),transform 350ms var(--ease)}
-.flota.on .flota-in{opacity:1;transform:none}
-.flota img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
-.flota[data-f="2"] .fi2,.flota[data-f="3"] .fi3{opacity:1}
-
 .pila{position:relative}
 .tarj{position:sticky;top:0;display:grid;place-items:center;height:100svh;margin:0;padding:0 var(--g)}
 .tarj-in{position:relative;overflow:hidden;width:100%;height:70svh;border-radius:var(--r-card)}
@@ -203,11 +197,12 @@ figcaption{position:absolute;z-index:1;left:0;bottom:0;padding:8px 16px;backgrou
 
 .ubi{position:relative;overflow:hidden;padding:96px var(--g) 80px;background:var(--accent);color:var(--on-accent)}
 .ubi :focus-visible{outline-color:var(--ink)}
-.ubi-ciudad{margin:0 -1vw;font:var(--dw) calc(var(--kc) * 1vw)/.8 var(--display);letter-spacing:-.04em;white-space:nowrap}
+.ubi-ciudad{margin:0;font:var(--dw) calc(var(--kc) * 1vw)/.8 var(--display);letter-spacing:-.04em;white-space:nowrap}
 .ubi-card{position:relative;display:grid;gap:12px;justify-items:start;max-width:520px;margin:-1.5vw 0 0 auto;padding:28px;border-radius:var(--r-card);background:var(--bg);color:var(--ink)}
 .ubi-card h2{font-size:var(--t-sub);margin-bottom:4px}
 .redes{display:flex;gap:16px}
 @media (max-width:899px){.ubi-card{margin:24px 0 0}}
+@media (min-width:900px){.ubi-ciudad{font-size:calc(var(--kc) * 1.3vw)}}
 
 .pie{padding:96px var(--g) calc(48px + 64px + env(safe-area-inset-bottom))}
 .pie-cols{display:grid;gap:48px;max-width:1500px;margin:0 auto}

@@ -119,21 +119,6 @@ function opiniones() {
     .fromTo(estrellas, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: `inset(0 ${hueco} 0 0)`, duration: 1.2, ease: 'power2.out' }, 0);
 }
 
-function fotoFlotante() {
-  const flota = document.querySelector('[data-flota]');
-  flota.hidden = false;
-  const mueveX = gsap.quickTo(flota, 'x', { duration: 0.4, ease: 'power3' });
-  const mueveY = gsap.quickTo(flota, 'y', { duration: 0.4, ease: 'power3' });
-  lista.addEventListener('mousemove', (e) => {
-    mueveX(e.clientX - 130);
-    mueveY(e.clientY - 160);
-    const fila = e.target.closest('.sv');
-    if (fila) flota.dataset.f = fila.dataset.f;
-  });
-  lista.addEventListener('mouseenter', () => flota.classList.add('on'));
-  lista.addEventListener('mouseleave', () => flota.classList.remove('on'));
-}
-
 function cursor() {
   const punto = document.createElement('div');
   punto.className = 'cur';
@@ -188,7 +173,6 @@ if (window.gsap && window.ScrollTrigger && window.SplitText) {
     pila();
     opiniones();
     if (fino) {
-      fotoFlotante();
       cursor();
       magnetico();
       if (window.Lenis) suave();
