@@ -11,138 +11,142 @@
 <meta property="og:description" content="Muestra de página web para Beauty Siluet Spaa, salón de belleza en Cancún. Hecha por Akiko Tech; no es la página oficial.">
 <meta property="og:image" content="https://akiko-tech.com/muestras/fotos/salon-1.webp">
 <meta property="og:url" content="https://akiko-tech.com/muestras/beauty-siluet-spaa/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Source+Serif+4:wght@400;600&amp;display=swap">
-<link rel="stylesheet" href="../muestra.css?v=2">
-<script src="../muestra.js?v=1" defer></script>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@500,700&amp;f[]=general-sans@400,500,600&amp;display=swap">
+<link rel="stylesheet" href="../../assets/vendor/lenis.css?v=20261207e">
+<link rel="stylesheet" href="../muestra.css?v=5">
+<script defer src="../../assets/vendor/gsap.min.js?v=20261207e"></script>
+<script defer src="../../assets/vendor/ScrollTrigger.min.js?v=20261207e"></script>
+<script defer src="../../assets/vendor/SplitText.min.js?v=20261207e"></script>
+<script defer src="../../assets/vendor/lenis.min.js?v=20261207e"></script>
+<script defer src="../muestra.js?v=3"></script>
 </head>
-<body class="d-young" style="--field:#E6D3CA;--paper:#FBF8F5;--ink:#2C2328;--accent:#7A2E4D;--accent-ink:#FFFFFF;--on-field:#2C2328">
+<body class="forma-ovalo" style="--c-bg:#F6E6E1;--c-ink:#2B1418;--accent:#B0244A;--on-accent:#FFFFFF;--display:Sentient,sans-serif;--dw:700;--fr:1.00;--radio-btn:999px">
 
 <div class="franja">
   <span>Muestra hecha por Akiko Tech para Beauty Siluet Spaa. No es su página oficial.</span>
   <a href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20vi%20la%20muestra%20de%20p%C3%A1gina%20web%20de%20Beauty%20Siluet%20Spaa%20y%20me%20interesa." target="_blank" rel="noopener">Quiero una así</a>
 </div>
 
-<main>
-  <header class="cab">
-    <p class="marca">Beauty Siluet Spaa</p>
-    <nav aria-label="Secciones">
-      <a href="#servicios">Servicios</a>
-      <a href="#ubicacion">Ubicación</a>
-    </nav>
-    <a class="btn btn-ac" href="https://wa.me/525540703905?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener">WhatsApp</a>
-  </header>
+<header class="cab" data-cab>
+  <p class="marca">Beauty Siluet Spaa</p>
+  <nav aria-label="Secciones">
+    <a href="#servicios">Servicios</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+  <a class="btn btn-ac" data-cur href="https://wa.me/525540703905?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener"><span class="bt"><span class="bt-i" data-t="WhatsApp">WhatsApp</span></span></a>
+</header>
 
+<main>
   <section class="portada">
-    <img class="portada-foto" src="../fotos/salon-1.webp" alt="" width="1600" height="1000" fetchpriority="high">
-    <div class="carta-caja">
-      <article class="carta esq" style="--k:13.25">
-        <h1 class="nombre">Beauty Siluet Spaa</h1>
-        <p class="linea">Salón de belleza en Cancún</p>
-        <a class="sello" href="https://www.google.com/maps/search/?api=1&amp;query=Beauty%20Siluet%20Spaa%2C%20Avenida%20Canc%C3%BAn%20(las%20Torres)%2C%20plaza%20Amandala%2C%20local%204%2C%20Canc%C3%BAn%2C%20QRoo" target="_blank" rel="noopener" aria-label="Calificación 4.9 de 5 con 161 reseñas en Google. Abrir en Google Maps">
-          <b>4.9 ★</b>
-          <small>161 reseñas en Google</small>
-        </a>
-        <div class="botones">
-          <a class="btn btn-ac" href="https://wa.me/525540703905?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener">Escribir por WhatsApp</a>
-          <a class="btn btn-ink" href="tel:+525540703905">Llamar</a>
-        </div>
-        <p class="papel-pie">Tarjeta de cita · Cancún</p>
-      </article>
+    <p class="p-frase" data-e>Salón de belleza en Cancún</p>
+    <div class="p-foto" data-par>
+      <div class="p-img"><img src="../fotos/salon-1.webp" alt="" width="1600" height="1067" fetchpriority="high"></div>
+      <a class="sello" data-cur href="https://www.google.com/maps/search/?api=1&amp;query=Beauty%20Siluet%20Spaa%2C%20Avenida%20Canc%C3%BAn%20(las%20Torres)%2C%20plaza%20Amandala%2C%20local%204%2C%20Canc%C3%BAn%2C%20QRoo" target="_blank" rel="noopener" aria-label="Calificación 4.9 de 5 con 161 reseñas en Google. Abrir en Google Maps">
+        <svg class="sello-t" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="circ" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text><textPath href="#circ" textLength="355" lengthAdjust="spacing">★ 4.9 EN GOOGLE · 161 RESEÑAS · </textPath></text></svg>
+        <b>4.9</b>
+      </a>
+    </div>
+    <h1 class="nombre" style="--k:9.5">Beauty Siluet Spaa</h1>
+    <div class="botones" data-e>
+      <a class="btn btn-ac" data-cur data-mag href="https://wa.me/525540703905?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener"><span class="bt"><span class="bt-i" data-t="Escribir por WhatsApp">Escribir por WhatsApp</span></span></a>
+      <a class="btn btn-ink" data-cur href="tel:+525540703905"><span class="bt"><span class="bt-i" data-t="Llamar">Llamar</span></span></a>
     </div>
   </section>
 
-  <section id="servicios" class="servicios">
-    <div class="hoja fest-tb">
-      <div class="medida">
-        <div data-r><h2>Servicios</h2></div>
-        <p class="intro" data-r>Servicios de ejemplo para esta muestra. Toca los que quieras y te armamos el mensaje.</p>
-        <div data-servicios>
-          <div class="grupo" data-r>
+  <section class="cinta" aria-hidden="true">
+    <div class="cinta-b"><div class="cinta-in" data-cinta><div class="pista"><span>Masaje relajante</span><span>✦</span><span>Facial</span><span>✦</span><span>Exfoliación</span><span>✦</span><span>Tratamiento reductivo</span><span>✦</span><span>Drenaje linfático</span><span>✦</span><span>Moldeado</span><span>✦</span><span>Manicure</span><span>✦</span><span>Pedicure</span><span>✦</span><span>Gelish</span><span>✦</span></div><div class="pista"><span>Masaje relajante</span><span>✦</span><span>Facial</span><span>✦</span><span>Exfoliación</span><span>✦</span><span>Tratamiento reductivo</span><span>✦</span><span>Drenaje linfático</span><span>✦</span><span>Moldeado</span><span>✦</span><span>Manicure</span><span>✦</span><span>Pedicure</span><span>✦</span><span>Gelish</span><span>✦</span></div></div></div>
+  </section>
+
+  <section id="servicios" class="svs">
+    <div class="svs-cab" data-in>
+      <h2 data-i>Servicios</h2>
+      <p class="intro" data-i>Servicios de ejemplo para esta muestra. Toca los que quieras y te armamos el mensaje.</p>
+    </div>
+    <div class="svs-cuerpo">
+      <div class="lista" data-servicios>
+          <div class="grupo">
             <h3 class="grupo-n">Spa</h3>
-            <button type="button" class="sv" aria-pressed="false" data-s="Masaje relajante"><span><span class="sv-n">Masaje relajante</span><small>ejemplo</small></span><span class="sv-m" aria-hidden="true"></span></button>
-            <button type="button" class="sv" aria-pressed="false" data-s="Facial"><span><span class="sv-n">Facial</span><small>ejemplo</small></span><span class="sv-m" aria-hidden="true"></span></button>
-            <button type="button" class="sv" aria-pressed="false" data-s="Exfoliación"><span><span class="sv-n">Exfoliación</span><small>ejemplo</small></span><span class="sv-m" aria-hidden="true"></span></button>
+            <button type="button" class="sv" aria-pressed="false" data-s="Masaje relajante" data-f="2" data-cur><span class="sv-fill" aria-hidden="true"></span><span class="sv-n">Masaje relajante</span><small>ejemplo</small><span class="sv-m" aria-hidden="true"></span></button>
+            <button type="button" class="sv" aria-pressed="false" data-s="Facial" data-f="2" data-cur><span class="sv-fill" aria-hidden="true"></span><span class="sv-n">Facial</span><small>ejemplo</small><span class="sv-m" aria-hidden="true"></span></button>
+            <button type="button" class="sv" aria-pressed="false" data-s="Exfoliación" data-f="2" data-cur><span class="sv-fill" aria-hidden="true"></span><span class="sv-n">Exfoliación</span><small>ejemplo</small><span class="sv-m" aria-hidden="true"></span></button>
           </div>
-          <div class="grupo" data-r>
+          <div class="grupo">
             <h3 class="grupo-n">Cuerpo</h3>
-            <button type="button" class="sv" aria-pressed="false" data-s="Tratamiento reductivo"><span><span class="sv-n">Tratamiento reductivo</span><small>ejemplo</small></span><span class="sv-m" aria-hidden="true"></span></button>
-            <button type="button" class="sv" aria-pressed="false" data-s="Drenaje linfático"><span><span class="sv-n">Drenaje linfático</span><small>ejemplo</small></span><span class="sv-m" aria-hidden="true"></span></button>
-            <button type="button" class="sv" aria-pressed="false" data-s="Moldeado"><span><span class="sv-n">Moldeado</span><small>ejemplo</small></span><span class="sv-m" aria-hidden="true"></span></button>
+            <button type="button" class="sv" aria-pressed="false" data-s="Tratamiento reductivo" data-f="3" data-cur><span class="sv-fill" aria-hidden="true"></span><span class="sv-n">Tratamiento reductivo</span><small>ejemplo</small><span class="sv-m" aria-hidden="true"></span></button>
+            <button type="button" class="sv" aria-pressed="false" data-s="Drenaje linfático" data-f="3" data-cur><span class="sv-fill" aria-hidden="true"></span><span class="sv-n">Drenaje linfático</span><small>ejemplo</small><span class="sv-m" aria-hidden="true"></span></button>
+            <button type="button" class="sv" aria-pressed="false" data-s="Moldeado" data-f="3" data-cur><span class="sv-fill" aria-hidden="true"></span><span class="sv-n">Moldeado</span><small>ejemplo</small><span class="sv-m" aria-hidden="true"></span></button>
           </div>
-          <div class="grupo" data-r>
+          <div class="grupo">
             <h3 class="grupo-n">Manos y pies</h3>
-            <button type="button" class="sv" aria-pressed="false" data-s="Manicure"><span><span class="sv-n">Manicure</span><small>ejemplo</small></span><span class="sv-m" aria-hidden="true"></span></button>
-            <button type="button" class="sv" aria-pressed="false" data-s="Pedicure"><span><span class="sv-n">Pedicure</span><small>ejemplo</small></span><span class="sv-m" aria-hidden="true"></span></button>
-            <button type="button" class="sv" aria-pressed="false" data-s="Gelish"><span><span class="sv-n">Gelish</span><small>ejemplo</small></span><span class="sv-m" aria-hidden="true"></span></button>
+            <button type="button" class="sv" aria-pressed="false" data-s="Manicure" data-f="2" data-cur><span class="sv-fill" aria-hidden="true"></span><span class="sv-n">Manicure</span><small>ejemplo</small><span class="sv-m" aria-hidden="true"></span></button>
+            <button type="button" class="sv" aria-pressed="false" data-s="Pedicure" data-f="2" data-cur><span class="sv-fill" aria-hidden="true"></span><span class="sv-n">Pedicure</span><small>ejemplo</small><span class="sv-m" aria-hidden="true"></span></button>
+            <button type="button" class="sv" aria-pressed="false" data-s="Gelish" data-f="2" data-cur><span class="sv-fill" aria-hidden="true"></span><span class="sv-n">Gelish</span><small>ejemplo</small><span class="sv-m" aria-hidden="true"></span></button>
           </div>
-        </div>
-        <div class="pedir-caja" data-r>
-          <a class="btn btn-ac pedir" data-pedir data-wa="https://wa.me/525540703905" data-verbo="agendar" href="https://wa.me/525540703905?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener">Agendar por WhatsApp</a>
-        </div>
+      </div>
+      <aside class="svs-lado">
+        <p class="cuenta" aria-live="polite" data-cuenta><span class="num"><span>0</span></span> <span data-lbl>elegidos</span></p>
+        <a class="btn btn-ac" data-cur data-mag data-pedir data-wa="https://wa.me/525540703905" data-verbo="agendar" href="https://wa.me/525540703905?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener"><span class="bt"><span class="bt-i" data-t="Agendar por WhatsApp">Agendar por WhatsApp</span></span></a>
+      </aside>
+    </div>
+    <div class="flota" data-flota hidden aria-hidden="true"><div class="flota-in"><img class="fi2" src="../fotos/salon-2.webp" alt="" width="1000" height="664" loading="lazy"><img class="fi3" src="../fotos/salon-3.webp" alt="" width="900" height="600" loading="lazy"></div></div>
+  </section>
+
+  <section class="pila">
+    <figure class="tarj" data-tarj>
+      <div class="tarj-in">
+        <img src="../fotos/salon-2.webp" alt="Peinado con secadora" width="1000" height="664" loading="lazy">
+        <h2 class="tarj-t">Tu momento de consentirte</h2>
+        <figcaption>Foto de ejemplo</figcaption>
+      </div>
+    </figure>
+    <figure class="tarj" data-tarj>
+      <div class="tarj-in">
+        <img src="../fotos/salon-3.webp" alt="Herramientas de estilista" width="900" height="600" loading="lazy">
+        <figcaption>Foto de ejemplo</figcaption>
+      </div>
+    </figure>
+    <div class="tarj" data-tarj>
+      <div class="tarj-in oscuro op">
+        <h2 class="op-t">Lo que dicen en Google</h2>
+        <p class="nota" data-nota="4.9">4.9</p>
+        <p class="estrellas" aria-hidden="true" style="--x:2.0%"><span>★★★★★</span><span class="lleno" data-estrellas>★★★★★</span></p>
+        <p class="de5">de 5, con 161 reseñas</p>
+        <div><a class="btn btn-ac" data-cur href="https://www.google.com/maps/search/?api=1&amp;query=Beauty%20Siluet%20Spaa%2C%20Avenida%20Canc%C3%BAn%20(las%20Torres)%2C%20plaza%20Amandala%2C%20local%204%2C%20Canc%C3%BAn%2C%20QRoo" target="_blank" rel="noopener"><span class="bt"><span class="bt-i" data-t="Leer las reseñas en Google Maps">Leer las reseñas en Google Maps</span></span></a></div>
       </div>
     </div>
   </section>
 
-  <section class="fotos">
-    <h2 data-r>Tu momento de consentirte</h2>
-    <div class="malla">
-      <figure class="f1" data-r>
-        <img src="../fotos/salon-1.webp" alt="Estilista cortando el cabello" width="800" height="1000" loading="lazy">
-        <figcaption>Foto de ejemplo</figcaption>
-      </figure>
-      <figure class="f2" data-r>
-        <img src="../fotos/salon-2.webp" alt="Peinado con secadora" width="800" height="800" loading="lazy">
-        <figcaption>Foto de ejemplo</figcaption>
-      </figure>
-      <figure class="f3" data-r>
-        <img src="../fotos/salon-3.webp" alt="Herramientas de estilista" width="600" height="800" loading="lazy">
-        <figcaption>Foto de ejemplo</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="opiniones">
-    <div class="op-carta esq">
-      <h2 data-r>Lo que dicen en Google</h2>
-      <p class="nota" data-r>4.9 <span aria-hidden="true">★</span></p>
-      <p class="de5" data-r>de 5, con 161 reseñas</p>
-      <div data-r><a class="btn btn-ac" href="https://www.google.com/maps/search/?api=1&amp;query=Beauty%20Siluet%20Spaa%2C%20Avenida%20Canc%C3%BAn%20(las%20Torres)%2C%20plaza%20Amandala%2C%20local%204%2C%20Canc%C3%BAn%2C%20QRoo" target="_blank" rel="noopener">Leer las reseñas en Google Maps</a></div>
-    </div>
-  </section>
-
-  <section id="ubicacion" class="ubicacion">
-    <div class="u-foto">
-      <img src="../fotos/salon-2.webp" alt="Peinado con secadora" width="1600" height="1000" loading="lazy" data-zoom>
-    </div>
-    <div class="u-carta esq">
+  <section id="ubicacion" class="ubi">
+    <p class="ubi-ciudad" style="--kc:26.00" aria-hidden="true">Cancún</p>
+    <div class="ubi-card" data-card>
       <h2>Visítanos</h2>
       <p>Avenida Cancún (las Torres), plaza Amandala, local 4, Cancún, QRoo</p>
       <p>Horario: pregúntalo por WhatsApp</p>
       <p><a class="enl" href="tel:+525540703905">+52 55 4070 3905</a></p>
       <p class="redes"><a class="enl" href="https://www.instagram.com/beautysiluetspaa/" target="_blank" rel="noopener">Instagram</a> <a class="enl" href="https://facebook.com/382051472641287" target="_blank" rel="noopener">Facebook</a></p>
-      <a class="btn btn-ac" href="https://www.google.com/maps/search/?api=1&amp;query=Beauty%20Siluet%20Spaa%2C%20Avenida%20Canc%C3%BAn%20(las%20Torres)%2C%20plaza%20Amandala%2C%20local%204%2C%20Canc%C3%BAn%2C%20QRoo" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn btn-ac" data-cur href="https://www.google.com/maps/search/?api=1&amp;query=Beauty%20Siluet%20Spaa%2C%20Avenida%20Canc%C3%BAn%20(las%20Torres)%2C%20plaza%20Amandala%2C%20local%204%2C%20Canc%C3%BAn%2C%20QRoo" target="_blank" rel="noopener"><span class="bt"><span class="bt-i" data-t="Cómo llegar">Cómo llegar</span></span></a>
     </div>
   </section>
 </main>
 
-<footer class="pie">
-  <div class="pie-panel fest-t">
-    <div class="pie-cols">
-      <div>
-        <h2>¿Te gusta cómo se ve?</h2>
-        <p class="pie-texto">Esta es una muestra que hicimos para Beauty Siluet Spaa. Tu página web real, con tus fotos, tus servicios y tus precios, desde $5,000 pago único.</p>
-        <a class="btn btn-ac" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20vi%20la%20muestra%20de%20p%C3%A1gina%20web%20de%20Beauty%20Siluet%20Spaa%20y%20me%20interesa." target="_blank" rel="noopener">Quiero mi página</a>
-      </div>
-      <div class="pie-akiko">
-        <p class="pie-marca">Akiko Tech</p>
-        <p><a class="enl" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20vi%20la%20muestra%20de%20p%C3%A1gina%20web%20de%20Beauty%20Siluet%20Spaa%20y%20me%20interesa." target="_blank" rel="noopener">WhatsApp +52 55 1533 8822</a></p>
-        <p><a class="enl" href="https://akiko-tech.com" target="_blank" rel="noopener">akiko-tech.com</a></p>
-      </div>
+<a class="barra" data-barra href="https://wa.me/525540703905?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener"><span data-cuenta><span class="num"><span>0</span></span> <span data-lbl>elegidos</span></span><span aria-hidden="true">·</span><span>Agendar por WhatsApp</span></a>
+
+<footer class="pie oscuro">
+  <div class="pie-cols" data-in>
+    <div>
+      <h2 data-i>¿Te gusta cómo se ve?</h2>
+      <p class="pie-texto" data-i>Esta es una muestra que hicimos para Beauty Siluet Spaa. Tu página web real, con tus fotos, tus servicios y tus precios, desde $5,000 pago único.</p>
+      <div data-i><a class="btn btn-ac" data-cur data-mag href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20vi%20la%20muestra%20de%20p%C3%A1gina%20web%20de%20Beauty%20Siluet%20Spaa%20y%20me%20interesa." target="_blank" rel="noopener"><span class="bt"><span class="bt-i" data-t="Quiero mi página">Quiero mi página</span></span></a></div>
     </div>
-    <p class="pie-final">Muestra sin valor oficial. Servicios y fotos de ejemplo (fotos: Unsplash y Akiko Tech). Datos públicos de Google Maps.</p>
+    <div class="pie-akiko" data-i>
+      <p class="pie-marca">Akiko Tech</p>
+      <p><a class="enl" href="https://wa.me/525515338822?text=Hola%20Akiko%2C%20vi%20la%20muestra%20de%20p%C3%A1gina%20web%20de%20Beauty%20Siluet%20Spaa%20y%20me%20interesa." target="_blank" rel="noopener">WhatsApp +52 55 1533 8822</a></p>
+      <p><a class="enl" href="https://akiko-tech.com" target="_blank" rel="noopener">akiko-tech.com</a></p>
+    </div>
   </div>
+  <p class="pie-final">Muestra sin valor oficial. Servicios y fotos de ejemplo (fotos: Unsplash y Akiko Tech). Datos públicos de Google Maps.</p>
 </footer>
 
 </body>

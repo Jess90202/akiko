@@ -68,23 +68,26 @@ const contraste = (a, b) => {
   return (x + 0.05) / (y + 0.05);
 };
 const mezcla = (a, b, p) => a.map((v, i) => v * p + b[i] * (1 - p));
-const hexRgb = (rgb) => '#' + rgb.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
 
-function revisarColores(clave, variante, c) {
-  const [field, paper, ink, accent, accentInk] = ['field', 'paper', 'ink', 'accent', 'accentInk'].map((k) => hex(c[k]));
-  const sobreCampo = contraste(ink, field) >= contraste(paper, field) ? c.ink : c.paper;
-  const onField = hex(sobreCampo);
+function paleta(g, variante) {
+  const { bg, ink, accent, accentInk, sec } = g.A;
+  const [cBg, cInk] = variante === 'A' ? [bg, ink] : [ink, bg];
+  const paleta = { cBg, cInk, accent, accentInk, sec };
+  if (sec) paleta.onSec = contraste(hex(cInk), hex(sec)) >= contraste(hex(cBg), hex(sec)) ? cInk : cBg;
+  return paleta;
+}
+
+function revisarColores(clave, variante, p) {
+  const [cBg, cInk, accent, accentInk] = [p.cBg, p.cInk, p.accent, p.accentInk].map(hex);
   const pruebas = [
-    ['ink sobre paper', contraste(ink, paper)],
-    ['accent-ink sobre accent', contraste(accentInk, accent)],
-    ['texto atenuado sobre papel elegido', contraste(mezcla(ink, paper, 0.82), mezcla(paper, ink, 0.84))],
-    ['ink sobre papel elegido', contraste(ink, mezcla(paper, ink, 0.84))],
-    ['texto sobre field', contraste(onField, field)],
+    ['tinta sobre fondo', contraste(cInk, cBg)],
+    ['texto sobre acento', contraste(accentInk, accent)],
+    ['texto atenuado', contraste(mezcla(cInk, cBg, 0.72), cBg)],
+    ...(p.sec ? [['texto sobre secundario', contraste(hex(p.onSec), hex(p.sec))]] : []),
   ];
   for (const [nombre, valor] of pruebas) {
     if (valor < 4.5) console.warn(`Contraste bajo en ${clave} ${variante}: ${nombre} = ${valor.toFixed(2)}`);
   }
-  return sobreCampo;
 }
 
 function tamanoNombre(nombre, ancho) {
@@ -99,7 +102,9 @@ function tamanoNombre(nombre, ancho) {
     }
     return total;
   };
-  for (let k = 14; k > 4; k -= 0.25) if (lineas(Math.floor(80 / (k * ancho))) <= 2) return k;
+  for (const [maxLineas, minimo] of [[1, 9], [2, 4]]) {
+    for (let k = 16; k > minimo; k -= 0.25) if (lineas(Math.floor(90 / (k * ancho))) <= maxLineas) return k;
+  }
   return 4;
 }
 
@@ -118,9 +123,8 @@ const mapas = (nombre, direccion) => `https://www.google.com/maps/search/?api=1&
 const filas = leerCsv(fs.readFileSync(rutaCsv, 'utf8'))
   .sort((a, b) => Number(a.ranking) - Number(b.ranking));
 
-const sobreCampoPorGiro = {};
 for (const [clave, g] of Object.entries(giros)) {
-  for (const v of ['A', 'B']) sobreCampoPorGiro[`${clave}${v}`] = revisarColores(clave, v, g[v]);
+  for (const v of ['A', 'B']) revisarColores(clave, v, paleta(g, v));
 }
 
 const usados = new Set();
@@ -151,10 +155,15 @@ for (const slug of Object.keys(ajustes)) {
 }
 
 function htmlServicios(grupos) {
-  return grupos.map(([titulo, items]) => `          <div class="grupo" data-r>
+  return grupos.map(([titulo, items], g) => `          <div class="grupo">
             <h3 class="grupo-n">${esc(titulo)}</h3>
-${items.map((s) => `            <button type="button" class="sv" aria-pressed="false" data-s="${esc(s)}"><span><span class="sv-n">${esc(s)}</span><small>ejemplo</small></span><span class="sv-m" aria-hidden="true"></span></button>`).join('\n')}
+${items.map((s) => `            <button type="button" class="sv" aria-pressed="false" data-s="${esc(s)}" data-f="${g % 2 === 0 ? 2 : 3}" data-cur><span class="sv-fill" aria-hidden="true"></span><span class="sv-n">${esc(s)}</span><small>ejemplo</small><span class="sv-m" aria-hidden="true"></span></button>`).join('\n')}
           </div>`).join('\n');
+}
+
+function htmlCinta(grupos) {
+  const pista = grupos.flatMap(([, items]) => items).map((s) => `<span>${esc(s)}</span><span>✦</span>`).join('');
+  return `<div class="pista">${pista}</div><div class="pista">${pista}</div>`;
 }
 
 function htmlRedes(redes) {
@@ -165,30 +174,32 @@ function htmlRedes(redes) {
 
 function paginaNegocio(n) {
   const giro = { ...giros[n.giro], ...ajustes[n.slug] };
-  const colores = giros[n.giro][n.variante];
-  const shoulders = giro.display === 'shoulders';
-  const tokens = `--field:${colores.field};--paper:${colores.paper};--ink:${colores.ink};--accent:${colores.accent};--accent-ink:${colores.accentInk};--on-field:${sobreCampoPorGiro[n.giro + n.variante]}`;
-  const familia = shoulders ? 'Big+Shoulders+Display:wght@800' : 'Young+Serif';
+  const c = paleta(giros[n.giro], n.variante);
+  const f = giro.fuente;
+  const tokens = `--c-bg:${c.cBg};--c-ink:${c.cInk};--accent:${c.accent};--on-accent:${c.accentInk};--display:${f.familia},sans-serif;--dw:${f.peso};--fr:${Math.min(1, 0.62 / f.ancho).toFixed(2)};--radio-btn:${giro.radio ? '999px' : '0'}${c.sec ? `;--sec:${c.sec};--on-sec:${c.onSec}` : ''}`;
   const mensajeAkiko = `Hola Akiko, vi la muestra de página web de ${n.nombre} y me interesa.`;
-  const wa = `https://wa.me/${n.digitos}`;
   return render(plantilla, {
-    nombre: n.nombre, giroNombre: giro.nombre, zona: n.zona, giro: n.giro, frase: giro.frase, papel: giro.papel,
+    nombre: n.nombre, giroNombre: giro.nombre, zona: n.zona, giro: n.giro, frase: giro.frase, forma: giro.forma,
     descripcion: `Muestra de página web para ${n.nombre}, ${giro.nombre.toLowerCase()} en ${n.zona}. Hecha por Akiko Tech; no es la página oficial.`,
     url: `${BASE}${n.slug}/`,
-    fuentes: `https://fonts.googleapis.com/css2?family=${familia}&family=Source+Serif+4:wght@400;600&display=swap`,
-    claseDisplay: shoulders ? 'd-shoulders' : 'd-young',
+    fuentes: `https://api.fontshare.com/v2/css?f[]=${f.slug}&f[]=general-sans@400,500,600&display=swap`,
+    ciudad: n.ciudad,
+    kc: Math.min(26, 100 / (n.ciudad.length * f.ancho)).toFixed(2),
+    selloTexto: `★ ${n.rating} EN GOOGLE · ${n.resenas} RESEÑAS · `,
+    huecoEstrellas: `${(100 - Number(n.rating) * 20).toFixed(1)}%`,
     tokens,
     waAkiko: WA_AKIKO + encodeURIComponent(mensajeAkiko),
-    waBase: wa,
+    waBase: `https://wa.me/${n.digitos}`,
     waNegocio: enlaceWa(n.digitos, MENSAJE_GENERAL),
     telLink: `tel:+${n.digitos}`, tel: n.tel,
     maps: mapas(n.nombre, n.direccion), direccion: n.direccion,
     rating: n.rating, resenas: n.resenas,
-    k: tamanoNombre(n.nombre, shoulders ? 0.46 : 0.54),
+    k: tamanoNombre(n.nombre, f.ancho),
     tituloLista: giro.tituloLista, verbo: giro.verbo, verboMinuscula: giro.verbo.toLowerCase(),
     tituloFotos: giro.tituloFotos,
-    alt1: giro.altFotos[0], alt2: giro.altFotos[1], alt3: giro.altFotos[2],
+    alt2: giro.altFotos[1], alt3: giro.altFotos[2],
     serviciosHtml: htmlServicios(giro.grupos),
+    cintaHtml: htmlCinta(giro.grupos),
     redesHtml: htmlRedes(n.redes),
   });
 }
