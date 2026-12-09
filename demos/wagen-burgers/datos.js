@@ -20,7 +20,8 @@ const HORARIO=[[840,1290],null,[840,1290],[840,1290],[840,1290],[840,1350],[840,
 const HORARIO_TXT=[{dias:'Lunes',horas:'Cerrado'},{dias:'Martes a jueves',horas:'14:00 a 21:30'},{dias:'Viernes y sábado',horas:'14:00 a 22:30'},{dias:'Domingo',horas:'14:00 a 21:30'}];
 
 const slug=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const PLATOS=BASE.map(([n,cat,p,d])=>({id:slug(n),n,cat,p,d}));
+const COLORES={classic:'#d9c7a1',safari:'#e2b93b',torino:'#3d6ea8',esprit:'#efece4',cheyenne:'#4f7a4a',fiat:'#9fd3c0',charger:'#e0702c',ranger:'#8a5a3b',fury:'#7a2433',javelin:'#6fae3a',cadillac:'#e8a0b4',rambler:'#3fa6a0',maverick:'#6b7a3a',malibu:'#23395d',galaxy:'#8fa3b8',ferrari:'#d02a20',cabrio:'#e9e6df',giulietta:'#a83232',mercedes:'#c0c4c8'};
+const PLATOS=BASE.map(([n,cat,p,d])=>({id:slug(n),n,cat,p,d,color:COLORES[slug(n)]||'#e0702c'}));
 const plato=id=>PLATOS.find(p=>p.id===id);
 const autoDe=p=>'a-'+(AUTO[p.id]||'cono');
 const fmt=n=>'$'+n.toLocaleString('es-MX');

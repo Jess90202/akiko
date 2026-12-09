@@ -23,12 +23,22 @@ const detalle=l=>{
 const fotoDe=(p,i)=>{const f=FOTOS[p.cat];return f&&f[i%f.length]};
 const ponerAuto=(n,p)=>n.querySelectorAll('use').forEach(u=>u.setAttribute('href','#'+autoDe(p)));
 
+function tintaSobre(hex){
+  const l=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);
+  const lum=.2126*l[0]+.7152*l[1]+.0722*l[2];
+  return lum>.45?'#2f5873':lum<.1?'#f4f1e8':'#141414';
+}
+
 function tarjeta(p,i){
   const pau=pausado(p.id),f=fotoDe(p,i);
   const n=clonar('t-plato',{n:p.n,desc:p.d,precio:fmt(precioDe(p)),accion:pau?'Pausado hoy':'Agregar'});
   n.dataset.lado=i%2?'d':'i';
   n.dataset.pausado=pau;
   ponerAuto(n,p);
+  const cofre=n.querySelector('.cofre');
+  cofre.querySelector('use').setAttribute('href','#c-'+(AUTO[p.id]||'cono'));
+  cofre.style.setProperty('--c',p.color);
+  cofre.style.setProperty('--logo',tintaSobre(p.color));
   const foto=n.querySelector('.foto');
   if(f){
     foto.querySelector('img').src=RUTA_FOTOS+f;

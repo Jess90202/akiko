@@ -49,3 +49,30 @@ $('#redes').replaceChildren(...redes.map(([k,n,url])=>{
   else{a.removeAttribute('target');a.removeAttribute('rel');a.setAttribute('aria-disabled','true')}
   return li;
 }));
+
+let sonidoOn=guardado('sonido',true);
+const botonSonido=$('#sonido');
+const pintarSonido=()=>{
+  botonSonido.textContent=`Sonido: ${sonidoOn?'sí':'no'}`;
+  botonSonido.setAttribute('aria-pressed',sonidoOn);
+};
+botonSonido.addEventListener('click',()=>{
+  sonidoOn=!sonidoOn;
+  guardar('sonido',sonidoOn);
+  pintarSonido();
+});
+pintarSonido();
+
+const motor=new Audio();
+motor.preload='none';
+motor.volume=.6;
+$('#ver-menu').addEventListener('click',e=>{
+  const bajar=()=>$('#menu').scrollIntoView();
+  if(!sonidoOn)return;
+  e.preventDefault();
+  motor.src='sonido/motor.mp3';
+  motor.currentTime=0;
+  motor.play().catch(()=>{});
+  frente.classList.add('parpadea');
+  setTimeout(()=>{frente.classList.remove('parpadea');bajar()},sinMov.matches?0:750);
+});

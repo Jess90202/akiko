@@ -3,3 +3,4 @@ burger-3.webp: "DSC 7869 Juicy double cheeseburger with melted cheese crispy bac
 hotdog-1.webp: "Sonoran-hot-dog-01" de stu_spivack, CC BY-SA 2.0, Wikimedia Commons. https://commons.wikimedia.org/w/index.php?curid=48107018
 papas.webp: "Spicy Fries Basket" de Michelle Martin, CC BY-SA 4.0, Wikimedia Commons. https://commons.wikimedia.org/w/index.php?curid=50276534
 Todas se redimensionaron y se convirtieron a WebP. Son provisionales: se cambian por fotos reales de Wagen Burgers.
+motor.mp3: recorte de 2.2 s de "WWS VolkswagenBeetle - engine" de Work With Sounds, CC BY 4.0, Wikimedia Commons. https://commons.wikimedia.org/wiki/File:WWS_VolkswagenBeetle8211engine.ogg (convertido a mono MP3).
