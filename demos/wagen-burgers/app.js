@@ -26,7 +26,7 @@ const ponerAuto=(n,p)=>n.querySelectorAll('use').forEach(u=>u.setAttribute('href
 function tintaSobre(hex){
   const l=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);
   const lum=.2126*l[0]+.7152*l[1]+.0722*l[2];
-  return lum>.45?'#2f5873':lum<.1?'#f4f1e8':'#141414';
+  return lum>.45?'#3b5068':lum<.1?'#eeeee8':'#141414';
 }
 
 function tarjeta(p,i){
@@ -211,10 +211,15 @@ function subirALaCombi(e){
   volar(desde,autoDe(p)).then(rebote);
 }
 
+function abrirCarrito(){
+  $('#tk-fecha').textContent=new Date().toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'});
+  $('#carrito').showModal();
+}
+
 function renderLineas(){
   $('#lineas').replaceChildren(...carrito.map(l=>{
     const p=plato(l.id);
-    const n=clonar('t-linea',{n:p.n,det:detalle(l),cant:l.cant,precio:fmt(unitario(l)*l.cant)});
+    const n=clonar('t-linea',{n:p.n,det:detalle(l),cant:l.cant,qty:l.cant,precio:fmt(unitario(l)*l.cant)});
     n.dataset.k=l.k;
     n.querySelector('[data-f=det]').hidden=!detalle(l);
     ponerAuto(n,p);
@@ -335,7 +340,7 @@ document.addEventListener('click',e=>{
     $('#foto-dlg').close();
     abrirHoja(fotoId);
   }
-  else if(t.matches('[data-abrir-carrito]'))$('#carrito').showModal();
+  else if(t.matches('[data-abrir-carrito]'))abrirCarrito();
   else if(t.id==='ubicacion')usarUbicacion();
   else if(t.matches('[data-cerrar]'))t.closest('dialog').close();
   else if(t.dataset.cantHoja){
