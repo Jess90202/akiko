@@ -3,9 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const carpeta = path.dirname(fileURLToPath(import.meta.url));
-const rutaCsv = process.argv[2];
-if (!rutaCsv) {
-  console.error('Uso: node muestras/_generar.mjs "<ruta del CSV>"');
+const rutasCsv = process.argv.slice(2);
+if (!rutasCsv.length) {
+  console.error('Uso: node muestras/_generar.mjs "<ruta del CSV>" ["<otro CSV>" ...]');
   process.exit(1);
 }
 
@@ -15,9 +15,9 @@ const MENSAJE_GENERAL = 'Hola, vi su página y quiero información.';
 const NICHOS = {
   'barbería': 'barberia', 'clínica dental': 'dental', 'restaurante': 'restaurante', 'cafetería': 'cafeteria',
   'estudio de tatuaje': 'tatuaje', 'florería': 'floreria', 'gimnasio': 'gimnasio', 'pastelería': 'pasteleria',
-  'salón de belleza': 'salon', 'veterinaria': 'veterinaria',
+  'salón de belleza': 'salon', 'veterinaria': 'veterinaria', 'spa': 'spa', 'estética canina': 'estetica',
 };
-const CIUDADES = ['CDMX', 'Monterrey', 'Guadalajara', 'Querétaro', 'Puebla', 'Mérida', 'Cancún', 'Tijuana', 'León', 'Morelia'];
+const CIUDADES = ['CDMX', 'Monterrey', 'Guadalajara', 'Querétaro', 'Puebla', 'Mérida', 'Cancún', 'Tijuana', 'León', 'Morelia', 'Puerto Escondido', 'Culiacán'];
 
 const leerJson = (nombre) => JSON.parse(fs.readFileSync(path.join(carpeta, nombre), 'utf8'));
 const giros = leerJson('_giros.json');
@@ -120,7 +120,7 @@ function sacarRedes(texto) {
 const enlaceWa = (numero, texto) => `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 const mapas = (nombre, direccion) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${nombre}, ${direccion}`)}`;
 
-const filas = leerCsv(fs.readFileSync(rutaCsv, 'utf8'))
+const filas = rutasCsv.flatMap((ruta) => leerCsv(fs.readFileSync(ruta, 'utf8')).map((f) => ({ ...f, ruta })))
   .sort((a, b) => Number(a.ranking) - Number(b.ranking));
 
 for (const [clave, g] of Object.entries(giros)) {
@@ -139,7 +139,7 @@ const negocios = filas.map((f) => {
   const n = contadorGiro[giro] = (contadorGiro[giro] ?? 0) + 1;
   const tel = f['teléfono'].trim();
   return {
-    ranking: f.ranking, nombre: f.nombre.trim(), giro, slug, zona,
+    ruta: f.ruta, ranking: f.ranking, nombre: f.nombre.trim(), giro, slug, zona,
     ciudad: CIUDADES.find((c) => zona.includes(c)) ?? zona,
     variante: n % 2 === 1 ? 'A' : 'B',
     direccion: f['dirección'].trim(),
@@ -256,8 +256,10 @@ for (const n of negocios) {
 fs.writeFileSync(path.join(carpeta, 'index.html'), paginaIndice());
 
 const celda = (s) => `"${String(s).replace(/"/g, '""')}"`;
-const ligas = ['ranking,nombre,ciudad,giro,liga', ...negocios.map((n) =>
-  [n.ranking, n.nombre, n.ciudad, giros[n.giro].nombre, `${BASE}${n.slug}/`].map(celda).join(','))];
-fs.writeFileSync(path.join(path.dirname(rutaCsv), 'ligas.csv'), '﻿' + ligas.join('\r\n') + '\r\n');
+for (const ruta of rutasCsv) {
+  const ligas = ['ranking,nombre,ciudad,giro,liga', ...negocios.filter((n) => n.ruta === ruta).map((n) =>
+    [n.ranking, n.nombre, n.ciudad, giros[n.giro].nombre, `${BASE}${n.slug}/`].map(celda).join(','))];
+  fs.writeFileSync(path.join(path.dirname(ruta), 'ligas.csv'), '\ufeff' + ligas.join('\r\n') + '\r\n');
+}
 
 console.log(`${negocios.length} muestras generadas.`);

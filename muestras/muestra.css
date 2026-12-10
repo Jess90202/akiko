@@ -108,7 +108,7 @@ main{overflow-x:clip}
   .botones .btn{width:auto}
   .sello{top:20px;right:20px;bottom:auto;width:150px;height:150px}
   .sello-t{font-size:12px}
-  .nombre{grid-area:nombre;grid-column:1/-1;z-index:3;align-self:start;font-size:calc(var(--k) * 1vw);margin-top:28px;paint-order:stroke fill;-webkit-text-stroke:.05em var(--bg)}
+  .nombre{grid-area:nombre;align-self:end;font-size:min(calc(var(--k) * .6vw),7.5rem);margin-top:28px}
 }
 
 .cinta{overflow:hidden;padding:48px 0}
