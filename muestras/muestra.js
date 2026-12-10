@@ -40,7 +40,7 @@ addEventListener('scroll', () => cab.classList.toggle('sol', scrollY > 100), { p
 
 function entrada() {
   if (reducir) {
-    gsap.from('.portada > *', { opacity: 0, duration: 0.2, clearProps: 'all' });
+    gsap.from('.portada > *', { opacity: 0, duration: 0.2, clearProps: 'opacity' });
     return;
   }
   gsap.timeline()

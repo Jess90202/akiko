@@ -128,5 +128,31 @@
     "forma": "arco",
     "radio": 999,
     "A": {"bg":"#FFF4DC","ink":"#1D2A2A","accent":"#0E7C73","accentInk":"#FFFFFF","sec":"#FFC530"}
+  },
+  "spa": {
+    "nombre": "Spa",
+    "frase": "Spa",
+    "tituloLista": "Tratamientos",
+    "verbo": "Agendar",
+    "tituloFotos": "Un rato para ti",
+    "altFotos": ["Masaje con piedras calientes","Masaje de espalda","Aceite para masaje"],
+    "grupos": [["Masajes",["Masaje relajante","Tejido profundo","Piedras calientes"]],["Rostro",["Facial","Limpieza profunda","Hidratación"]],["Paquetes",["Masaje en pareja","Paquete spa","Tarjeta de regalo"]]],
+    "fuente": {"slug":"zodiak@400,700","familia":"Zodiak","peso":700,"ancho": 0.6},
+    "forma": "ovalo",
+    "radio": 999,
+    "A": {"bg":"#EFE6D8","ink":"#2E2A22","accent":"#A4502F","accentInk":"#FFFFFF"}
+  },
+  "estetica": {
+    "nombre": "Estética canina",
+    "frase": "Estética canina",
+    "tituloLista": "Servicios",
+    "verbo": "Agendar",
+    "tituloFotos": "Sale hecho una monada",
+    "altFotos": ["Perro siendo peinado con tijeras","Perro con toalla después del baño","Perro recién arreglado"],
+    "grupos": [["Baño",["Baño completo","Baño medicado","Corte de uñas"]],["Corte",["Corte de raza","Corte de verano","Arreglo de cara"]],["Gatos",["Baño para gato","Corte para gato","Deslanado"]]],
+    "fuente": {"slug":"cabinet-grotesk@800","familia":"Cabinet Grotesk","peso":800,"ancho": 0.52},
+    "forma": "redonda",
+    "radio": 999,
+    "A": {"bg":"#E8F1FA","ink":"#14213D","accent":"#FF5C8A","accentInk":"#14213D"}
   }
 }
