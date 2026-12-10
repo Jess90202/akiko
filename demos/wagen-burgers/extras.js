@@ -1,4 +1,4 @@
-const CB=104;
+const CB=112;
 const frente=$('#frente');
 const sinMov=matchMedia('(prefers-reduced-motion:reduce)');
 let pendiente=false;
@@ -9,7 +9,7 @@ function portada(){
   let p=Math.min(1,Math.max(0,scrollY/Math.max(1,vh-CB)));
   if(sinMov.matches)p=p>.5?1:0;
   const l=(a,b)=>a+(b-a)*p;
-  const v={'--ty':`${p*(CB-vh)}px`,'--ta':`${p*-52}px`,'--sx':l(vw/w,1),'--sy':l(h0/84,1),'--ly':`${l(h0-8,24)}px`,'--ls':l(2.5,.75),'--fo':Math.max(0,1-p*3),'--to':Math.max(0,1-p*1.8)};
+  const v={'--ty':`${p*(CB-vh)}px`,'--ta':`${p*-34}px`,'--sx':l(vw/w,1),'--sy':l(h0/84,1),'--ly':`${l(h0-8,25)}px`,'--ls':l(2.5,.8),'--fo':Math.max(0,1-p*3),'--to':Math.max(0,1-p*1.8)};
   for(const k in v)frente.style.setProperty(k,v[k]);
   $('#botones').inert=p>=.5;
   document.body.classList.toggle('pasada',p>=.98);
@@ -53,7 +53,7 @@ $('#redes').replaceChildren(...redes.map(([k,n,url])=>{
 let sonidoOn=guardado('sonido',true);
 const botonSonido=$('#sonido');
 const pintarSonido=()=>{
-  botonSonido.textContent=`Sonido: ${sonidoOn?'sí':'no'}`;
+  botonSonido.setAttribute('aria-label',sonidoOn?'Sonido encendido':'Sonido apagado');
   botonSonido.setAttribute('aria-pressed',sonidoOn);
 };
 botonSonido.addEventListener('click',()=>{

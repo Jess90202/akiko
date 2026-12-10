@@ -9,6 +9,7 @@ const DOBLE=35;
 const QUITAR={burgers:['jitomate','cebolla','lechuga','pepinillos','chile','aderezo'],hotdogs:['cebolla','jitomate','chile','aderezo'],ensaladas:['aderezo','cebolla'],snacks:['chile']};
 const FOTOS={burgers:['burger-2.webp','burger-3.webp'],hotdogs:['hotdog-1.webp'],snacks:['papas.webp']};
 const AUTO={classic:'vocho',safari:'safari',charger:'muscle',javelin:'muscle',torino:'muscle',fury:'muscle',cadillac:'sedan',galaxy:'sedan',rambler:'sedan',cheyenne:'pickup',ranger:'pickup',maverick:'pickup',esprit:'cuna',ferrari:'cuna',fiat:'chico',giulietta:'chico',cabrio:'conv',malibu:'conv',mercedes:'euro'};
+const COFRES={cabrio:378,cadillac:391,charger:389,cheyenne:554,classic:479,esprit:394,ferrari:248,fiat:511,fury:304,galaxy:279,giulietta:427,javelin:630,malibu:345,maverick:385,mercedes:649,'no-te-desvieles':502,rambler:630,ranger:412,safari:403,torino:357};
 const LETREROS=[{antes:'torino',t:'Tu combi a 2 km',lado:'d'},{antes:'fury',t:'Curva peligrosa: Fury con habanero',lado:'i'},{antes:'ferrari',t:'Aquí no hay límite de velocidad',lado:'d'},{antes:'mercedes',t:'Siguiente salida: Snacks',lado:'i'},{antes:'papas-a-la-francesa',t:'Gasolinera de papas a 100 m',lado:'d'}];
 const REDES={instagram:null,facebook:null,tiktok:null};
 const WA='5215500000000';
@@ -20,8 +21,7 @@ const HORARIO=[[840,1290],null,[840,1290],[840,1290],[840,1290],[840,1350],[840,
 const HORARIO_TXT=[{dias:'Lunes',horas:'Cerrado'},{dias:'Martes a jueves',horas:'14:00 a 21:30'},{dias:'Viernes y sábado',horas:'14:00 a 22:30'},{dias:'Domingo',horas:'14:00 a 21:30'}];
 
 const slug=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const COLORES={classic:'#d9c7a1',safari:'#e2b93b',torino:'#3d6ea8',esprit:'#efece4',cheyenne:'#4f7a4a',fiat:'#9fd3c0',charger:'#e0702c',ranger:'#8a5a3b',fury:'#7a2433',javelin:'#6fae3a',cadillac:'#e8a0b4',rambler:'#3fa6a0',maverick:'#6b7a3a',malibu:'#23395d',galaxy:'#8fa3b8',ferrari:'#d02a20',cabrio:'#e9e6df',giulietta:'#a83232',mercedes:'#c0c4c8'};
-const PLATOS=BASE.map(([n,cat,p,d])=>({id:slug(n),n,cat,p,d,color:COLORES[slug(n)]||'#e0702c'}));
+const PLATOS=BASE.map(([n,cat,p,d])=>({id:slug(n),n,cat,p,d}));
 const plato=id=>PLATOS.find(p=>p.id===id);
 const autoDe=p=>'a-'+(AUTO[p.id]||'cono');
 const fmt=n=>'$'+n.toLocaleString('es-MX');

@@ -13,6 +13,8 @@ const nombre=()=>$('#nombre').value.trim();
 const tel=()=>$('#tel').value.replace(/\D/g,'');
 const dir=()=>$('#dir').value.trim();
 const km=()=>parseFloat($('#km').value.replace(',','.'));
+const pagaCon=()=>Number($('#paga-con').value.replace(/\D/g,''))||0;
+const pago=()=>entrega()==='uber'?'whatsapp':$('input[name=pago]:checked').value;
 const entrega=()=>$('input[name=entrega]:checked')?.value||'pickup';
 const fuera=()=>entrega()==='domicilio'&&km()>RADIO_KM();
 const sinTxt=l=>l.quitar.map(q=>'sin '+q).join(', ');
@@ -23,12 +25,6 @@ const detalle=l=>{
 const fotoDe=(p,i)=>{const f=FOTOS[p.cat];return f&&f[i%f.length]};
 const ponerAuto=(n,p)=>n.querySelectorAll('use').forEach(u=>u.setAttribute('href','#'+autoDe(p)));
 
-function tintaSobre(hex){
-  const l=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);
-  const lum=.2126*l[0]+.7152*l[1]+.0722*l[2];
-  return lum>.45?'#3b5068':lum<.1?'#eeeee8':'#141414';
-}
-
 function tarjeta(p,i){
   const pau=pausado(p.id),f=fotoDe(p,i);
   const n=clonar('t-plato',{n:p.n,desc:p.d,precio:fmt(precioDe(p)),accion:pau?'Pausado hoy':'Agregar'});
@@ -36,9 +32,11 @@ function tarjeta(p,i){
   n.dataset.pausado=pau;
   ponerAuto(n,p);
   const cofre=n.querySelector('.cofre');
-  cofre.querySelector('use').setAttribute('href','#c-'+(AUTO[p.id]||'cono'));
-  cofre.style.setProperty('--c',p.color);
-  cofre.style.setProperty('--logo',tintaSobre(p.color));
+  if(COFRES[p.id]){
+    cofre.src=`cofres/${p.id}.webp`;
+    cofre.width=640;
+    cofre.height=COFRES[p.id];
+  }else cofre.replaceWith(clonar('t-cono'));
   const foto=n.querySelector('.foto');
   if(f){
     foto.querySelector('img').src=RUTA_FOTOS+f;
@@ -227,6 +225,18 @@ function renderLineas(){
   }));
 }
 
+function pagoCorto(){
+  const t=totales().total;
+  return entrega()==='domicilio'&&pago()==='efectivo'&&pagaCon()&&pagaCon()<t?`Es menos que el total (${fmt(t)})`:'';
+}
+
+function textoPago(){
+  const p=pago();
+  if(p==='whatsapp')return 'Pago: lo acordamos por WhatsApp';
+  if(p==='tarjeta')return 'Pago: Tarjeta';
+  return `Pago: Efectivo${entrega()==='domicilio'&&pagaCon()?`, pago con ${fmt(pagaCon())}`:''}`;
+}
+
 function error(){
   const radio=RADIO_KM();
   if(!carrito.length)return 'Tu combi está vacía: agrega algo del menú.';
@@ -237,6 +247,7 @@ function error(){
     if(km()>radio)return `Estás a más de ${radio} km: elige que pasas por tu pedido o manda tu Uber.`;
     if(dir().length<5)return 'Escribe tu dirección.';
   }
+  if(pagoCorto())return pagoCorto();
   return '';
 }
 
@@ -259,6 +270,7 @@ function waText(){
     `Entrega: ${FORMA[entrega()]}`,
     ...(entrega()==='domicilio'?[`Dirección: ${dir()} (${km()} km)`]:[]),
     ...(entrega()==='domicilio'&&ubic?[`Ubicación: https://maps.google.com/?q=${ubic.lat.toFixed(5)},${ubic.lng.toFixed(5)}`]:[]),
+    textoPago(),
     `Envío: ${fmt(envio)}`,
     `Total: ${fmt(total)}`
   ].join('\n');
@@ -275,6 +287,10 @@ function resumen(){
   $$('[data-con-lineas]').forEach(x=>{x.hidden=!hay});
   $$('[data-solo-domicilio]').forEach(x=>{x.hidden=entrega()!=='domicilio'});
   $('#aviso-km').hidden=!fuera();
+  const dom=entrega()==='domicilio',efe=pago()==='efectivo';
+  $('#pago-pills').hidden=entrega()==='uber';
+  $('#paga-con-campo').hidden=!(dom&&efe);
+  $('#pago-nota').textContent=pagoCorto()||(entrega()==='uber'?'Wagen te escribe por WhatsApp para decirte cómo pagar':dom?(efe?'':'El repartidor lleva terminal'):efe?'':'Pagas en caja al recoger');
   $('#aviso-txt').textContent=`Estás a ${ubic?km():'más de '+RADIO_KM()} km${ubic?` y llevamos hasta ${RADIO_KM()} km`:': no llegamos a domicilio'}. ${ubic?'Puedes pasar por él o mandar tu Uber':'¿Qué prefieres?'}`;
   const msg=$('#error');
   msg.textContent=intentado&&!fuera()?e:'';
