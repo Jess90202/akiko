@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;800&display=swap">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -52,6 +52,11 @@
     <a class="chip" href="#cat-hotdogs">Hot-dogs</a>
     <a class="chip" href="#cat-ensaladas">Ensaladas</a>
     <a class="chip" href="#cat-snacks">Snacks</a>
+    <a class="chip" href="#cat-crepas-dulces">Crepas dulces</a>
+    <a class="chip" href="#cat-crepas-saladas">Crepas saladas</a>
+    <a class="chip" href="#cat-algo-mas">Y algo más</a>
+    <a class="chip" href="#cat-tortas">Tortas</a>
+    <a class="chip" href="#cat-bebidas">Bebidas</a>
   </nav>
 </header>
 <div class="hueco"></div>
@@ -139,8 +144,9 @@
       <div class="hoja-tit"><h2><svg class="auto" aria-hidden="true"><use id="hoja-auto"/></svg><span id="hoja-n"></span></h2><p id="hoja-d"></p></div>
       <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">&times;</button>
     </header>
+    <fieldset class="grupo" id="hoja-opcion"><legend id="hoja-opcion-t"></legend><div class="chips" id="hoja-opciones"></div></fieldset>
     <fieldset class="grupo"><legend>Quitar</legend><div class="chips" id="hoja-quitar"></div></fieldset>
-    <label class="chip-q tuneo" id="hoja-tunear"><input type="checkbox" id="tunear"><span>Tunéala: doble carne o doble queso +$35</span></label>
+    <label class="chip-q tuneo" id="hoja-tunear"><input type="checkbox" id="tunear"><span></span></label>
     <label class="campo">Nota para la cocina<input id="nota" type="text" maxlength="120" autocomplete="off" placeholder="Ej. bien cocida, aderezo aparte"></label>
     <div class="cantidad"><button type="button" data-cant-hoja="-1" aria-label="Quitar uno">&minus;</button><output id="cant-hoja" aria-live="polite">1</output><button type="button" data-cant-hoja="1" aria-label="Agregar uno">+</button></div>
     <button class="btn-marino" id="subir" type="submit">Subir a la combi</button>
@@ -241,8 +247,8 @@
 
 <template id="t-vuelo"><span class="vuelo" aria-hidden="true"><svg><use/></svg></span></template>
 
-<script src="datos.js?v=5"></script>
-<script src="extras.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="datos.js?v=6"></script>
+<script src="extras.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

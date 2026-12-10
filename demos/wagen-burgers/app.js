@@ -8,7 +8,7 @@ let enHoja=null;
 let cantHoja=1;
 let ubic=null;
 
-const unitario=l=>precioDe(plato(l.id))+(l.tune?DOBLE:0);
+const unitario=l=>precioDe(plato(l.id))+(l.tune?TUNEO[plato(l.id).cat].p:0);
 const nombre=()=>$('#nombre').value.trim();
 const tel=()=>$('#tel').value.replace(/\D/g,'');
 const dir=()=>$('#dir').value.trim();
@@ -18,8 +18,9 @@ const pago=()=>entrega()==='uber'?'whatsapp':$('input[name=pago]:checked').value
 const entrega=()=>$('input[name=entrega]:checked')?.value||'pickup';
 const fuera=()=>entrega()==='domicilio'&&km()>RADIO_KM();
 const sinTxt=l=>l.quitar.map(q=>'sin '+q).join(', ');
+const tuneoTxt=l=>TUNEO[plato(l.id).cat].t;
 const detalle=l=>{
-  const t=[sinTxt(l),l.tune&&'tuneada',l.nota&&'nota: '+l.nota].filter(Boolean).join(' · ');
+  const t=[l.opcion&&OPCIONES[l.id].t+': '+l.opcion,sinTxt(l),l.tune&&tuneoTxt(l),l.nota&&'nota: '+l.nota].filter(Boolean).join(' · ');
   return t.charAt(0).toUpperCase()+t.slice(1);
 };
 const fotoDe=(p,i)=>{const f=FOTOS[p.cat];return f&&f[i%f.length]};
@@ -149,9 +150,9 @@ function volar(desde,auto){
 }
 
 function pintarHoja(){
-  const tune=enHoja.cat==='burgers'&&$('#tunear').checked;
+  const tune=TUNEO[enHoja.cat]&&$('#tunear').checked;
   $('#cant-hoja').textContent=cantHoja;
-  $('#subir').textContent=`Subir a la combi · ${fmt((precioDe(enHoja)+(tune?DOBLE:0))*cantHoja)}`;
+  $('#subir').textContent=`Subir a la combi · ${fmt((precioDe(enHoja)+(tune?TUNEO[enHoja.cat].p:0))*cantHoja)}`;
 }
 
 function abrirHoja(id){
@@ -166,12 +167,27 @@ function abrirHoja(id){
   $('#hoja-n').textContent=p.n;
   $('#hoja-d').textContent=p.d;
   ['#hoja-auto','#hoja-auto-g'].forEach(s=>$(s).setAttribute('href','#'+autoDe(p)));
-  $('#hoja-quitar').replaceChildren(...QUITAR[p.cat].map(q=>{
+  const quitar=QUITAR[p.cat]??[],op=OPCIONES[p.id],tuneo=TUNEO[p.cat];
+  $('#hoja-quitar').replaceChildren(...quitar.map(q=>{
     const n=clonar('t-chip',{n:'Sin '+q});
     n.querySelector('input').value=q;
     return n;
   }));
-  $('#hoja-tunear').hidden=p.cat!=='burgers';
+  $('#hoja-quitar').parentElement.hidden=!quitar.length;
+  $('#hoja-opcion').hidden=!op;
+  if(op){
+    $('#hoja-opcion-t').textContent=op.t;
+    $('#hoja-opciones').replaceChildren(...op.l.map((o,i)=>{
+      const n=clonar('t-chip',{n:o}),inp=n.querySelector('input');
+      inp.type='radio';
+      inp.name='opcion';
+      inp.value=o;
+      inp.checked=!i;
+      return n;
+    }));
+  }
+  $('#hoja-tunear').hidden=!tuneo;
+  if(tuneo)$('#hoja-tunear span').textContent=`${tuneo.t} +${fmt(tuneo.p)}`;
   $('#tunear').checked=false;
   $('#nota').value='';
   pintarHoja();
@@ -196,14 +212,15 @@ function subirALaCombi(e){
   e.preventDefault();
   const p=enHoja,cant=cantHoja;
   const quitar=$$('#hoja-quitar input:checked').map(i=>i.value).sort();
-  const tune=p.cat==='burgers'&&$('#tunear').checked;
+  const tune=!!TUNEO[p.cat]&&$('#tunear').checked;
+  const opcion=OPCIONES[p.id]?$('#hoja-opciones input:checked').value:'';
   const nota=$('#nota').value.trim().slice(0,120);
-  const k=[p.id,quitar.join(','),tune?'t':'',nota.toLowerCase()].join('|');
+  const k=[p.id,opcion,quitar.join(','),tune?'t':'',nota.toLowerCase()].join('|');
   const desde=$('#subir').getBoundingClientRect();
   $('#hoja').close();
   const l=carrito.find(x=>x.k===k);
   if(l)l.cant=Math.min(MAX_CANT,l.cant+cant);
-  else carrito.push({k,id:p.id,cant,quitar,tune,nota});
+  else carrito.push({k,id:p.id,cant,opcion,quitar,tune,nota});
   render();
   anunciar(`${p.n} agregado a tu combi`);
   volar(desde,autoDe(p)).then(rebote);
@@ -260,7 +277,7 @@ function totales(){
 function waText(){
   const{envio,total}=totales();
   const lineas=carrito.map(l=>[
-    `${l.cant} x ${plato(l.id).n}${l.tune?' (tuneada: doble carne o doble queso)':''} - ${fmt(unitario(l)*l.cant)}`,
+    `${l.cant} x ${plato(l.id).n}${l.opcion?` (${l.opcion})`:''}${l.tune?` (${tuneoTxt(l).toLowerCase()})`:''} - ${fmt(unitario(l)*l.cant)}`,
     l.quitar.length&&`   ${sinTxt(l)}`,
     l.nota&&`   Nota: ${l.nota}`
   ].filter(Boolean).join('\n'));
